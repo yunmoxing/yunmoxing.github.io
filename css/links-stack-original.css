@@ -1,6 +1,6 @@
 /* Match the reference cards while retaining existing sizes and grid settings. */
 body.article-page.page-links .article-list--compact.links:not(.links--friends) article {
-    border-radius: 36px;
+    border-radius: 16px;
 }
 
 @media (min-width: 1024px) {
