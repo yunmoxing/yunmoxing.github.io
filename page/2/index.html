@@ -988,276 +988,309 @@ class Cursor {
             
         
             
-                <section class="widget heatmap">
-    <div class="widget-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <section class="widget archives monthly-archive">
+    <div class="widget-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
 </svg>
 
 
-
-    </div>
+</div>
     <h2 class="widget-title section-title">归档</h2>
-
-    <div id="year-stats" style="margin: 2px 0 14px 1.1em; font-size: 13px; line-height: 1.6; color: #8f96a3;"></div>
-    <div id="heatmap" style="width: 100%; height: 190px; margin-top: 4px; overflow: hidden;"></div>
-
-    <script id="heatmap-data" type="application/json">
-{
-    "pages": [
-            {
-                "date": "2026-04-28",
-                "wordCount":  1388 ,
-                "link": "\/p\/shortcodes-%E7%9F%AD%E4%BB%A3%E7%A0%81-2\/",
-                "title": "Shortcodes | 短代码 （2）"
-            },
-            {
-                "date": "2026-04-26",
-                "wordCount":  2697 ,
-                "link": "\/p\/shortcodes-%E7%9F%AD%E4%BB%A3%E7%A0%81\/",
-                "title": "Shortcodes | 短代码"
-            },
-            {
-                "date": "2026-03-02",
-                "wordCount":  1311 ,
-                "link": "\/p\/%E6%88%91%E7%9A%84%E7%B2%BE%E7%A5%9E%E8%A7%92%E8%90%BD%E5%85%B4%E8%B6%A3%E5%8D%B7%E4%B8%80\/",
-                "title": "我的精神角落：兴趣卷（一）"
-            },
-            {
-                "date": "2025-09-27",
-                "wordCount":  1048 ,
-                "link": "\/p\/hugohugo--github-%E5%85%8D%E8%B4%B9%E9%83%A8%E7%BD%B2%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8D%9A%E5%AE%A2\/",
-                "title": "【Hugo】Hugo \u002b Github 免费部署自己的博客"
-            },
-            {
-                "date": "2025-09-14",
-                "wordCount":  1101 ,
-                "link": "\/p\/%E4%BD%A0%E5%A5%BD-hugo\/",
-                "title": "你好 Hugo"
-            },
-            {
-                "date": "2020-09-09",
-                "wordCount":  1734 ,
-                "link": "\/p\/test-chinese\/",
-                "title": "Chinese Test"
-            },
-            {
-                "date": "2019-03-05",
-                "wordCount":  130 ,
-                "link": "\/p\/emoji-support\/",
-                "title": "Emoji Support"
-            }
-    ]
-}
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-    <script type="text/javascript">
-        document.addEventListener('DOMContentLoaded', function () {
-            var chartDom = document.getElementById('heatmap');
-            var yearStatsDom = document.getElementById('year-stats');
-            var dataElement = document.getElementById('heatmap-data');
-
-            if (!chartDom || !yearStatsDom || !dataElement || typeof echarts === 'undefined') return;
-
-            var chart = echarts.init(chartDom);
-            var jsonData = JSON.parse(dataElement.textContent);
-            var pages = jsonData.pages || [];
-
-            var dataMap = new Map();
-            var yearStats = {};
-
-            for (var i = 0; i < pages.length; i++) {
-                var page = pages[i];
-                var date = page.date;
-                var items = dataMap.get(date) || [];
-                items.push({
-                    wordCount: page.wordCount,
-                    link: page.link,
-                    title: page.title
-                });
-                dataMap.set(date, items);
-
-                var year = date.substring(0, 4);
-                yearStats[year] = (yearStats[year] || 0) + 1;
-            }
-
-            function getRange(months) {
-                var endDate = new Date();
-                var startDate = new Date();
-                startDate = new Date(endDate.getFullYear(), endDate.getMonth() - months + 1, 1);
-                return [
-                    echarts.format.formatTime('yyyy-MM-dd', startDate),
-                    echarts.format.formatTime('yyyy-MM-dd', endDate)
-                ];
-            }
-
-            var range = getRange(6);
-            var heatmapData = [];
-            var maxValue = 0;
-
-            dataMap.forEach(function (posts, date) {
-                if (date < range[0] || date > range[1]) return;
-
-                var totalWordCount = 0;
-                for (var i = 0; i < posts.length; i++) {
-                    totalWordCount += posts[i].wordCount;
-                }
-
-                maxValue = Math.max(maxValue, totalWordCount);
-                heatmapData.push([date, totalWordCount]);
-            });
-
-            if (maxValue <= 0) maxValue = 1;
-
-            var prefersDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var theme = prefersDarkMode ? {
-                tooltipBg: '#2d3340',
-                tooltipText: '#e3e7ef',
-                base: 'transparent',
-                border: 'rgba(184, 207, 255, 0.18)',
-                yearText: '#f6f7fb',
-                countText: '#aeb5c2',
-                monthText: '#eef1f6',
-                dayText: '#a9b0bd',
-                colors: ['#eef4ff', '#dbe8ff', '#b7ceff', '#7ea7ff', '#4a78dd']
-            } : {
-                tooltipBg: '#ffffff',
-                tooltipText: '#5e6675',
-                base: 'transparent',
-                border: '#dbe6f5',
-                yearText: '#4c5d88',
-                countText: '#b5bcc8',
-                monthText: '#20242c',
-                dayText: '#8c919b',
-                colors: ['#f5f7fc', '#dfe8ff', '#b8c9ff', '#8ca7f1', '#5f84dc']
-            };
-
-            var sortedYears = Object.keys(yearStats).sort(function (a, b) { return b - a; }).slice(0, 4);
-            yearStatsDom.innerHTML = sortedYears.map(function (year) {
-                return '<span style="margin-right: 18px; white-space: nowrap;">' +
-                    '<a href="/archives/" target="_blank" style="color:' + theme.yearText + '; font-size:14px; font-weight:700; text-decoration:none;">' + year + '</a>' +
-                    '<span style="color:' + theme.countText + '; font-size:14px; font-weight:600;">(' + yearStats[year] + ')</span>' +
-                    '</span>';
-            }).join('');
-
-            function buildOption() {
-                var leftInset = 0;
-                var rightInset = 12;
-                var topInset = 28;
-                var calendarHeight = 104;
-                var dayLabelWidth = 24;
-                var calendarWidth = Math.max(chartDom.clientWidth - leftInset - rightInset - dayLabelWidth, 220);
-
-                chartDom.style.height = '178px';
-
-                return {
-                    animation: false,
-                    textStyle: { fontFamily: getComputedStyle(chartDom).fontFamily },
-                    tooltip: {
-                        confine: true,
-                        enterable: true,
-                        backgroundColor: theme.tooltipBg,
-                        borderWidth: 0,
-                        textStyle: {
-                            color: theme.tooltipText,
-                            fontSize: 12
-                        },
-                        formatter: function (params) {
-                            var date = params.data[0];
-                            var posts = dataMap.get(date);
-                            if (!posts || !posts.length) return date;
-
-                            var html = '<span style="font-weight:700;">' + date + '</span>';
-                            for (var i = 0; i < posts.length; i++) {
-                                html += '<br><a href="' + posts[i].link + '" target="_blank" style="color:#4a78dd">' + posts[i].title + '</a> | ' + posts[i].wordCount + '字';
-                            }
-                            return html;
-                        }
-                    },
-                    visualMap: {
-                        min: 0,
-                        max: maxValue,
-                        calculable: false,
-                        orient: 'horizontal',
-                        show: false,
-                        inRange: {
-                            color: theme.colors
-                        }
-                    },
-                    calendar: {
-                        top: topInset,
-                        left: leftInset + dayLabelWidth,
-                        right: rightInset,
-                        width: calendarWidth,
-                        height: calendarHeight,
-                        range: range,
-                        splitLine: {
-                            show: false
-                        },
-                        itemStyle: {
-                            color: theme.base,
-                            borderWidth: 1,
-                            borderColor: theme.border
-                        },
-                        cellSize: [10, 10],
-                        yearLabel: {
-                            show: false
-                        },
-                        monthLabel: {
-                            show: true,
-                            nameMap: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                            position: 'start',
-                            margin: 12,
-                            textStyle: {
-                                color: theme.monthText,
-                                fontSize: 11,
-                                fontWeight: 500
-                            }
-                        },
-                        dayLabel: {
-                            show: true,
-                            firstDay: 0,
-                            position: 'start',
-                            margin: 10,
-                            nameMap: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
-                            textStyle: {
-                                color: theme.dayText,
-                                fontSize: 10,
-                                fontWeight: 500
-                            }
-                        }
-                    },
-                    series: {
-                        type: 'heatmap',
-                        coordinateSystem: 'calendar',
-                        data: heatmapData
-                    }
-                };
-            }
-
-            function renderHeatmap() {
-                chart.resize();
-                chart.setOption(buildOption(), true);
-            }
-
-            renderHeatmap();
-            if (document.fonts && document.fonts.status === 'loading') {
-                document.fonts.ready.then(renderHeatmap);
-            }
-            window.addEventListener('resize', renderHeatmap);
-
-            chart.on('click', function (params) {
-                if (params.componentType !== 'series' || !params.data || !params.data[0]) return;
-                var posts = dataMap.get(params.data[0]);
-                if (posts && posts.length > 0) {
-                    window.open(posts[0].link, '_blank');
-                }
-            });
-        });
-    </script>
+    <div class="widget-archive--list">
+        
+        
+        <div class="archives-year">
+            <a href="/archives/#2026">
+                <span class="year">2026</span>
+                <span class="count">3</span>
+                <span class="archive-arrow" aria-hidden="true"></span>
+            </a>
+            <div class="month-panel">
+                <div class="month-clip">
+                    <div class="month-grid">
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                
+                                <span class="month-cell" tabindex="0" role="img" aria-label="2026 年 04 月 · 3 篇"
+                                      style="--heat: 1.0000"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="archives-year">
+            <a href="/archives/#2025">
+                <span class="year">2025</span>
+                <span class="count">3</span>
+                <span class="archive-arrow" aria-hidden="true"></span>
+            </a>
+            <div class="month-panel">
+                <div class="month-clip">
+                    <div class="month-grid">
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                
+                                <span class="month-cell" tabindex="0" role="img" aria-label="2025 年 09 月 · 3 篇"
+                                      style="--heat: 1.0000"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="archives-year">
+            <a href="/archives/#2019">
+                <span class="year">2019</span>
+                <span class="count">1</span>
+                <span class="archive-arrow" aria-hidden="true"></span>
+            </a>
+            <div class="month-panel">
+                <div class="month-clip">
+                    <div class="month-grid">
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                
+                                <span class="month-cell" tabindex="0" role="img" aria-label="2019 年 03 月 · 1 篇"
+                                      style="--heat: 0.4667"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                            
+                            
+                                <span class="month-cell" aria-hidden="true"></span>
+                            
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
 </section>
+
+<style>
+.monthly-archive .archive-arrow {
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    margin-left: 12px;
+    border: solid var(--card-text-color-tertiary);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    transition: transform .24s ease;
+}
+.monthly-archive .month-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .26s ease;
+}
+.monthly-archive .month-clip { overflow: hidden; min-height: 0; }
+.monthly-archive .archives-year:is(:hover, :focus-within) .archive-arrow { transform: rotate(135deg); }
+.monthly-archive .archives-year:is(:hover, :focus-within) .month-panel { grid-template-rows: 1fr; }
+.monthly-archive .month-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px 8% 36px;
+}
+.monthly-archive .month-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--card-separator-color);
+}
+.monthly-archive [aria-label].month-cell {
+    background: rgba(177, 49, 62, var(--heat));
+    cursor: help;
+}
+.monthly-archive .month-cell[aria-label]:is(:hover, :focus-visible) {
+    outline: 2px solid #c55360;
+    outline-offset: 1px;
+}
+.monthly-archive .month-cell[aria-label]:is(:hover, :focus-visible)::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 1.2rem;
+    line-height: 20px;
+    color: var(--card-text-color-main);
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .monthly-archive :is(.archive-arrow, .month-panel) { transition: none; }
+}
+</style>
 
             
         
