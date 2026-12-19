@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='http://localhost:1313/p/wodejingshenjiaoluo/'>
 
-<link rel="stylesheet" href="/scss/style.min.b2cb7c2b44e9d715a15f8998ea5c3de585b131fa1491c741c94b29ce4b1d9b19.css"><meta property='og:title' content="wo'de'jing'shen'jiao'luo">
+<link rel="stylesheet" href="/scss/style.min.a4b7823aa642a4c11597ad8cd2eae516e48a0883a3676b79fbe1555a9de2edcc.css"><meta property='og:title' content="wo'de'jing'shen'jiao'luo">
 <meta property='og:description' content="hugo- D在Github上部署静态页面，来免费搭建自己的博客">
 <meta property='og:url' content='http://localhost:1313/p/wodejingshenjiaoluo/'>
 <meta property='og:site_name' content='陨熙然-Blog'>
@@ -1166,113 +1166,43 @@ class Cursor {
 </script>
 
 
-<style>
-    .highlight {
-         
-        max-height: 400px;
-        overflow: hidden;
-    }
-
-     
-    .highlight::before {
-        content: "";
-        display: block !important;
-        background: url('http://localhost:1313/icons/macOS-code-header.svg') no-repeat left center !important;
-        background-size: 60px 18px !important;
-        height: 18px !important;
-        width: 100% !important;
-        margin-top: -10px !important;
-        margin-bottom: 10px !important;
-        padding-left: 15px !important;
-        position: relative !important;
-        z-index: 1 !important;
-    }
-
-    .code-show {
-        max-height: none !important;
-    }
-
-    .code-more-box {
-        width: 100%;
-        padding-top: 78px;
-        background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0)), to(#fff));
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 1;
-    }
-
-    .code-more-btn {
-        display: block;
-        margin: auto;
-        width: 44px;
-        height: 22px;
-        background: #f0f0f5;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        padding-top: 6px;
-        cursor: pointer;
-    }
-
-    .code-more-img {
-        cursor: pointer !important;
-        display: block;
-        margin: auto;
-        width: 22px;
-        height: 16px;
-    }
-</style>
-
-
+<template id="code-toggle-template">
+  <button type="button" class="code-toggle" aria-expanded="false" aria-label="展开代码">
+    <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAgCAMAAABemGpIAAAA51BMVEUAAAD///9/f/&#43;qqqp/f7&#43;SkpJ/f5&#43;AgJl/f5V/f5J/f46AgIyAgIt7e457e418fIt4eI54eI58fIl9fYh6eop6eop7e4l5eYt7e4h4eIt6eoh3eoh5eYl6eoh3eot5eYl4eop3eYh5eYl4eop4eIl3eYp4eol4eIl4eIl4eIl3eYl4eIh4eYl4eIl4eIh4eYl4eYl3eYl3eIl4eYh3eYl3eYl4eYl4eIh3eIh4eYl4eYh4eYh4eIh4eYl3eIl4eYh4eYh4eYh4eIh3eIh3eIl3eIl4eYh3eIl4eYh3eIl4eYh3eIl3eIhMcpwIAAAATHRSTlMAAQIDBAcICgwOEhQWGx0hIiQnKzAyNjk6REdLUFZcY2RpcHF5foSIioyNjpOZnaCirba5ur7EztLT19vf4uPk6uzu8PL09/j5&#43;v3&#43;H2iShQAAAL1JREFUGBntwWlTQWEAhuEnCm&#43;WtJeILHGONm1KobIU7v//e3rHNE0nR3wz07guLf0PpupE5SvqukZeLjT35GO/BY68qsDHiSYUBoArL3OLdRWWh6lh3Rj9EjgdAQ&#43;b&#43;mHnCRiWApp09AZ00vqW7QMvh/K1UQdG5aDGwpdY93FNEbrAuovJ2nrEclY1Xe4daB9ImS7QSetPu8/AIH&#43;GVU9qhvVrvpyvaaaV0hCrd6y5pF6hsa05JSrFiJYW5xOvCyNP&#43;hx2EAAAAABJRU5ErkJggg==">
+  </button>
+</template>
 <script>
   function initCodeMoreBox() {
-    let codeBlocks = document.querySelectorAll(".highlight");
-    if (!codeBlocks) {
-      return;
-    }
-    codeBlocks.forEach(codeBlock => {
-      
-      if (codeBlock.scrollHeight <= codeBlock.clientHeight) {
-        return;
-      }
-      
-      
-      let codeMoreBox = document.createElement('div');
-      codeMoreBox.classList.add('code-more-box');
-      
-      let codeMoreBtn = document.createElement('span');
-      codeMoreBtn.classList.add('code-more-btn');
-      codeMoreBtn.addEventListener('click', () => {
-        codeBlock.classList.add('code-show');
-        codeMoreBox.style.display = 'none';
-        
-        window.dispatchEvent(new Event('resize'))
-      })
-      
-      let img = document.createElement('img');
-      img.classList.add('code-more-img');
-      img.src = 'http:\/\/localhost:1313\/icons\/codeMore.png'
-      
-      codeMoreBtn.appendChild(img);
-      codeMoreBox.appendChild(codeMoreBtn);
-      codeBlock.appendChild(codeMoreBox)
-    })
+    const template = document.getElementById('code-toggle-template');
+    document.querySelectorAll('.article-content .highlight:not(.is-foldable)').forEach(block => {
+      if (block.scrollHeight <= 400) return;
+      const button = template.content.firstElementChild.cloneNode(true);
+      button.addEventListener('click', () => {
+        const expanded = block.classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', expanded ? '收起代码' : '展开代码');
+        if (!expanded && block.getBoundingClientRect().bottom < 0) {
+          block.scrollIntoView({block: 'nearest'});
+        }
+      });
+      block.appendChild(button);
+      block.classList.add('is-foldable');
+    });
   }
-  
   document.addEventListener('DOMContentLoaded', initCodeMoreBox);
+  window.addEventListener('load', initCodeMoreBox);
 </script>
 
 
 <style>
         .left-sidebar .site-name,
         .left-sidebar .site-name a {
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             font-weight: 500;
         }
 
         .left-sidebar .site-description {
-            font-size: 1.8rem !important;
+            font-size: 1.6rem !important;
             line-height: 1.4 !important;
             white-space: normal !important;
             overflow: visible !important;
