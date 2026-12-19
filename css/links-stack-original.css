@@ -1,0 +1,10 @@
+/* Keep the site's grid and image sizing. Restore Stack-style compact link cards. */
+body.article-page.page-links .article-list--compact.links:not(.links--friends) article {
+    border: 1px solid rgba(31, 35, 40, 0.05);
+    border-radius: 36px;
+}
+
+body.article-page.page-links .article-list--compact.links .article-title {
+    font-weight: 600 !important;
+    font-synthesis: none;
+}
