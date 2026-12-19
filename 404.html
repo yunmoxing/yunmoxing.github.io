@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='http://localhost:1313/404.html'>
 
-<link rel="stylesheet" href="/scss/style.min.eecb457dd28f7bce76259556283eee223257997a0d59aa78527243167f64e1c5.css"><meta property='og:title' content="404 Page not found">
+<link rel="stylesheet" href="/scss/style.min.803379f51f125351af0d3d9b016ea3ff19e3df8a0eb3ee81e244f2827ca87c84.css"><meta property='og:title' content="404 Page not found">
 <meta property='og:description' content="山高自有客行路">
 <meta property='og:url' content='http://localhost:1313/404.html'>
 <meta property='og:site_name' content='陨熙然'>
@@ -311,52 +311,6 @@ class Cursor {
 
 
 
-<style>
-    @font-face {
-        font-family: '仓耳状元楷';
-        src: url('http://localhost:1313/font/canger.ttf') format('truetype');
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
-        font-family: 'JetBrainsMonoNL-SemiBold-Scaled';
-        src: url('/fonts/JetBrainsMonoNL-SemiBold.ttf') format('truetype');
-        font-weight: 600;
-        font-style: normal;
-        font-display: swap;
-        size-adjust: 93%;
-    }
-    :root {
-         
-        --base-font-family: '仓耳状元楷-CJK', 'JetBrainsMonoNL-SemiBold-Scaled', 'JetBrainsMonoNL-SemiBold', 'PingFang SC', 'Microsoft YaHei', 'SimSun', sans-serif;
-    }
-</style>
-
-<style>
-    @font-face {
-        font-family: 'JetBrains Mono';
-        src: url('http://localhost:1313/font/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Regular.ttf') format('truetype');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
-        font-family: 'JetBrains Mono';
-        src: url('http://localhost:1313/font/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Bold.ttf') format('truetype');
-        font-weight: 700;
-        font-style: normal;
-        font-display: swap;
-    }
-    :root {
-        --code-font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
-        --article-font-size: 2.0rem;
-        --article-line-height: 1.8;
-    }
-    @media (min-width: 768px) {
-        :root { --article-font-size: 2.2rem; }
-    }
-</style>
 
 <meta name="msvalidate.01" content="FAC513CEAE2D9EFA777C2EB1C88725ED">
 
@@ -721,17 +675,6 @@ class Cursor {
                 
                 >
             </script><script type="text/javascript" src="/ts/main.3576d118206e95f9a315381d00012a67e6f6de851d125e10b5a6a65073d8907d.js" defer></script>
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
-
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-
-        document.head.appendChild(customFont);
-    }());
-</script>
 
 <style>
     #TableOfContents > ul ul,
@@ -953,77 +896,12 @@ class Cursor {
 
 
 <style>
-         
-        * {
-            font-family: var(--base-font-family) !important;
-        }
-
-         
-        .article-content {
-            font-size: var(--article-font-size) !important;
-            line-height: var(--article-line-height) !important;
-        }
-
-         
-        code,
-        kbd,
-        samp,
-        pre,
-        .article-content code,
-        .article-content pre,
-        .article-content pre code,
-        .article-content .highlight,
-        .article-content .highlight pre,
-        .article-content .highlight code,
-        .highlight,
-        .highlight code,
-        .highlight pre {
-            font-family: var(--code-font-family) !important;
-        }
-
-         
-        .article-content code,
-        .article-content pre,
-        .article-content pre code,
-        .article-content .highlight pre,
-        .article-content .highlight .chroma,
-        .article-content .highlight .chroma .lnt,
-        .article-content .highlight .chroma .ln,
-        .article-content .highlight .chroma .cl,
-        .article-content .highlight .chroma .line {
-            font-size: 1.6rem !important;
-            line-height: 1.4 !important;
-        }
-
-        .article-content .highlight pre,
-        .article-content .highlight pre code,
-        .article-content .highlight .chroma,
-        .article-content .highlight .chroma .lnt,
-        .article-content .highlight .chroma .ln,
-        .article-content .highlight .chroma .cl,
-        .article-content .highlight .chroma .line {
-            white-space: pre !important;
-            word-break: normal !important;
-            overflow-wrap: normal !important;
-        }
-
-         
-        .left-sidebar {
-            font-family: var(--base-font-family) !important;
-        }
-
-         
-        .left-sidebar .site-name {
-            font-size: 2.2rem !important;
-            font-weight: bold !important;
-        }
-
+        .left-sidebar .site-name,
         .left-sidebar .site-name a {
-            font-size: 2.2rem !important;
-            font-weight: bold !important;
+            font-size: 2.4rem;
+            font-weight: 500;
         }
 
-         
         .left-sidebar .site-description {
             font-size: 1.8rem !important;
             line-height: 1.4 !important;
@@ -1050,7 +928,7 @@ class Cursor {
         .left-sidebar nav li span,
         .left-sidebar .sidebar-menu li a,
         .left-sidebar .sidebar-menu li span {
-            font-size: 1.6rem !important;
+            font-size: var(--menu-text-size) !important;
             line-height: 1.2 !important;
             transition: transform 0.25s ease !important;
         }
@@ -1072,7 +950,7 @@ class Cursor {
 
          
         .left-sidebar #dark-mode-toggle span {
-            font-size: 1.6rem !important;
+            font-size: var(--menu-text-size) !important;
             line-height: 1.2 !important;
             display: inline-block;
             white-space: nowrap;
@@ -1101,7 +979,7 @@ class Cursor {
 
          
         .left-sidebar .menu-social {
-            font-size: 1.6rem !important;
+            font-size: var(--menu-text-size) !important;
         }
 
          
@@ -1109,7 +987,7 @@ class Cursor {
         body .left-sidebar .menu li span,
         body .left-sidebar #main-menu li a,
         body .left-sidebar #main-menu li span {
-            font-size: 1.6rem !important;
+            font-size: var(--menu-text-size) !important;
             line-height: 1.2 !important;
         }
 
