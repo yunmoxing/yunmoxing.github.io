@@ -1362,11 +1362,11 @@ class Cursor {
 
 
 <div id="aplayer"></div>
-<script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+<script src="/js/aplayer-1.10.1/APlayer.min.js"></script>
 
 <script>
     
-    const staticDir = 'http:\/\/localhost:1313\/' + 'music/';
+    const staticDir = '\/music\/';
     const songs = [
         '倒数 - G.E.M.邓紫棋',
         '句号 - G.E.M.邓紫棋',
@@ -1412,6 +1412,7 @@ class Cursor {
     const ap = new APlayer({
         container: document.getElementById('aplayer'),
         fixed: true,
+        preload: 'metadata',
         lrcType: 3,
         audio: audios
     });
@@ -1420,56 +1421,38 @@ class Cursor {
     const STORAGE_KEY = 'aplayer_play_state_v1';
 
     
-    function restorePlayState() {
-        try {
-            const json = localStorage.getItem(STORAGE_KEY);
-            if (!json) return;
-            const state = JSON.parse(json);
-            if (!state) return;
+    let resumeTime = 0;
+    try {
+        const state = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (state && Number.isInteger(state.index) && state.index >= 0 && state.index < audios.length) {
+            if (state.index !== ap.list.index) ap.list.switch(state.index);
+            if (Number.isFinite(state.currentTime)) resumeTime = state.currentTime;
+            if (state.paused === false) ap.play();
+        }
+    } catch (_) {}
 
-            
-            if (typeof state.index === 'number' && state.index >= 0 && state.index < ap.list.audios.length) {
-                ap.list.switch(state.index);
-            }
-
-            
-            const targetTime = Number(state.currentTime || 0);
-            if (!Number.isNaN(targetTime) && targetTime > 0) {
-                setTimeout(() => {
-                    try { ap.seek(targetTime); } catch (e) {}
-                }, 300);
-            }
-
-            
-            if (state.paused === false) {
-                setTimeout(() => { try { ap.play(); } catch (e) {} }, 350);
-            }
-        } catch (_) {}
-    }
-
-    
     function persistPlayState() {
+        if (ap.audio.readyState < 1) return;
         try {
-            const state = {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 index: ap.list.index,
-                currentTime: ap.audio ? ap.audio.currentTime : 0,
-                paused: ap.paused
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                currentTime: ap.audio.currentTime,
+                paused: ap.audio.paused
+            }));
         } catch (_) {}
     }
 
-    
+
+    ap.on('listswitch', () => { resumeTime = 0; });
+    ap.on('loadedmetadata', () => {
+        if (resumeTime > 0) ap.seek(resumeTime);
+        resumeTime = 0;
+        persistPlayState();
+    });
     ap.on('timeupdate', persistPlayState);
-    ap.on('listswitch', persistPlayState);
     ap.on('pause', persistPlayState);
     ap.on('play', persistPlayState);
-
-    
-    window.addEventListener('beforeunload', persistPlayState);
-
-    
-    window.addEventListener('load', restorePlayState);
+    window.addEventListener('pagehide', persistPlayState);
 </script>
 
 
