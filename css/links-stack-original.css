@@ -1,7 +1,14 @@
-/* Keep the site's grid and image sizing. Restore Stack-style compact link cards. */
+/* Match the reference cards while retaining existing sizes and grid settings. */
 body.article-page.page-links .article-list--compact.links:not(.links--friends) article {
-    border: 1px solid rgba(31, 35, 40, 0.05);
     border-radius: 36px;
+}
+
+@media (min-width: 1024px) {
+    body.article-page.page-links .article-list--compact.links:not(.links--friends) article,
+    body.article-page.page-links .article-list--compact.links:not(.links--friends) article:hover {
+        border-color: transparent;
+        box-shadow: var(--shadow-l2);
+    }
 }
 
 body.article-page.page-links .article-list--compact.links .article-title {
