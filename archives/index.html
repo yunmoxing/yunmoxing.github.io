@@ -568,7 +568,7 @@ class Cursor {
     <header>
         
         <h2 class="section-title"><label for="archive-keyword">搜索</label></h2>
-        <form class="search-form widget archive-search" role="search" action="/search/" method="get">
+        <form class="search-form widget archive-search" role="search" action="/archives/" method="get" data-json="/search/index.json">
             <p>
                 <input id="archive-keyword" type="search" name="keyword" required placeholder="输入关键词..." />
                 <button type="submit" aria-label="搜索"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -581,6 +581,20 @@ class Cursor {
 </button>
             </p>
         </form>
+        <script>
+            document.querySelector(".archive-search").addEventListener("submit", function (event) {
+                event.preventDefault();
+                this.elements.keyword.dispatchEvent(new Event("input"));
+            });
+        </script>
+        <div class="search-result hidden" aria-live="polite" style="margin-bottom: 3.5rem">
+            <h3 class="search-result--title section-title"></h3>
+            <div class="search-result--list article-list--compact"></div>
+        </div>
+
+        <script>
+            window.searchResultTitleTemplate = "#PAGES_COUNT 个结果 （用时 #TIME_SECONDS 秒）"
+        </script><script type="text/javascript" src="/ts/search.js" defer></script>
         
         <h2 class="section-title">分类</h2>
         <div class="subsection-list">
