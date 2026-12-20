@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://yunmoxing.github.io/p/emoji-support/'>
 
-<link rel="stylesheet" href="/scss/style.min.a8bfd178afb2d50967b46a56bf9e4732785f53e685ca04eb95d650265313f74c.css">
+<link rel="stylesheet" href="/scss/style.min.d7322ed5e8757da68cc5df8a7d7e7b9bad0690561ae7ef23619335a9b3e5a913.css">
 <meta property='og:title' content="Emoji Support">
 <meta property='og:description' content="Guide to emoji usage in Hugo">
 <meta property='og:url' content='https://yunmoxing.github.io/p/emoji-support/'>
@@ -717,7 +717,7 @@ class Cursor {
 
 
 
-        <span>Licensed under CC BY-NC-SA 4.0</span>
+        <span>根据 CC BY-NC-SA 4.0 协议授权</span>
     </section>
     
     <div class="post-reward">
@@ -974,7 +974,10 @@ class Cursor {
         display: none;
         position: fixed;
         bottom: 30px;
-        left: 1220px;  
+        translate: -50% 0;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
         z-index: 99;
         cursor: pointer;
         width: 30px;
@@ -992,49 +995,32 @@ class Cursor {
 
 
 <script>
-    
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main.main');
+        const sidebar = document.querySelector('.right-sidebar');
+        if (!main || !sidebar) return;
 
-    function initScrollTop() {
-        let rightSideBar = document.querySelector(".right-sidebar");
-        if (!rightSideBar) {
-            return;
+        const btn = document.createElement('button');
+        btn.id = 'backTopBtn';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', '返回顶部');
+        sidebar.appendChild(btn);
+        btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        
+        function positionButton() {
+            const start = main.getBoundingClientRect().right;
+            const end = sidebar.getBoundingClientRect().left;
+            btn.style.left = (start + end) / 2 + 'px';
         }
-        
-        let btn = document.createElement("div");
-        btn.id = "backTopBtn";
-        btn.onclick = backToTop
-        rightSideBar.appendChild(btn)
-        
-        window.addEventListener('scroll', function() {
-            
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                btn.style.display = "block";
-            } else {
-                btn.style.display = "none";
-            }
-        });
-    }
-
-    
-
-    function backToTop(){
-        window.scrollTo({ top: 0, behavior: "smooth" })
-    }
-
-    
-    document.addEventListener('DOMContentLoaded', function() {
-        initScrollTop();
-        
-        
-        setTimeout(function() {
-            const darkModeToggle = document.getElementById('dark-mode-toggle');
-            if (darkModeToggle) {
-                console.log('颜色切换按钮找到:', darkModeToggle);
-                console.log('按钮点击事件监听器数量:', darkModeToggle.onclick ? 1 : 0);
-            } else {
-                console.warn('颜色切换按钮未找到');
-            }
-        }, 1000);
+        function updateVisibility() {
+            btn.style.display = window.scrollY > 20 ? 'block' : 'none';
+        }
+        new ResizeObserver(positionButton).observe(main);
+        window.addEventListener('resize', positionButton);
+        window.addEventListener('scroll', updateVisibility, { passive: true });
+        positionButton();
+        updateVisibility();
     });
 </script>
 

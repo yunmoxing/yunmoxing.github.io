@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://yunmoxing.github.io/%E5%85%B3%E4%BA%8Eabout/'>
 
-<link rel="stylesheet" href="/scss/style.min.a8bfd178afb2d50967b46a56bf9e4732785f53e685ca04eb95d650265313f74c.css">
+<link rel="stylesheet" href="/scss/style.min.d7322ed5e8757da68cc5df8a7d7e7b9bad0690561ae7ef23619335a9b3e5a913.css">
 <meta property='og:title' content="关于|About">
 <meta property='og:description' content="关于我 博物馆里褪色的绢本，或许连最精密的仪器都复原不了最初的墨痕\n一介凡人，04年10月3日生人，不喜读书，好玩，所以现在是名名不见经传大学的名不见经传的大三学生，自作孽，不可活啊╥﹏╥&hellip;\n活了二十有一，还挺年轻，这些年有欢乐也有痛苦，有满足也有遗憾，篇幅有限（纯懒，嘿嘿），不多赘述 喜好颇杂，诸如天文，地理，军事，科学，非遗，国漫，赛车，航天等等，却多为涉猎，并无深耕（翻译成现代汉语就是都了解一点，但都不想多了解一点），爱看点小说，尤其喜欢汪曾祺老先生的作品（昆明这辈子得去逛逛），如果有同样爱好，鄙人也是非常欢迎QQ或微信互相交流的\n">
 <meta property='og:url' content='https://yunmoxing.github.io/%E5%85%B3%E4%BA%8Eabout/'>
@@ -922,7 +922,7 @@ class Cursor {
 
 
 
-        <span>Licensed under CC BY-NC-SA 4.0</span>
+        <span>根据 CC BY-NC-SA 4.0 协议授权</span>
     </section>
     <section class="article-lastmod">
         <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1126,7 +1126,10 @@ class Cursor {
         display: none;
         position: fixed;
         bottom: 30px;
-        left: 1220px;  
+        translate: -50% 0;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
         z-index: 99;
         cursor: pointer;
         width: 30px;
@@ -1144,49 +1147,32 @@ class Cursor {
 
 
 <script>
-    
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main.main');
+        const sidebar = document.querySelector('.right-sidebar');
+        if (!main || !sidebar) return;
 
-    function initScrollTop() {
-        let rightSideBar = document.querySelector(".right-sidebar");
-        if (!rightSideBar) {
-            return;
+        const btn = document.createElement('button');
+        btn.id = 'backTopBtn';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', '返回顶部');
+        sidebar.appendChild(btn);
+        btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        
+        function positionButton() {
+            const start = main.getBoundingClientRect().right;
+            const end = sidebar.getBoundingClientRect().left;
+            btn.style.left = (start + end) / 2 + 'px';
         }
-        
-        let btn = document.createElement("div");
-        btn.id = "backTopBtn";
-        btn.onclick = backToTop
-        rightSideBar.appendChild(btn)
-        
-        window.addEventListener('scroll', function() {
-            
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                btn.style.display = "block";
-            } else {
-                btn.style.display = "none";
-            }
-        });
-    }
-
-    
-
-    function backToTop(){
-        window.scrollTo({ top: 0, behavior: "smooth" })
-    }
-
-    
-    document.addEventListener('DOMContentLoaded', function() {
-        initScrollTop();
-        
-        
-        setTimeout(function() {
-            const darkModeToggle = document.getElementById('dark-mode-toggle');
-            if (darkModeToggle) {
-                console.log('颜色切换按钮找到:', darkModeToggle);
-                console.log('按钮点击事件监听器数量:', darkModeToggle.onclick ? 1 : 0);
-            } else {
-                console.warn('颜色切换按钮未找到');
-            }
-        }, 1000);
+        function updateVisibility() {
+            btn.style.display = window.scrollY > 20 ? 'block' : 'none';
+        }
+        new ResizeObserver(positionButton).observe(main);
+        window.addEventListener('resize', positionButton);
+        window.addEventListener('scroll', updateVisibility, { passive: true });
+        positionButton();
+        updateVisibility();
     });
 </script>
 
