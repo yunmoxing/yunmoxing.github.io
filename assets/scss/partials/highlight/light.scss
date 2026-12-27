@@ -2,11 +2,11 @@
  * 站点覆盖主题的同名文件（themes/hugo-theme-stack-4.0.4/assets/scss/partials/highlight/light.scss），
  * 主题原版是 Monokai 的 100 多条逐 token 配色。
  * 亮色模式用浅色代码块，配色是 Monokai Pro 的浅色版（色值参考 monokai-pro.nvim 的 light 色板，
- * 其中几个颜色在淡紫底上略作加深以保证可读），底色沿用站点原来的淡紫。
+ * 其中几个颜色略作加深以保证可读），底色是浅灰色。
  * 规则写在本目录的 common.scss，这里只定义色值；本文件会被主题 variables.scss 的 [data-scheme="light"] 块 @import。
  */
 
-$code-bg: #f3f1ff;           /* 代码块底色（淡紫） */
+$code-bg: #f3f3f3;           /* 代码块底色（浅灰） */
 $code-text: #29242a;         /* 正文、变量 */
 $code-red: #d63a6c;          /* 关键字、运算符、HTML 标签 */
 $code-green: #1f8a5b;        /* 函数 */

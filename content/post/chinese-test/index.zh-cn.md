@@ -134,7 +134,7 @@ categories:
 ```
 
 ## 代码高亮示例
-以下是一些不同语言的代码示例。代码块使用 Monokai Pro 配色：亮色模式是淡紫底的浅色块，暗色模式是 Monokai Pro 的深色块。
+以下是一些不同语言的代码示例。代码块使用 Monokai Pro 配色：亮色模式是浅灰色底的浅色块，暗色模式是 Monokai Pro 的深色块。
 
 **JavaScript 代码**
 ```javascript
