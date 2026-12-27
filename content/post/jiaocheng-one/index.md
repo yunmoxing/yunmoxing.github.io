@@ -107,113 +107,17 @@ git push -u origin main
 ## Github Actions自动部署
 上一节的方式每次改完博客都要重新执行`hugo -D`，再把`public`文件夹传一遍，时间一长难免麻烦。改用 **GitHub Actions** 后，只需要把博客的**源码**传到GitHub，剩下的构建和发布它会自动完成，以后写完文章只要`git push`一下，等一分钟左右就能上线（还没创建仓库的话，先完成上一节的第 (1) 步）
 
-- (1)进入仓库的 `Settings -> Pages`，在 `Build and deployment -> Source` 里把 **Deploy from a branch** 改成 **GitHub Actions**（上一节这里选的是main分支，改过来之后Pages就不再直接读取分支里的网页，而是等Actions构建完成后再发布）
+- 进入仓库的 `Settings -> Pages`，在 `Build and deployment -> Source` 里把 **Deploy from a branch** 改成 **GitHub Actions**（上一节这里选的是main分支，改过来之后Pages就不再直接读取分支里的网页，而是等Actions构建完成后再发布）
 
 ![截图13](jietu13.jpg)
 
-- (2)在博客根目录（`hugo.yaml`所在的那一层文件夹，不是`public`）新建文件夹 **.github**，在里面新建文件夹 **workflows**，再在里面新建文件 **deploy.yaml**，粘贴以下内容后保存（`.github`开头有一个点；用记事本保存时「保存类型」选**所有文件**，否则会变成`deploy.yaml.txt`，Actions不会识别）
-
-```yaml
-name: deploy
-
-# 代码提交到 main 分支时构建站点并发布到 GitHub Pages
-# 需在 Settings → Pages → Build and deployment → Source 选择 “GitHub Actions”
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-        - name: Checkout
-          uses: actions/checkout@v4
-          with:
-              fetch-depth: 0
-              submodules: recursive
-        - name: Get Hugo version
-          id: hugo-version
-          run: echo "version=$(tr -d '\r\n' < .hugo-version)" >> $GITHUB_OUTPUT
-        - name: Setup Hugo
-          uses: peaceiris/actions-hugo@v3
-          with:
-              hugo-version: ${{ steps.hugo-version.outputs.version }}
-        - name: Install Dart Sass
-          run: |
-              curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/2.2.0/dart-sass-2.2.0-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tgz"
-              echo "6e9b1ab103672d78b90bcd5e3bf7cf3c30ba8cc934764a6d0d50d4fc446432d3  $RUNNER_TEMP/sass.tgz" | sha256sum -c -
-              tar -xzf "$RUNNER_TEMP/sass.tgz" -C "$RUNNER_TEMP"
-              echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
-
-        - name: Build Web
-          run: hugo --gc --minify
-
-        - name: Setup Pages
-          uses: actions/configure-pages@v5
-        - name: Upload artifact
-          uses: actions/upload-pages-artifact@v3
-          with:
-              path: ./public
-        - name: Deploy to GitHub Pages
-          id: deployment
-          uses: actions/deploy-pages@v4
-```
-
-其中 **Install Dart Sass** 那一步是因为stack主题编译样式时需要用到它，照抄即可，本博客用的也是这个文件 → [deploy.yaml](https://github.com/yunmoxing/yunmoxing.github.io/blob/main/.github/workflows/deploy.yaml)
-
-- (3)再在根目录新建文件 **.hugo-version**，里面写上自己的Hugo版本号（输入`hugo version`可以查看），例如
-
-```
-0.172.4
-```
-
-![截图14](jietu14.jpg)
-
-- (4)打开根目录的`.gitignore`（没有就新建一个），确保里面有下面几行（已有的不用重复写），这样构建出来的`public`和`hugo.exe`就不会被一起传上去
-
-```
-/public/
-/resources/_gen/
-.hugo_build.lock
-hugo.exe
-```
-
-- (5)在博客根目录右键 `Open Git Bash here`（和截图12一样），执行以下命令把源码推到仓库，第一次推送会弹出github的登录窗口，按提示登录即可
-
-```
-git init
-git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin {你的github仓库地址}
-git push -u origin main --force
-```
-
-{{< alert type="tip" >}}
-最后一条命令带了`--force`，是因为上一节已经往仓库里传过`public`里的文件，这里需要用源码把它们替换掉；如果仓库是空的，去掉`--force`也可以
-{{< /alert >}}
-
-- (6)推送完成后，前往仓库的 **Actions** 标签页，可以看到名为 **deploy** 的工作流正在运行，等它出现绿色对勾就说明部署成功（一般一分钟左右）；点进去还能看到每一步的执行情况，如果显示红色叉号，也能从这里看出是哪一步出了问题
+- 推送完成后，前往仓库的 **Actions** 标签页，可以看到名为 **deploy** 的工作流正在运行，等它出现绿色对勾就说明部署成功（一般一分钟左右）；点进去还能看到每一步的执行情况，如果显示红色叉号，也能从这里看出是哪一步出了问题
 
 ![截图15](jietu15.jpg)
 
 ![截图16](jietu16.jpg)
 
-- (7)访问 **https://{github用户名}.github.io**，博客就成功上线了。以后每次写完文章，在博客根目录打开git执行下面三条命令，稍等片刻就会自动更新
+- 访问 **https://{github用户名}.github.io**，博客就成功上线了。以后每次写完文章，在博客根目录打开git执行下面三条命令，稍等片刻就会自动更新
 
 ```
 git add .
