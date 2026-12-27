@@ -1,10 +1,11 @@
-// 霞鹜文楷 1.530：先加载页面需要的字形，新增内容用常用汉字库和系统字体兜底。
+// 霞鹜文楷 1.530：先加载页面需要的字形，其余汉字按 unicode-range 分块按需加载，
+// 只有文楷本身没有的字（emoji、颜文字符号等）才交给系统字体兜底。
 @import "wenkai-faces";
 
 :root {
-  --base-font-family: "LXGW WenKai", "KaiTi", "STKaiti", var(--sys-font-family, system-ui), sans-serif;
+  --base-font-family: "LXGW WenKai", var(--sys-font-family, system-ui), sans-serif;
   --article-font-family: var(--base-font-family);
-  --code-font-family: "LXGW WenKai Mono", "Cascadia Mono", Consolas, "LXGW WenKai", monospace;
+  --code-font-family: "LXGW WenKai Mono", "LXGW WenKai", monospace;
   --article-font-size: 1.7rem;
   --article-line-height: 1.8;
   --code-block-size: 1.6rem;
