@@ -731,7 +731,7 @@ body.template-archives .archive-category-swatch__seal-text {
   row-gap: .06em;
   color: #fff;
   font-family: var(--article-font-family);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 500;
   line-height: 1;
   text-shadow: 0 0 1px rgb(255 255 255 / 40%);
@@ -745,7 +745,7 @@ body.template-archives .archive-category-swatch__seal-text.is-col {
 
 body.template-archives .archive-category-swatch__seal-count {
   position: absolute;
-  top: 57%;
+  top: 42%;
   right: 17%;
   color: var(--card-background, #fff);
   font-family: var(--article-font-family);
