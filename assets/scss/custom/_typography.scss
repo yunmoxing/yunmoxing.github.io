@@ -6,20 +6,17 @@
   --base-font-family: "LXGW WenKai", var(--sys-font-family, system-ui), sans-serif;
   --article-font-family: var(--base-font-family);
   --code-font-family: "LXGW WenKai Mono", "LXGW WenKai", monospace;
-  --article-font-size: 1.7rem;
+  --article-font-size: 1.6rem;
   --article-line-height: 1.8;
-  --code-block-size: 1.6rem;
-  --code-inline-size: 1.7rem;
-  --menu-text-size: 1.5rem;
+  --code-block-size: 1.4rem;
+  --code-inline-size: 1.5rem;
+  // 侧栏菜单与右侧目录链接同为 1.6rem，各窗口宽度下保持一致。
+  --menu-text-size: 1.6rem;
 
   @include respond(md) {
-    --article-font-size: 1.8rem;
-    --code-block-size: 1.8rem;
-    --code-inline-size: 1.8rem;
-  }
-
-  @include respond(xl) {
-    --menu-text-size: 1.6rem;
+    --article-font-size: 1.7rem;
+    --code-block-size: 1.5rem;
+    --code-inline-size: 1.6rem;
   }
 }
 
@@ -70,9 +67,15 @@ body {
   @include respond(xl) { font-size: 2.6rem; }
 }
 
+// 文章页标题与首页列表标题保持一致：缩小字号，用 700 + 描边加粗（文楷最粗只有 Medium）。
 .article-page .main-article .article-title-wrapper .article-title {
-  font-size: 2.6rem;
-  @include respond(md) { font-size: 3rem; }
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.35px currentColor;
+  paint-order: stroke fill;
+  @include respond(md) { font-size: 2.1rem; }
+  @include respond(xl) { font-size: 2.2rem; }
 }
 
 .article-title-wrapper .article-subtitle {
@@ -86,10 +89,11 @@ body {
     line-height: 1.45;
   }
 
-  h1 { font-size: 1.4em; margin-top: 2.5rem; margin-bottom: 2rem; }
-  h2 { font-size: 1.28em; margin-top: 2.2rem; margin-bottom: 1.5rem; }
-  h3 { font-size: 1.14em; margin-top: 1.8rem; margin-bottom: 1.2rem; }
-  h4 { font-size: 1.06em; margin-top: 1.5rem; margin-bottom: 1rem; }
+  // 标题缩小后，文内各级标题的比例同步收一收，避免比页面标题还大。
+  h1 { font-size: 1.3em; margin-top: 2.5rem; margin-bottom: 2rem; }
+  h2 { font-size: 1.2em; margin-top: 2.2rem; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.1em; margin-top: 1.8rem; margin-bottom: 1.2rem; }
+  h4 { font-size: 1.04em; margin-top: 1.5rem; margin-bottom: 1rem; }
   h5 { font-size: 1em; margin-top: 1.2rem; margin-bottom: .8rem; }
   h6 { font-size: 1em; margin-top: 1rem; margin-bottom: .6rem; }
 }
