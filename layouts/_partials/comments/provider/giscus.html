@@ -1,0 +1,60 @@
+{{- with .Site.Params.comments.giscus -}}
+{{- /* 覆盖主题自带的 giscus 模板：首屏就按站点当前亮暗加载对应主题，切换亮暗时同步给评论 iframe。 */ -}}
+{{- $light := .lightTheme | absURL -}}
+{{- $dark := .darkTheme | absURL -}}
+<script>
+    (function () {
+        var scheme = document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light';
+        var giscus = document.createElement('script');
+        var attrs = {
+            'data-repo': '{{- .repo -}}',
+            'data-repo-id': '{{- .repoID -}}',
+            'data-category': '{{- .category -}}',
+            'data-category-id': '{{- .categoryID -}}',
+            'data-mapping': '{{- .mapping -}}',
+            'data-strict': '{{- .strict -}}',
+            'data-reactions-enabled': '{{- .reactionsEnabled -}}',
+            'data-emit-metadata': '{{- .emitMetadata -}}',
+            'data-input-position': '{{- .inputPosition -}}',
+            'data-lang': '{{- .lang -}}',
+            'data-loading': '{{- .loading -}}',
+            'data-theme': scheme === 'dark' ? '{{- $dark -}}' : '{{- $light -}}',
+        };
+        for (var key in attrs) giscus.setAttribute(key, attrs[key]);
+        giscus.src = 'https://giscus.app/client.js';
+        giscus.crossOrigin = 'anonymous';
+        giscus.async = true;
+        var here = document.currentScript;
+        here.parentNode.insertBefore(giscus, here);
+    })();
+</script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", function (e) {
+            if (e.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            setGiscusTheme(document.documentElement.dataset.scheme === "dark" ? '{{- $dark -}}' : '{{- $light -}}');
+        }
+    })();
+</script>
+{{- end -}}

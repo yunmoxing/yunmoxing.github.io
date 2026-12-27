@@ -69,16 +69,17 @@ params:
         provider: giscus
         giscus:
             repo: yunmoxing/yunmoxing.github.io
-            repoID: R_kgDOPxBj_Q
+            repoID: "R_kgDOSNgI3w"        # 本仓库（原 hugo-test）的 node id；需在仓库上安装 giscus 应用
             category: Announcements
-            categoryID: DIC_kwDOPxBj_c4Cvg3-
+            categoryID: "DIC_kwDOSNgI384DOduL"
             mapping: pathname
             strict: 0
             reactionsEnabled: 1
             emitMetadata: 0
             inputPosition: bottom
-            lightTheme: preferred_color_scheme
-            darkTheme: preferred_color_scheme
+            # 自定义主题：按 Stack 的亮/暗配色并使用霞鹜文楷，见 static/css/giscus/
+            lightTheme: /css/giscus/stack-light.css
+            darkTheme: /css/giscus/stack-dark.css
             lang: zh-CN
             loading: lazy
     widgets:
