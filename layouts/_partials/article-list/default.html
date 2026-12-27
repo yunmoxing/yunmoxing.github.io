@@ -32,14 +32,21 @@
     </div>
 
     <div class="home-post__content">
-        <h2 class="home-post__title">{{ .Title }}</h2>
-        {{- with .Description -}}
-            <p class="home-post__desc">{{ . }}</p>
+        <div class="home-post__text">
+            <h2 class="home-post__title">{{ .Title }}</h2>
+            {{- with .Description -}}
+                <p class="home-post__desc">{{ . }}</p>
+            {{- end -}}
+        </div>
+        {{- range first 1 $categories -}}
+            <a class="home-post__stamp" href="{{ .RelPermalink }}" aria-label="分类：{{ .LinkTitle }}"{{ with .Params.style }} style="--category-color: {{ .background }};"{{ end }}>
+                <span class="home-post__stamp-ink">
+                    <span class="home-post__stamp-head">YUNMOXING</span>
+                    <span class="home-post__stamp-tag">{{ .LinkTitle }}</span>
+                    <span class="home-post__stamp-foot">分类</span>
+                </span>
+            </a>
         {{- end -}}
         <a class="home-post__more" href="{{ .RelPermalink }}" aria-label="阅读全文：{{ .Title }}">阅读全文</a>
     </div>
-
-    {{- range first 1 $categories -}}
-        <a class="home-post__category" href="{{ .RelPermalink }}" {{ with .Params.style }}style="--category-badge-bg: {{ .background }}; --category-badge-color: {{ .color }};"{{ end }}>{{ .LinkTitle }}</a>
-    {{- end -}}
 </article>
