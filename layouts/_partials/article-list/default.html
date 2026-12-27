@@ -1,4 +1,45 @@
 {{ $image := partialCached "helper/cover" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" }}
-<article class="{{ if $image.exists }}has-image{{ end }}">
-    {{ partial "article/components/header-list" . }}
+{{ $categories := .GetTerms "categories" }}
+<article class="home-post{{ if $image.exists }} has-image{{ end }}">
+    <div class="home-post__media">
+        {{- if $image.exists -}}
+            {{- if $image.resource -}}
+                {{- $Permalink := $image.resource.RelPermalink -}}
+                {{- $Width := $image.resource.Width -}}
+                {{- $Height := $image.resource.Height -}}
+                {{- $Srcset := "" -}}
+
+                {{- if (default true .Site.Params.imageProcessing.cover.enabled) -}}
+                    {{- $thumbnail := $image.resource.Resize "800x q72" -}}
+                    {{- $thumbnailRetina := $image.resource.Resize "1600x q62" -}}
+                    {{- $Srcset = printf "%s 800w, %s 1600w" $thumbnail.RelPermalink $thumbnailRetina.RelPermalink -}}
+                    {{- $Permalink = $thumbnail.RelPermalink -}}
+                    {{- $Width = $thumbnail.Width -}}
+                    {{- $Height = $thumbnail.Height -}}
+                {{- end -}}
+
+                <img src="{{ $Permalink }}"
+                    {{ with $Srcset }}srcset="{{ . }}" sizes="(max-width: 767px) 100vw, (max-width: 1279px) 800px, 1000px"{{ end }}
+                    width="{{ $Width }}"
+                    height="{{ $Height }}"
+                    loading="lazy"
+                    decoding="async"
+                    alt="" />
+            {{- else -}}
+                <img src="{{ $image.permalink }}" loading="lazy" decoding="async" alt="" />
+            {{- end -}}
+        {{- end -}}
+    </div>
+
+    <div class="home-post__content">
+        <h2 class="home-post__title">{{ .Title }}</h2>
+        {{- with .Description -}}
+            <p class="home-post__desc">{{ . }}</p>
+        {{- end -}}
+        <a class="home-post__more" href="{{ .RelPermalink }}" aria-label="阅读全文：{{ .Title }}">阅读全文</a>
+    </div>
+
+    {{- range first 1 $categories -}}
+        <a class="home-post__category" href="{{ .RelPermalink }}" {{ with .Params.style }}style="--category-badge-bg: {{ .background }}; --category-badge-color: {{ .color }};"{{ end }}>{{ .LinkTitle }}</a>
+    {{- end -}}
 </article>
