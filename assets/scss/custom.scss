@@ -28,6 +28,9 @@
 
 // Keep the arrows at both ends without stretching the page numbers.
 .pagination {
+  width: 90%;
+  margin-inline: auto;
+
   .page-link:not(:first-child):not(:last-child) {
     flex: 0 1 72px;
     min-width: 32px;
@@ -1861,7 +1864,7 @@ body.template-home .home-post__content {
   position: absolute;
   inset: auto 0 0 0;
   z-index: 2;
-  min-height: 154px;
+  min-height: 136px;
   padding: 16px 18px;
   background: var(--card-background);
   display: flex;
@@ -1870,7 +1873,7 @@ body.template-home .home-post__content {
   color: var(--card-text-color-main);
 
   @include respond(md) {
-    min-height: 176px;
+    min-height: 160px;
     padding: 18px 30px;
   }
 }
