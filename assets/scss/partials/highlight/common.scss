@@ -1,0 +1,120 @@
+/**
+ * Monokai Pro 的语法配色，暗色色值取自官方仓库 monokai-pro/zed 的 themes/monokai-pro-ce.json。
+ * 只被站点自己的 light.scss / dark.scss 引入，主题 variables.scss 再把它们包进对应的 [data-scheme] 块，
+ * 所以这里只写 `.chroma` 开头的选择器，亮暗前缀由引入处自动加上。
+ */
+
+.chroma {
+    color: $code-text;
+    background-color: transparent;
+    /* 细滚动条：滑块颜色随亮暗模式变，轨道透明露出代码块底色 */
+    scrollbar-width: thin;
+    scrollbar-color: $code-scrollbar transparent;
+}
+
+/* 行号 */
+.chroma .ln {
+    margin-right: 0.4em;
+    padding: 0 0.4em;
+    color: $code-line-number;
+}
+
+/* hl_lines 指定的强调行 */
+.chroma .hl {
+    display: block;
+    width: 100%;
+    background-color: $code-line-highlight;
+}
+
+/* 注释 */
+.chroma :is(.c, .c1, .cm, .cs, .ch) {
+    color: $code-comment;
+    font-style: italic;
+}
+
+/* 预处理指令（#include、<!DOCTYPE html> 等） */
+.chroma :is(.cp, .cpf) {
+    color: $code-purple;
+}
+
+/* 关键字 */
+.chroma :is(.k, .kd, .kn, .kp, .kr, .ow) {
+    color: $code-red;
+}
+
+/* 关键字里的类型（int、class 等） */
+.chroma .kt {
+    color: $code-cyan;
+}
+
+/* 常量：数字、布尔、枚举、关键字常量 */
+.chroma :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .kc, .no, .l, .ld) {
+    color: $code-purple;
+}
+
+/* 字符串；转义序列、符号为紫色，正则为红色 */
+.chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .sh, .si, .sx, .dl) {
+    color: $code-yellow;
+}
+
+.chroma :is(.se, .ss) {
+    color: $code-purple;
+}
+
+.chroma .sr {
+    color: $code-red;
+}
+
+/* 函数、构造器、内置函数 */
+.chroma :is(.nf, .fm, .nb) {
+    color: $code-green;
+}
+
+/* 类型、命名空间、HTML 属性名、装饰器 */
+.chroma :is(.nc, .nn, .ne, .na, .nd) {
+    color: $code-cyan;
+}
+
+/* HTML 标签 */
+.chroma .nt {
+    color: $code-red;
+}
+
+/* 运算符 */
+.chroma .o {
+    color: $code-red;
+}
+
+/* 标点符号；err 是词法器对 </script> 这类嵌套标记的报错，按标点处理即可 */
+.chroma :is(.p, .err) {
+    color: $code-punctuation;
+}
+
+/* this / self 等内置变量 */
+.chroma .bp {
+    color: $code-text-dim;
+    font-style: italic;
+}
+
+/*
+ * CSS / SCSS：词法器把属性名（font-family 等）标成关键字 .k 或属性 .na，
+ * 而 Monokai Pro 里 CSS 属性名是正文色，类选择器是绿色，单位跟随数字，取值是常量色。
+ */
+.chroma code:is([data-lang="css"], [data-lang="less"], [data-lang="scss"], [data-lang="sass"]) :is(.k, .na) {
+    color: $code-text;
+}
+
+.chroma code:is([data-lang="css"], [data-lang="less"], [data-lang="scss"], [data-lang="sass"]) :is(.kt, .ni) {
+    color: $code-purple;
+}
+
+/* SCSS 词法器把属性和取值之间的冒号标成运算符，这里按标点处理 */
+.chroma code:is([data-lang="css"], [data-lang="less"], [data-lang="scss"], [data-lang="sass"]) .o {
+    color: $code-punctuation;
+}
+
+.chroma code:is([data-lang="scss"], [data-lang="sass"]) .nc {
+    color: $code-green;
+}
+
+/* 其余名称（变量、属性、普通标识符）跟随 .chroma 的正文色，不单独写 */

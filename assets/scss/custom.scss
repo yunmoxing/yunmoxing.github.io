@@ -919,14 +919,8 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
   }
   .code-toggle { z-index: 1; }
 }
-[data-scheme="light"] .article-content .highlight.is-foldable {
-  --pre-background-color: #F3F1FF;
-}
-//----------------------------------------------
-// light模式下的代码块样式调整
-[data-scheme="light"] .article-content .highlight {
-  background-color: #F3F1FF;
-}
+// 代码块底色（.highlight 与上面的折叠渐变都读 --pre-background-color）由
+// assets/scss/partials/highlight/light.scss、dark.scss 给出：亮色是淡紫浅色块，暗色是 Monokai Pro 的深色。
 
 
 //---------------------------------------------------
@@ -2081,7 +2075,7 @@ body.article-page .main-article .article-category a:hover {
 @import "custom/reward";
 
 // 代码高亮配色不在这里写：主题的 Monokai 逐 token 规则已被站点同名的
-// assets/scss/partials/highlight/light.scss、dark.scss 覆盖为统一三色。
+// assets/scss/partials/highlight/ 下的 light.scss、dark.scss、common.scss 覆盖为 Monokai Pro。
 
 //链接样式
 a[linkscss="true"],
