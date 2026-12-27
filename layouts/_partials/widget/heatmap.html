@@ -3,7 +3,7 @@
 {{ $posts = where $posts "Params.hidden" "!=" true }}
 {{ $counts := newScratch }}
 {{ $peak := 1 }}
-{{ range $posts.GroupByLastmod "2006-01" }}
+{{ range $posts.GroupByDate "2006-01" }}
     {{ $counts.Set .Key (len .Pages) }}
     {{ $peak = math.Max $peak (len .Pages) }}
 {{ end }}
@@ -13,7 +13,7 @@
     <div class="widget-icon">{{ partial "helper/icon" "infinity" }}</div>
     <h2 class="widget-title section-title">{{ T "widget.archives.title" }}</h2>
     <div class="widget-archive--list">
-        {{ range $posts.GroupByLastmod "2006" }}
+        {{ range $posts.GroupByDate "2006" }}
         {{ $year := .Key }}
         <div class="archives-year">
             <a href="{{ $url }}#{{ $year }}">

@@ -39,23 +39,7 @@
 
     {{ $showReadingTime := $context.Params.readingTime | default ($context.Site.Params.article.readingTime) }}
     {{ $showDate := not $context.Date.IsZero }}
-    {{ $scratch := newScratch }}
-    {{ $scratch.Set "showLastMod" false }}
-    {{ with $context.File }}
-        {{ $sourcePath := printf "content/%s" .Path }}
-        {{ if fileExists $sourcePath }}
-            {{ $source := readFile $sourcePath }}
-            {{ $frontMatter := "" }}
-            {{ if hasPrefix $source "---" }}
-                {{ $parts := split $source "---" }}
-                {{ if ge (len $parts) 3 }}
-                    {{ $frontMatter = index $parts 1 }}
-                {{ end }}
-            {{ end }}
-            {{ $scratch.Set "showLastMod" (gt (len (findRE `(?mi)^lastmod\s*:` $frontMatter 1)) 0) }}
-        {{ end }}
-    {{ end }}
-    {{ $showLastMod := $scratch.Get "showLastMod" }}
+    {{ $showLastMod := ne $context.Lastmod $context.Date }}
     {{ $showFooter := or $showDate $showReadingTime $showLastMod }}
     {{ if $showFooter }}
     <footer class="article-time">
@@ -72,7 +56,7 @@
                     <div class="article-meta-item article-time--lastmod-inline">
                         {{ partial "helper/icon" "pencil-minus" }}
                         <time class="article-time--lastmod">
-                            {{ $context.Lastmod | time.Format "2006-01-02" }}
+                            {{ $context.Lastmod | time.Format (or $context.Site.Params.dateFormat.lastUpdated "2006-01-02 15:04") }}
                         </time>
                     </div>
                 {{ end }}
