@@ -1957,8 +1957,8 @@ body.template-home .home-post__stamp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
+  width: 80px;
+  height: 80px;
   margin-right: 2px;
   color: color-mix(in srgb, var(--category-color, #64748b) 56%, #1e293b);
   text-decoration: none;
@@ -1967,8 +1967,8 @@ body.template-home .home-post__stamp {
   transition: transform .3s ease, opacity .3s ease, color .3s ease;
 
   @include respond(md) {
-    width: 84px;
-    height: 84px;
+    width: 98px;
+    height: 98px;
   }
 
   &:hover {
@@ -1990,55 +1990,57 @@ body.template-home .home-post__stamp-ink {
   place-content: center;
   justify-items: center;
   gap: 2px;
-  padding: 0 5px;
+  padding: 0 6px;
   border: 1.5px solid color-mix(in srgb, currentColor 62%, transparent);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 3.5px color-mix(in srgb, currentColor 26%, transparent);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, currentColor 26%, transparent);
   text-align: center;
   line-height: 1.2;
   font-family: var(--article-font-family);
 
   @include respond(md) {
     gap: 3px;
-    padding: 0 6px;
-    box-shadow: inset 0 0 0 4.5px color-mix(in srgb, currentColor 26%, transparent);
+    padding: 0 7px;
+    box-shadow: inset 0 0 0 5px color-mix(in srgb, currentColor 26%, transparent);
   }
 }
 
 body.template-home .home-post__stamp-head {
   font-family: var(--code-font-family);
-  font-size: .5rem;
+  font-size: .56rem;
   letter-spacing: .1em;
   opacity: .78;
   white-space: nowrap;
 
   @include respond(md) {
-    font-size: .58rem;
-    letter-spacing: .16em;
+    font-size: .66rem;
+    letter-spacing: .14em;
   }
 }
 
 body.template-home .home-post__stamp-tag {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   letter-spacing: .04em;
   line-height: 1.25;
   white-space: nowrap;
 
   @include respond(md) {
-    font-size: 1.25rem;
+    font-size: 1.45rem;
   }
 }
 
 body.template-home .home-post__stamp-foot {
   padding-top: 2px;
   border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
-  font-size: .58rem;
-  letter-spacing: .12em;
-  opacity: .8;
+  font-family: var(--code-font-family);
+  font-size: .64rem;
+  letter-spacing: .04em;
+  opacity: .82;
+  white-space: nowrap;
 
   @include respond(md) {
     padding-top: 3px;
-    font-size: .68rem;
+    font-size: .74rem;
   }
 }
 
@@ -2089,6 +2091,11 @@ body.template-home .home-post__desc {
   body.template-home .home-post__more::after {
     transition: none !important;
   }
+}
+
+// 文章页不显示分类色块（首页分类已改为右下圆形印章）
+body.article-page .main-article .article-category {
+  display: none;
 }
 
 // 文章页分类色块：与主页保持一致
@@ -2165,7 +2172,8 @@ body.article-page .main-article .article-category a:hover {
 //首页一言板块样式
 .welcome-banner {
   position: relative;
-  margin: -2rem 0 -1rem 0;
+  width: 90%;
+  margin: -2rem auto -1rem;
   padding: 1.2rem 2rem;
   background: var(--card-background);
   border-radius: 20px;

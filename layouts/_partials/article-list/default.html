@@ -1,5 +1,6 @@
 {{ $image := partialCached "helper/cover" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" }}
 {{ $categories := .GetTerms "categories" }}
+{{ $lastmod := .Lastmod.Format "2006-01-02" }}
 <article class="home-post{{ if $image.exists }} has-image{{ end }}">
     <div class="home-post__media">
         {{- if $image.exists -}}
@@ -43,7 +44,7 @@
                 <span class="home-post__stamp-ink">
                     <span class="home-post__stamp-head">YUNMOXING</span>
                     <span class="home-post__stamp-tag">{{ .LinkTitle }}</span>
-                    <span class="home-post__stamp-foot">分类</span>
+                    <span class="home-post__stamp-foot">{{ $lastmod }}</span>
                 </span>
             </a>
         {{- end -}}
