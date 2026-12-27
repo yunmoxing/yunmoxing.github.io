@@ -55,8 +55,10 @@
                     <div class="separator">|</div>
                     <div class="article-meta-item article-time--lastmod-inline">
                         {{ partial "helper/icon" "pencil-minus" }}
+                        {{- $lastmodFormat := or $context.Site.Params.dateFormat.lastUpdated "2006-01-02 15:04" -}}
+                        {{- if eq ($context.Lastmod.Format "15:04") "00:00" -}}{{- $lastmodFormat = "2006-01-02" -}}{{- end -}}
                         <time class="article-time--lastmod">
-                            {{ $context.Lastmod | time.Format (or $context.Site.Params.dateFormat.lastUpdated "2006-01-02 15:04") }}
+                            {{ $context.Lastmod | time.Format $lastmodFormat }}
                         </time>
                     </div>
                 {{ end }}

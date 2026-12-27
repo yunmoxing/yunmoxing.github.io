@@ -12,7 +12,9 @@
     <section class="article-lastmod">
         {{ partial "helper/icon" "clock" }}
         <span>
-            {{ T "article.lastUpdatedOn" }} {{ .Lastmod | time.Format ( or .Site.Params.dateFormat.lastUpdated "2006-01-02 15:04" ) }}
+            {{- $lastmodFormat := or .Site.Params.dateFormat.lastUpdated "2006-01-02 15:04" -}}
+            {{- if eq (.Lastmod.Format "15:04") "00:00" -}}{{- $lastmodFormat = "2006-01-02" -}}{{- end -}}
+            {{ T "article.lastUpdatedOn" }} {{ .Lastmod | time.Format $lastmodFormat }}
         </span>
     </section>
     {{- end -}}
