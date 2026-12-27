@@ -78,9 +78,10 @@ body {
   @include respond(xl) { font-size: 2.2rem; }
 }
 
+// 文章副标题（首页列表与文章页同一处）：比标题小一档，略大于下方的日期等元信息。
 .article-title-wrapper .article-subtitle {
-  font-size: 1.6rem;
-  @include respond(md) { font-size: 1.8rem; }
+  font-size: 1.4rem;
+  @include respond(md) { font-size: 1.5rem; }
 }
 
 .article-content {

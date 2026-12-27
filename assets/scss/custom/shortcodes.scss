@@ -68,7 +68,7 @@
   margin-left: 0.5rem;
   color: var(--content);
   font-family: var(--base-font-family);
-  font-size: 19px;
+  font-size: 1.6rem; /* 与正文同号，靠字重区分；手机端见下方媒体查询 */
   font-weight: 600;
   width: fit-content;
   display: inline-block;

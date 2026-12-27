@@ -1,10 +1,4 @@
-{{- $button := .Get "button" | default "left" -}}
-{{- $text := .Get "text" | default "" -}}
-{{- $size := .Get "size" | default "normal" -}}
+{{- /* 鼠标按键：与键盘按键同款的纯文字 kbd 标签，不再加载 shubiao.png。没写 text 时显示 button。 */ -}}
+{{- $text := .Get "text" | default (.Get "button") -}}
 
-<span class="mouse-container mouse-size-{{ $size }}">
-  <img src="/img/shubiao.png" alt="鼠标" class="mouse-icon" />
-  {{- if $text -}}
-    <span class="mouse-text">{{ $text }}</span>
-  {{- end -}}
-</span>
+<kbd class="kbd-mouse">{{ $text }}</kbd>

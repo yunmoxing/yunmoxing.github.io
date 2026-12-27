@@ -1,0 +1,47 @@
+/**
+ * 站点覆盖主题的同名文件（themes/hugo-theme-stack-4.0.4/assets/scss/partials/highlight/dark.scss）。
+ * 与 light.scss 同一套三色（注释灰、字符串/数字蓝、关键字/HTML 标签紫），
+ * 蓝、紫取站点的两个主题色 #87CEEB / #B8A7FF。
+ * 由主题 variables.scss 的 [data-scheme="dark"] 块 @import，规则会自动带上暗色前缀。
+ */
+
+$code-text: #f8f8f2;
+$code-comment: #8f8f8f;
+$code-literal: #87ceeb;
+$code-keyword: #b8a7ff;
+$code-line-number: #7f7f7f;
+
+/* 背景由外层 .highlight 统一提供 */
+.chroma {
+    color: $code-text;
+    background-color: transparent;
+}
+
+/* 行号 */
+.chroma .ln {
+    margin-right: 0.4em;
+    padding: 0 0.4em;
+    color: $code-line-number;
+}
+
+/* hl_lines 指定的强调行 */
+.chroma .hl {
+    display: block;
+    width: 100%;
+    background-color: rgba(135, 206, 235, 0.2);
+}
+
+/* 注释 */
+.chroma :is(.c, .c1, .cm, .cp, .cpf, .cs, .ch) {
+    color: $code-comment;
+}
+
+/* 字符串、数字 */
+.chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl, .l, .ld, .m, .mb, .mf, .mh, .mi, .mo, .il) {
+    color: $code-literal;
+}
+
+/* 关键字、HTML 标签 */
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nt) {
+    color: $code-keyword;
+}
