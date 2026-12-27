@@ -54,7 +54,6 @@
                                         {{- end }}
                                     </svg>
                                 </span>
-                                <span class="archive-category-swatch__count">{{ len $term.Pages }} 篇</span>
                             </div>
                             <span class="archive-category-swatch__seal" aria-hidden="true">
                                 <svg class="archive-category-swatch__seal-bg" viewBox="0 0 120 150" focusable="false">
@@ -71,6 +70,7 @@
                                 <span class="archive-category-swatch__seal-text{{ if le (len $sealChars) 2 }} is-col{{ end }}">
                                     {{- range $sealChars -}}<span>{{ . }}</span>{{- end -}}
                                 </span>
+                                <span class="archive-category-swatch__seal-count">{{ len $term.Pages }}</span>
                             </span>
                         </a>
                     </article>
