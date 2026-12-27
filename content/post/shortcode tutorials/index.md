@@ -9,9 +9,9 @@ tags:
 image: "ilia-bronskiy-Z6QC1ey6XAw-unsplash.jpg"
 
 ---
-## 致谢
+## 参考文献
 依旧感谢眠于水月间大佬的短代码合集和整理的源码，万分感谢(´∀｀)♡  
-参考文章 → [Hugo | 在 Stack 主题上可行的短代码们](https://www.sleepymoon.cyou/2023/hugo-shortcodes/)
+[Hugo | 在 Stack 主题上可行的短代码们](https://www.sleepymoon.cyou/2023/hugo-shortcodes/)
 <hr>
 
 ## 评分样式

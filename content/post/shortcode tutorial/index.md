@@ -9,9 +9,9 @@ tags:
 image: "marek-piwnicki-rwcONvax9qE-unsplash.jpg"
 
 ---
-## 致谢
+## 参考文献
 感谢眠于水月间大佬的短代码合集让我省却了寻找的麻烦，本博客许多设计都源于眠于水月间大佬整理的源码，万分感谢(´∀｀)♡  
-参考文章 → [Hugo | 在 Stack 主题上可行的短代码们](https://www.sleepymoon.cyou/2023/hugo-shortcodes/)
+[Hugo | 在 Stack 主题上可行的短代码们](https://www.sleepymoon.cyou/2023/hugo-shortcodes/)
 <hr>
 
 ## 准备

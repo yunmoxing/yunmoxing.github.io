@@ -6,6 +6,7 @@
     "头像" (dict "accent" "#c98794" "ink" "#8a505c" "label" "#f9ebee")
     "壁纸" (dict "accent" "#8f84cf" "ink" "#5a519c" "label" "#efecfa")
     "火车" (dict "accent" "#c2925b" "ink" "#865c30" "label" "#f9eee0")
+    "姐姐" (dict "accent" "#b0a78f" "ink" "#7a715a" "label" "#f4f1e8")
 }}
 {{ $fallbackStyle := dict "accent" "#6f95b1" "ink" "#3d6079" "label" "#eaf2f7" }}
 
@@ -48,7 +49,7 @@
 {{ $photos = sort $photos "name" "asc" }}
 
 {{/* 分类顺序：优先固定顺序，再追加数据里出现的新分类 */}}
-{{ $order := slice "风景" "头像" "壁纸" "火车" }}
+{{ $order := slice "风景" "头像" "壁纸" "火车" "姐姐" }}
 {{ $categories := slice }}
 {{ range $order }}
     {{ if where $photos "category" . }}
