@@ -6,45 +6,35 @@ linkGroups:
       - title: Hugo
         description: 世界上最快的网站建设框架(官网自称)
         website: https://gohugo.io/
-        image: hugo-logo.jpg
       - title: Tabler
         description: 90%本博客所使用图标的来源
         website: https://tabler.io/icons
-        image: tabler-icon-logo-1.jpg
       - title: Channel
         description: 可JS嵌入博客网站的开源免费的即时聊天工具
         website: https://channel.io/en
-        image: channel-logo.jpg
       - title: 仓耳屏显字库
         description: 本博客使用的中文字体来源
         website: https://tsanger.cn/
-        image: canger-logo.jpg
       - title: Aplayer
         description: 本博客使用的音乐播放器组件
         website: https://aplayer.js.org/#/zh-Hans/
-        image: Aplayer-logo.jpg
       - title: ILoveIMG
         description: 挺好用的图像编辑工具
         website: https://www.iloveimg.com/zh-cn
-        image: photo-logo.jpg
       - title: Uiverse
         description: 专门提供用作前端开发的各种酷炫 UI 组件的网站
         website: https://uiverse.io/
-        image: uiverse-logo.jpg
   - title: 兴趣网站
     items:
       - title: 图寻
         description: 一款地理知识类小游戏
         website: https://tuxun.fun/
-        image: tuxun-logo.jpg
       - title: 识典古籍
         description: 集合阅读、整理、深度研究能力，古籍爱好者和古籍研究者可以了解一下
         website: https://www.shidianguji.com/
-        image: shidian-logo.jpg
       - title: Windy
         description: 以风云图为主的天气预报网站，界面非常酷炫，功能也很强大
         website: https://www.windy.com/
-        image: windy-logo.jpg
   - title: 友链
     items:
       - title: Jimmy Cai
