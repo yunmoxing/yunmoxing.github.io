@@ -606,7 +606,7 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
   isolation: isolate;
   width: 100%;
   height: auto;
-  min-height: 146px;
+  min-height: 154px;
   overflow: hidden;
   border: 0;
   border-radius: 20px;
@@ -633,8 +633,8 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 146px;
-  padding: 8px 14px 8px 16px;
+  min-height: 154px;
+  padding: 14px 16px 12px 18px;
   overflow: hidden;
   border-radius: inherit;
   background: transparent;
@@ -684,7 +684,7 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
 body.template-archives .archive-category-swatch__seal {
   position: relative;
   flex: 0 0 auto;
-  width: 104px;
+  width: 100px;
   aspect-ratio: 120 / 150;
   display: flex;
   align-items: center;
@@ -745,16 +745,15 @@ body.template-archives .archive-category-swatch__seal-text.is-col {
 
 body.template-archives .archive-category-swatch__seal-count {
   position: absolute;
-  top: 61%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: 57%;
+  right: 17%;
   color: var(--card-background, #fff);
   font-family: var(--article-font-family);
-  font-size: 2.1rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0;
-  -webkit-text-stroke: .45px currentColor;
+  -webkit-text-stroke: .3px currentColor;
   paint-order: stroke fill;
   pointer-events: none;
 }
