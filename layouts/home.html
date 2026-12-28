@@ -8,9 +8,13 @@
     </div>
 
     <script>
-        // 本地一言：直接随机展示，不再下载整个 sentences-bundle JSON
+        // 一言：请求 Hitokoto v1 接口（服务端 v3），失败时回退到本地句子
         (function () {
-            var quotes = [
+            var HITOKOTO_APIS = [
+                'https://v1.hitokoto.cn/?encode=json&charset=utf-8',
+                'https://international.v1.hitokoto.cn/?encode=json&charset=utf-8'
+            ];
+            var localQuotes = [
                 '生活不是等待暴风雨过去，而是要学会在雨中跳舞。',
                 '不要因为走得太远，忘了我们为什么出发。',
                 '你的时间有限，不要为别人而活。',
@@ -23,17 +27,56 @@
                 '世界以痛吻我，要我报之以歌。'
             ];
 
-            function showQuote() {
+            function showQuote(text) {
                 var el = document.getElementById('hitokoto-text');
                 if (el) {
-                    el.textContent = '「' + quotes[Math.floor(Math.random() * quotes.length)] + '」';
+                    el.textContent = '「' + text + '」';
                 }
             }
 
+            function showLocalQuote() {
+                showQuote(localQuotes[Math.floor(Math.random() * localQuotes.length)]);
+            }
+
+            function fetchHitokoto(index) {
+                if (index >= HITOKOTO_APIS.length) {
+                    showLocalQuote();
+                    return;
+                }
+                var controller = typeof AbortController === 'function' ? new AbortController() : null;
+                var timer = controller ? setTimeout(function () { controller.abort(); }, 4000) : null;
+                fetch(HITOKOTO_APIS[index], controller ? { signal: controller.signal } : {})
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        if (timer) clearTimeout(timer);
+                        var text = data && typeof data.hitokoto === 'string' ? data.hitokoto.trim() : '';
+                        if (text) {
+                            showQuote(text);
+                        } else {
+                            fetchHitokoto(index + 1);
+                        }
+                    })
+                    .catch(function () {
+                        if (timer) clearTimeout(timer);
+                        fetchHitokoto(index + 1);
+                    });
+            }
+
+            function initHitokoto() {
+                if (typeof fetch !== 'function') {
+                    showLocalQuote();
+                    return;
+                }
+                fetchHitokoto(0);
+            }
+
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', showQuote, { once: true });
+                document.addEventListener('DOMContentLoaded', initHitokoto, { once: true });
             } else {
-                showQuote();
+                initHitokoto();
             }
         })();
     </script>
