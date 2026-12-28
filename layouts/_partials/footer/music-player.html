@@ -34,6 +34,7 @@
                 <button type="button" class="mp-btn mp-sm" id="mpMode" aria-label="列表循环" title="列表循环"><svg class="mp-icon" viewBox="0 0 24 24" aria-hidden="true"><use id="mpModeIcon" href="#mp-i-repeat"></use></svg></button>
                 <button type="button" class="mp-btn mp-sm" id="mpMute" aria-label="静音"><svg class="mp-icon" viewBox="0 0 24 24" aria-hidden="true"><use id="mpMuteIcon" href="#mp-i-volume"></use></svg></button>
                 <input class="mp-volume" id="mpVolume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="音量">
+                <span class="mp-vol-val" id="mpVolVal">70%</span>
                 <button type="button" class="mp-btn mp-sm" id="mpListBtn" aria-label="播放列表" aria-expanded="false"><svg class="mp-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#mp-i-list"></use></svg></button>
             </div>
             <ol class="mp-list" id="mpList" hidden></ol>
@@ -111,7 +112,7 @@
     var toggle = $('mpToggle'), playBtn = $('mpPlay'), playIcon = $('mpPlayIcon');
     var prevBtn = $('mpPrev'), nextBtn = $('mpNext');
     var modeBtn = $('mpMode'), modeIcon = $('mpModeIcon');
-    var muteBtn = $('mpMute'), muteIcon = $('mpMuteIcon'), volInput = $('mpVolume');
+    var muteBtn = $('mpMute'), muteIcon = $('mpMuteIcon'), volInput = $('mpVolume'), volVal = $('mpVolVal');
     var listBtn = $('mpListBtn'), listEl = $('mpList');
     var barEl = $('mpBar'), playedEl = $('mpPlayed'), loadedEl = $('mpLoaded');
     var curEl = $('mpCurrent'), durEl = $('mpDuration');
@@ -215,8 +216,11 @@
         setUse(muteIcon, muted ? 'mp-i-volume-x' : 'mp-i-volume');
         muteBtn.setAttribute('aria-label', muted ? '取消静音' : '静音');
         var v = muted ? 0 : audio.volume;
+        var pct = Math.round(v * 100);
         volInput.value = String(v);
-        volInput.style.setProperty('--vol', (v * 100) + '%');
+        volInput.style.setProperty('--vol', pct + '%');
+        volInput.setAttribute('aria-valuetext', pct + '%');
+        if (volVal) volVal.textContent = pct + '%';
     }
 
     function setLyricText(text) {
@@ -227,7 +231,8 @@
     }
 
     function parseLrc(text) {
-        var out = [];
+        var raw = [];
+        var order = 0;
         var timeRe = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
         String(text || '').split(/\r?\n/).forEach(function (line) {
             var times = [], m;
@@ -238,10 +243,20 @@
             }
             var body = line.replace(/\[[^\]]*\]/g, '').trim();
             if (body && times.length) {
-                times.forEach(function (t) { out.push({ t: t, text: body }); });
+                times.forEach(function (t) { raw.push({ t: t, text: body, order: order++ }); });
             }
         });
-        out.sort(function (a, b) { return a.t - b.t; });
+        raw.sort(function (a, b) { return a.t - b.t || a.order - b.order; });
+        // 合并同一时间点附近的多语言行（如日文原词 + 中文翻译），避免后一行覆盖原词
+        var out = [];
+        raw.forEach(function (item) {
+            var last = out[out.length - 1];
+            if (last && item.t - last.t <= 0.05) {
+                if (last.texts.indexOf(item.text) === -1) last.texts.push(item.text);
+            } else {
+                out.push({ t: item.t, texts: [item.text] });
+            }
+        });
         return out;
     }
 
@@ -258,7 +273,7 @@
         }
         if (idx === lyricLine && !force) return;
         lyricLine = idx;
-        setLyricText(idx >= 0 ? lyrics[idx].text : '');
+        setLyricText(idx >= 0 ? lyrics[idx].texts.join(' / ') : '');
     }
 
     function ensureLyric() {
