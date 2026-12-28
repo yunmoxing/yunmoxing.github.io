@@ -47,7 +47,7 @@ linkGroups:
         image: https://pic.imgdb.cn/item/63e38acc4757feff3372eb7e.webp    
 menu:
     main: 
-        weight: -70
+        weight: -25
         params:
             icon: link
 
