@@ -1,9 +1,5 @@
 {{ define "body-class" }}template-movies{{ end }}
 {{ define "main" }}
-    <header>
-        <h2 class="article-title">观影记录</h2>
-    </header>
-
     <!-- Movies Section -->
     {{ $moviesData := hugo.Data.movies }}
     {{ $currentYear := now.Format "2006" }}

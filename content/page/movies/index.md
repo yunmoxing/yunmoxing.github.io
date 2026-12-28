@@ -1,6 +1,6 @@
 ---
-title: 影音|Movies
-description: 个人年度电影总结，列出所有观看过的电影，按照年份分组
+title: 休闲|Leisure
+description: 个人年度电影、剧集与书籍记录，按照年份分组
 slug: movies
 layout: movies 
 readingTime: false
