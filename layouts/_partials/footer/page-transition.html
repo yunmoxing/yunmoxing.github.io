@@ -280,10 +280,23 @@
         }
 
         // 左侧菜单当前项高亮 & 关闭移动端展开状态
+        // 只同步 li.current，保留菜单 DOM 和事件绑定（尤其是暗色模式开关）
         var newMenu = doc.querySelector('.left-sidebar #main-menu');
         var oldMenu = document.querySelector('.left-sidebar #main-menu');
         if (newMenu && oldMenu) {
-            oldMenu.innerHTML = newMenu.innerHTML;
+            var activeHrefs = {};
+            newMenu.querySelectorAll('li.current > a').forEach(function (a) {
+                var href = a.getAttribute('href');
+                if (href) activeHrefs[href] = true;
+            });
+            Array.prototype.forEach.call(oldMenu.children, function (li) {
+                if (!li.querySelector) return;
+                var a = li.querySelector(':scope > a');
+                if (!a) return;
+                var href = a.getAttribute('href');
+                if (href && activeHrefs[href]) li.classList.add('current');
+                else li.classList.remove('current');
+            });
             oldMenu.style.cssText = '';
             oldMenu.classList.remove('show', 'transiting');
         }
@@ -403,6 +416,16 @@
         initPaginationJump();
         try {
             if (typeof window.initBackTopBtn === 'function') window.initBackTopBtn();
+        } catch (_) {}
+        syncPageviewsCache();
+    }
+
+    function syncPageviewsCache() {
+        var el = document.getElementById('pageviews-count');
+        if (!el) return;
+        try {
+            var cached = localStorage.getItem('vercount_site_pv_cache_v1');
+            if (cached) el.textContent = cached;
         } catch (_) {}
     }
 
