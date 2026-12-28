@@ -8,8 +8,8 @@
   --mp-accent: #7d6fd8;
   --mp-on-accent: #fff;
   position: fixed;
-  left: 14px;
-  bottom: 14px;
+  left: 0;
+  bottom: 0;
   z-index: 150;
   font-family: var(--base-font-family);
   color: var(--mp-fg);
@@ -33,11 +33,12 @@
 }
 
 .mp-card {
-  width: 98px;
-  padding: 5px;
+  width: 86px;
+  padding: 4px;
   box-sizing: border-box;
   border: 1px solid var(--mp-border);
-  border-radius: 16px;
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
   background: var(--mp-bg);
   box-shadow: var(--shadow-l2);
   transition: width .26s cubic-bezier(.22, 1, .36, 1), border-radius .26s ease;
@@ -45,16 +46,20 @@
 
 .mp.is-expanded .mp-card {
   width: 338px;
-  max-width: calc(100vw - 28px);
+  max-width: calc(100vw - 10px);
   padding: 12px;
-  border-radius: 18px;
+  border-radius: 0 18px 18px 0;
 }
 
 .mp-top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 3px;
   min-width: 0;
+}
+
+.mp.is-expanded .mp-top {
+  gap: 8px;
 }
 
 .mp-cover {
@@ -137,7 +142,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
+  width: 20px;
   height: 54px;
   padding: 0;
   border: 0;
@@ -146,6 +151,10 @@
   color: var(--mp-muted);
   cursor: pointer;
   transition: background .18s ease, color .18s ease;
+}
+
+.mp.is-expanded .mp-toggle {
+  width: 24px;
 }
 
 .mp-toggle:hover {
@@ -490,20 +499,21 @@
 .mp-lyric-float {
   position: fixed;
   left: 50%;
-  bottom: 88px;
+  bottom: 72px;
   z-index: 149;
   max-width: min(560px, calc(100vw - 32px));
-  padding: 4px 14px;
-  border: 1px solid var(--mp-border);
-  border-radius: 999px;
-  background: var(--mp-bg);
-  box-shadow: var(--shadow-l1);
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--mp-fg);
   font-size: 1.3rem;
   line-height: 1.5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-shadow: 0 1px 2px var(--mp-bg), 0 0 8px var(--mp-bg);
   opacity: 0;
   transform: translate(-50%, 6px);
   transition: opacity .2s ease, transform .2s ease;
@@ -522,12 +532,12 @@
 
 @media (max-width: 640px) {
   .mp {
-    left: 10px;
-    bottom: 10px;
+    left: 0;
+    bottom: 0;
   }
 
   .mp.is-expanded .mp-card {
-    max-width: calc(100vw - 20px);
+    max-width: calc(100vw - 8px);
     padding: 10px;
   }
 
