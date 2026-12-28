@@ -30,10 +30,11 @@
         {{ $img := . }}
         {{ $mini := $img.Resize "320x q78" }}
         {{ $thumb := $img.Resize "720x q82" }}
-        {{ $full := $img }}
-        {{ if gt $img.Width 1400 }}
-            {{ $full = $img.Resize "1400x q88" }}
+        {{ $fullW := 1400 }}
+        {{ if lt $img.Width 1400 }}
+            {{ $fullW = $img.Width }}
         {{ end }}
+        {{ $full := $img.Resize (printf "%dx q85" $fullW) }}
         {{ $photos = $photos | append (dict
             "name" $name
             "date" $date
@@ -155,6 +156,7 @@
                             <button type="button" class="polaroid"
                                 style="--tilt: {{ index $tilts (mod $i (len $tilts)) }}deg; --offset: {{ index $offsets (mod $i (len $offsets)) }}px; --delay: {{ mul $i 45 }}ms;"
                                 data-full="{{ $p.full.RelPermalink }}"
+                                data-thumb="{{ $p.thumb.RelPermalink }}"
                                 data-title="{{ $p.title }}"
                                 data-date="{{ $p.dateText }}"
                                 data-category="{{ $p.category }}"
@@ -175,7 +177,10 @@
 
     {{/* 大图查看器 */}}
     <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
-        <div class="viewer-bg" aria-hidden="true"><img id="viewerBg" alt=""></div>
+        <div class="viewer-bg" aria-hidden="true">
+            <img id="viewerBg" class="viewer-bg-layer" alt="">
+            <img id="viewerBgNext" class="viewer-bg-layer" alt="">
+        </div>
         <div class="viewer-top">
             <span class="viewer-count" id="viewerCount"></span>
             <button type="button" class="viewer-close" id="viewerClose" aria-label="关闭大图">
@@ -189,7 +194,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
         </button>
         <figure class="viewer-card" id="viewerCard">
-            <div class="viewer-photo"><img id="viewerImg" alt=""></div>
+            <div class="viewer-photo">
+                <img id="viewerImg" class="viewer-photo-layer" alt="">
+                <img id="viewerImgNext" class="viewer-photo-layer" alt="" aria-hidden="true">
+            </div>
             <figcaption class="viewer-caption">
                 <div class="viewer-title" id="viewerTitle"></div>
                 <div class="viewer-date" id="viewerDate"></div>
@@ -869,13 +877,17 @@ html.album-lock body {
     pointer-events: none;
 }
 
-.viewer-bg img {
+.viewer-bg-layer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     filter: blur(46px) saturate(1.08);
     transform: scale(1.12);
-    opacity: 1;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .photo-viewer::before {
@@ -1022,19 +1034,24 @@ html.album-lock body {
 }
 
 .viewer-photo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ar, 1.25);
+    max-height: var(--viewer-photo-max);
     background: #f1efea;
+    overflow: hidden;
 }
 
-.viewer-photo img {
+.viewer-photo-layer {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
-    max-height: var(--viewer-photo-max);
+    height: 100%;
     object-fit: contain;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .viewer-caption {
@@ -1263,7 +1280,9 @@ html.album-lock body {
 
     var viewer = document.getElementById("photoViewer");
     var viewerBg = document.getElementById("viewerBg");
+    var viewerBgNext = document.getElementById("viewerBgNext");
     var viewerImg = document.getElementById("viewerImg");
+    var viewerImgNext = document.getElementById("viewerImgNext");
     var viewerTitle = document.getElementById("viewerTitle");
     var viewerDate = document.getElementById("viewerDate");
     var viewerDesc = document.getElementById("viewerDesc");
@@ -1279,46 +1298,135 @@ html.album-lock body {
     var wallTrigger = null;
     var viewerItems = [];
     var viewerIndex = 0;
+    var viewerToken = 0;
     var viewerTrigger = null;
+
+    var imageCache = Object.create(null);
+    var imageReady = Object.create(null);
+
+    function loadImage(url) {
+        if (!url) return Promise.reject(new Error("empty image url"));
+        if (!imageCache[url]) {
+            imageCache[url] = new Promise(function (resolve, reject) {
+                var img = new Image();
+                img.decoding = "async";
+                img.onload = function () {
+                    imageReady[url] = true;
+                    if (img.decode) {
+                        img.decode().then(function () { resolve(img); }, function () { resolve(img); });
+                    } else {
+                        resolve(img);
+                    }
+                };
+                img.onerror = function () {
+                    delete imageCache[url];
+                    delete imageReady[url];
+                    reject(new Error("failed to load " + url));
+                };
+                img.src = url;
+            });
+        }
+        return imageCache[url];
+    }
+
+    function preloadImage(url) {
+        if (!url) return;
+        loadImage(url).catch(function () {});
+    }
+
+    /* 双层图片交叉淡入：新图加载完成前旧图保持可见，避免切换时闪白 */
+    function createLayerStack(layers) {
+        return {
+            layers: layers,
+            active: 0,
+            token: 0,
+            show: function (url, alt, fadeMs, onSwap) {
+                var stack = this;
+                if (!url) return Promise.resolve();
+                var token = ++stack.token;
+                return loadImage(url).then(function () {
+                    if (token !== stack.token) return;
+                    var nextIndex = 1 - stack.active;
+                    var next = stack.layers[nextIndex];
+                    var current = stack.layers[stack.active];
+
+                    next.style.transition = "none";
+                    next.style.opacity = "0";
+                    next.style.zIndex = "2";
+                    next.alt = alt || "";
+                    if (next.dataset.url !== url) {
+                        next.dataset.url = url;
+                        next.src = url;
+                    }
+                    var decoded = next.decode ? next.decode().catch(function () {}) : Promise.resolve();
+                    return decoded.then(function () {
+                        if (token !== stack.token) return;
+                        current.style.transition = "none";
+                        current.style.zIndex = "1";
+                        if (current.dataset.url) current.style.opacity = "1";
+                        if (onSwap) onSwap();
+                        void next.offsetWidth;
+                        next.style.transition = "opacity " + fadeMs + "ms ease";
+                        next.style.opacity = "1";
+                        stack.active = nextIndex;
+                        window.setTimeout(function () {
+                            if (token !== stack.token) return;
+                            current.style.opacity = "0";
+                            current.alt = "";
+                        }, fadeMs + 40);
+                    });
+                }).catch(function () {});
+            }
+        };
+    }
+
+    var photoStack = createLayerStack([viewerImg, viewerImgNext]);
+    var bgStack = createLayerStack([viewerBg, viewerBgNext]);
+
+    function preloadAround(index) {
+        [-1, 1].forEach(function (offset) {
+            var item = viewerItems[index + offset];
+            if (!item) return;
+            preloadImage(item.full);
+            preloadImage(item.thumb);
+        });
+    }
 
     function syncScrollLock() {
         docEl.classList.toggle("album-lock", wallOpen || viewerOpen);
     }
 
-    function renderViewer() {
+    function renderViewer(initial) {
         var item = viewerItems[viewerIndex];
         if (!item) return;
+        var token = ++viewerToken;
 
-        viewerImg.src = item.full;
-        viewerImg.alt = item.title;
-        viewerBg.src = item.full;
         viewerTitle.textContent = item.title;
         viewerDate.textContent = item.date;
         viewerDesc.textContent = item.category ? "来自「" + item.category + "」文件夹" : "";
         viewerCount.textContent = (viewerIndex + 1) + " / " + viewerItems.length;
 
-        var w = parseFloat(item.w);
-        var h = parseFloat(item.h);
-        viewerCard.style.setProperty("--ar", w > 0 && h > 0 ? (w / h).toFixed(4) : "1.25");
-
         var multiple = viewerItems.length > 1;
         viewerPrev.hidden = !multiple;
         viewerNext.hidden = !multiple;
-    }
 
-    function pulseViewer() {
-        if (reduceMotion) return;
-        if (viewerImg.animate) {
-            viewerImg.animate(
-                [{ opacity: 0.3 }, { opacity: 1 }],
-                { duration: 260, easing: "ease-out" }
-            );
+        var w = parseFloat(item.w);
+        var h = parseFloat(item.h);
+        var ar = w > 0 && h > 0 ? (w / h).toFixed(4) : "1.25";
+        function applyRatio() {
+            if (token === viewerToken) viewerCard.style.setProperty("--ar", ar);
         }
-        if (viewerBg.animate) {
-            viewerBg.animate(
-                [{ opacity: 0.55 }, { opacity: 1 }],
-                { duration: 300, easing: "ease-out" }
-            );
+
+        bgStack.show(item.thumb || item.full, "", 220);
+        preloadAround(viewerIndex);
+
+        if (initial && item.thumb && item.thumb !== item.full && !imageReady[item.full]) {
+            photoStack.show(item.thumb, item.title, 120, applyRatio).then(function () {
+                if (token !== viewerToken) return;
+                photoStack.show(item.full, item.title, 180, applyRatio);
+            });
+        } else {
+            photoStack.show(item.full, item.title, 180, applyRatio);
         }
     }
 
@@ -1326,27 +1434,25 @@ html.album-lock body {
         viewerItems = items;
         viewerIndex = index;
         viewerTrigger = trigger;
-        renderViewer();
+        renderViewer(true);
         viewer.classList.add("is-open");
         viewer.setAttribute("aria-hidden", "false");
         viewerOpen = true;
         syncScrollLock();
-        pulseViewer();
         viewerClose.focus({ preventScroll: true });
     }
 
     function changeViewer(delta) {
         if (!viewerOpen || viewerItems.length < 2) return;
         viewerIndex = (viewerIndex + delta + viewerItems.length) % viewerItems.length;
-        renderViewer();
-        pulseViewer();
+        renderViewer(false);
         if (!reduceMotion && viewerCard.animate) {
             viewerCard.animate(
                 [
-                    { transform: "translateX(" + (delta > 0 ? "16px" : "-16px") + ")" },
+                    { transform: "translateX(" + (delta > 0 ? "14px" : "-14px") + ")" },
                     { transform: "translateX(0)" }
                 ],
-                { duration: 280, easing: "cubic-bezier(0.22, 0.9, 0.3, 1)" }
+                { duration: 220, easing: "cubic-bezier(0.22, 0.9, 0.3, 1)" }
             );
         }
     }
@@ -1416,6 +1522,7 @@ html.album-lock body {
         var items = list.map(function (el) {
             return {
                 full: el.dataset.full,
+                thumb: el.dataset.thumb,
                 title: el.dataset.title,
                 date: el.dataset.date,
                 category: el.dataset.category,
