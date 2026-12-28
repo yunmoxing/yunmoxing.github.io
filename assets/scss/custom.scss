@@ -720,30 +720,33 @@ body.template-archives .archive-category-swatch__name {
   white-space: nowrap;
 }
 
-/* 突出于吊牌底部的分类色块：展示文章数 */
+/* 突出于吊牌底部的分类色块：展示文章数（约 110×40，可容纳 2 位数字 + 3 个汉字） */
 body.template-archives .archive-category-swatch__count {
   position: absolute;
-  left: 44%;
   right: 6%;
   bottom: 0;
   z-index: 2;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
   align-items: baseline;
+  align-content: center;
   justify-content: center;
-  gap: .3rem;
-  height: 62px;
-  padding: 0 8px;
+  gap: .2rem;
+  width: 110px;
+  height: 40px;
+  padding: 0 6px;
   box-sizing: border-box;
   border-radius: 2px 2px 4px 4px;
   background: color-mix(in srgb, var(--category-swatch, #8eb4ef) 52%, #2b211c);
   color: #fff;
   line-height: 1;
+  white-space: nowrap;
   pointer-events: none;
   transition: transform .32s cubic-bezier(.22, 1, .36, 1);
 
   strong {
     font-family: var(--article-font-family);
-    font-size: 2.6rem;
+    font-size: 2.2rem;
     font-weight: 700;
     line-height: 1;
     -webkit-text-stroke: .35px currentColor;
@@ -752,9 +755,9 @@ body.template-archives .archive-category-swatch__count {
 
   span {
     font-family: var(--article-font-family);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 500;
-    letter-spacing: .06em;
+    letter-spacing: .04em;
     opacity: .92;
   }
 }
