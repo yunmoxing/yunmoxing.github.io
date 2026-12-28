@@ -78,6 +78,14 @@
 
     // 初始化时钟
     function initClock() {
+        if (window.__clockTimer) {
+            clearInterval(window.__clockTimer);
+            window.__clockTimer = null;
+        }
+        if (window.__clockTimeout) {
+            clearTimeout(window.__clockTimeout);
+            window.__clockTimeout = null;
+        }
         renderScale();
         
         // 立即更新一次时间
@@ -88,9 +96,10 @@
         const delay = 1000 - now.getMilliseconds();
         
         // 在下一秒开始时启动定时器
-        setTimeout(() => {
+        window.__clockTimeout = setTimeout(() => {
+            window.__clockTimeout = null;
             renderPointer(); // 立即更新一次
-            setInterval(renderPointer, 1000); // 然后每秒更新
+            window.__clockTimer = setInterval(renderPointer, 1000); // 然后每秒更新
         }, delay);
     }
 

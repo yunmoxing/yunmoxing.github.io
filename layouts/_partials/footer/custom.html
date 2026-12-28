@@ -78,33 +78,55 @@
 
 <!-- 模块：返回顶部按钮 初始化与滚动显示逻辑 -->
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const main = document.querySelector('main.main');
-        const sidebar = document.querySelector('.right-sidebar');
-        if (!main || !sidebar) return;
+    (function () {
+        let cleanup = null;
+        window.initBackTopBtn = function () {
+            if (typeof cleanup === 'function') {
+                cleanup();
+                cleanup = null;
+            }
+            const main = document.querySelector('main.main');
+            const sidebar = document.querySelector('.right-sidebar');
+            if (!main || !sidebar) return;
 
-        const btn = document.createElement('button');
-        btn.id = 'backTopBtn';
-        btn.type = 'button';
-        btn.setAttribute('aria-label', '返回顶部');
-        sidebar.appendChild(btn);
-        btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const oldBtn = document.getElementById('backTopBtn');
+            if (oldBtn) oldBtn.remove();
 
-        // Use actual column boundaries, including on centered ultrawide layouts.
-        function positionButton() {
-            const start = main.getBoundingClientRect().right;
-            const end = sidebar.getBoundingClientRect().left;
-            btn.style.left = (start + end) / 2 + 'px';
+            const btn = document.createElement('button');
+            btn.id = 'backTopBtn';
+            btn.type = 'button';
+            btn.setAttribute('aria-label', '返回顶部');
+            sidebar.appendChild(btn);
+            btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Use actual column boundaries, including on centered ultrawide layouts.
+            function positionButton() {
+                const start = main.getBoundingClientRect().right;
+                const end = sidebar.getBoundingClientRect().left;
+                btn.style.left = (start + end) / 2 + 'px';
+            }
+            function updateVisibility() {
+                btn.style.display = window.scrollY > 20 ? 'block' : 'none';
+            }
+            const observer = new ResizeObserver(positionButton);
+            observer.observe(main);
+            window.addEventListener('resize', positionButton);
+            window.addEventListener('scroll', updateVisibility, { passive: true });
+            positionButton();
+            updateVisibility();
+            cleanup = function () {
+                observer.disconnect();
+                window.removeEventListener('resize', positionButton);
+                window.removeEventListener('scroll', updateVisibility);
+                btn.remove();
+            };
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', window.initBackTopBtn);
+        } else {
+            window.initBackTopBtn();
         }
-        function updateVisibility() {
-            btn.style.display = window.scrollY > 20 ? 'block' : 'none';
-        }
-        new ResizeObserver(positionButton).observe(main);
-        window.addEventListener('resize', positionButton);
-        window.addEventListener('scroll', updateVisibility, { passive: true });
-        positionButton();
-        updateVisibility();
-    });
+    })();
 </script>
 
 <!-- 长代码块：仅在按钮可用时限制高度 -->
@@ -379,19 +401,36 @@
 
         function handleVisibilityChange() {
             if (document.hidden) {
-                // 记录当前标题并切换为离开提示
-                originalTitle = originalTitle || document.title;
+                // 切换为离开提示
                 document.title = pickRandom(leaveTexts);
-                if (restoreTimer) clearTimeout(restoreTimer);
+                if (restoreTimer) {
+                    clearTimeout(restoreTimer);
+                    restoreTimer = null;
+                }
             } else {
                 // 短暂展示欢迎文本后恢复原标题
                 document.title = pickRandom(backTexts);
                 if (restoreTimer) clearTimeout(restoreTimer);
                 restoreTimer = setTimeout(function() {
                     document.title = originalTitle;
+                    restoreTimer = null;
                 }, 1500);
             }
         }
+
+        // 站内 PJAX 切换页面后同步当前标题
+        window.addEventListener('site:titlechange', function(event) {
+            if (event && typeof event.detail === 'string') {
+                originalTitle = event.detail;
+                if (!document.hidden) {
+                    if (restoreTimer) {
+                        clearTimeout(restoreTimer);
+                        restoreTimer = null;
+                    }
+                    document.title = originalTitle;
+                }
+            }
+        });
 
         document.addEventListener('visibilitychange', handleVisibilityChange);
         // 兼容部分浏览器的页面显示事件
