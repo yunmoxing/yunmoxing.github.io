@@ -22,8 +22,8 @@
         {{- $missingVideo := and $isVideo (hasPrefix $url "/videos/") (not (fileExists (path.Join "static" $url))) -}}
         {{- if and $url (not $missingVideo) -}}
             {{- if $isImage -}}
-                <!-- 图片链接：不直接显示图片，点击标题以 fancybox（若引入）或直接打开图片 -->
-                <a href="{{ $url }}" data-fancybox="gallery" title="{{ $title }}">
+                <!-- 图片链接：不直接显示图片，点击标题用站内灯箱查看 -->
+                <a href="{{ $url }}" data-pswp-item data-pswp-caption="{{ $title }}" title="{{ $title }}">
                     <div class="timeline__title">{{ $title }}</div>
                 </a>
             {{- else if $isVideo -}}

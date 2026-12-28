@@ -19,7 +19,7 @@ image: /img/title-img/About-title.jpg
 {{< /alert >}}
 一介凡人，04年10月3日生人，不喜读书，好玩，所以现在是名名不见经传大学的名不见经传的大三学生，自作孽，不可活啊╥﹏╥...  
 活了二十有一，还挺年轻，这些年有欢乐也有痛苦，有满足也有遗憾，~~篇幅有限~~（纯懒，嘿嘿），不多赘述      
-喜好颇杂，诸如天文，地理，军事，科学，非遗，国漫，赛车，航天等等，却多为涉猎，并无深耕（翻译成现代汉语就是都了解一点，但都不想多了解一点），爱看点小说，尤其喜欢汪曾祺老先生的作品（昆明这辈子得去逛逛），如果有同样爱好，鄙人也是非常欢迎<a data-fancybox="gallery" href="/img/yanQQ.png" style="color: #00a8ff; text-decoration: none; border-bottom: 1px dashed #00a8ff;">QQ</a>或<a data-fancybox="gallery" href="/img/yunxiran.png" style="color: #07c160; text-decoration: none; border-bottom: 1px dashed #07c160;">微信</a>互相交流的   
+喜好颇杂，诸如天文，地理，军事，科学，非遗，国漫，赛车，航天等等，却多为涉猎，并无深耕（翻译成现代汉语就是都了解一点，但都不想多了解一点），爱看点小说，尤其喜欢汪曾祺老先生的作品（昆明这辈子得去逛逛），如果有同样爱好，鄙人也是非常欢迎<a data-pswp-item href="/img/yanQQ.png" style="color: #00a8ff; text-decoration: none; border-bottom: 1px dashed #00a8ff;">QQ</a>或<a data-pswp-item href="/img/yunxiran.png" style="color: #07c160; text-decoration: none; border-bottom: 1px dashed #07c160;">微信</a>互相交流的   
 
 ## 关于本站
 #### 关于本站名

@@ -1,0 +1,151 @@
+<!-- 模块：图片灯箱（自托管 PhotoSwipe 5，按需加载，支持 PJAX） -->
+<script>
+(function () {
+    if (window.initSiteLightbox) return;
+
+    var vendor = '{{ "vendor/photoswipe/" | relURL }}';
+    var lightbox = null;
+    var loading = null;
+    var ready = false;
+
+    function hasItems() {
+        return !!document.querySelector('main.main a[data-pswp-item]');
+    }
+
+    function getGallery() {
+        return document.querySelector('main.main') || document.body;
+    }
+
+    function ensureCss() {
+        if (document.querySelector('link[data-pswp-css]')) return;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = vendor + 'photoswipe.css';
+        link.setAttribute('data-pswp-css', '');
+        document.head.appendChild(link);
+    }
+
+    function whenDims(anchor) {
+        if (anchor.hasAttribute('data-pswp-width') && anchor.hasAttribute('data-pswp-height')) {
+            return Promise.resolve();
+        }
+        return new Promise(function (resolve) {
+            var thumb = anchor.querySelector('img');
+            if (thumb && thumb.naturalWidth && thumb.naturalHeight) {
+                anchor.setAttribute('data-pswp-width', String(thumb.naturalWidth));
+                anchor.setAttribute('data-pswp-height', String(thumb.naturalHeight));
+                resolve();
+                return;
+            }
+            var probe = new Image();
+            probe.onload = function () {
+                anchor.setAttribute('data-pswp-width', String(probe.naturalWidth));
+                anchor.setAttribute('data-pswp-height', String(probe.naturalHeight));
+                resolve();
+            };
+            probe.onerror = function () { resolve(); };
+            probe.src = anchor.getAttribute('data-pswp-src') || anchor.href;
+        });
+    }
+
+    function updateCaption(el, pswp) {
+        var caption = '';
+        var slide = pswp.currSlide;
+        if (slide && slide.data) {
+            var source = slide.data.element;
+            if (source) {
+                caption = source.getAttribute('data-pswp-caption') || source.getAttribute('title') || '';
+                if (!caption) {
+                    var img = source.querySelector('img');
+                    if (img) caption = img.getAttribute('alt') || '';
+                }
+            }
+            if (!caption && slide.data.alt) caption = slide.data.alt;
+        }
+        el.textContent = caption || '';
+    }
+
+    function ensureLightbox() {
+        if (lightbox && ready) return Promise.resolve(lightbox);
+        if (loading) return loading;
+        ensureCss();
+        loading = import(vendor + 'photoswipe-lightbox.esm.min.js').then(function (mod) {
+            var PhotoSwipeLightbox = mod.default;
+            lightbox = new PhotoSwipeLightbox({
+                gallery: getGallery(),
+                children: 'a[data-pswp-item]',
+                pswpModule: function () {
+                    return import(vendor + 'photoswipe.esm.min.js');
+                },
+                bgOpacity: 0.92,
+                wheelToZoom: true
+            });
+            lightbox.on('uiRegister', function () {
+                if (!lightbox || !lightbox.pswp) return;
+                lightbox.pswp.ui.registerElement({
+                    name: 'customCaption',
+                    className: 'pswp__custom-caption',
+                    order: 9,
+                    isButton: false,
+                    appendTo: 'wrapper',
+                    html: '',
+                    onInit: function (el, pswp) {
+                        pswp.on('change', function () { updateCaption(el, pswp); });
+                        pswp.on('afterInit', function () { updateCaption(el, pswp); });
+                    }
+                });
+            });
+            lightbox.init();
+            ready = true;
+            loading = null;
+            return lightbox;
+        }).catch(function (err) {
+            loading = null;
+            lightbox = null;
+            ready = false;
+            if (window.console) console.warn('PhotoSwipe load failed', err);
+        });
+        return loading;
+    }
+
+    function openLink(anchor, point) {
+        ensureLightbox().then(function (lb) {
+            if (!lb) {
+                window.location.href = anchor.href;
+                return;
+            }
+            return whenDims(anchor).then(function () {
+                var gallery = getGallery();
+                var items = Array.prototype.slice.call(gallery.querySelectorAll('a[data-pswp-item]'));
+                var index = items.indexOf(anchor);
+                if (index < 0) return;
+                lb.loadAndOpen(index, { gallery: gallery }, point);
+            });
+        });
+    }
+
+    // 模块未就绪或静态图缺少尺寸时接管点击，避免直接跳转原图
+    document.addEventListener('click', function (event) {
+        if (event.defaultPrevented) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var anchor = target.closest('a[data-pswp-item]');
+        if (!anchor) return;
+
+        var dimsReady = anchor.hasAttribute('data-pswp-width') && anchor.hasAttribute('data-pswp-height');
+        if (ready && dimsReady && getGallery().contains(anchor)) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        var point = (event.clientX || event.clientY) ? { x: event.clientX, y: event.clientY } : null;
+        openLink(anchor, point);
+    }, true);
+
+    window.initSiteLightbox = function () {
+        if (!hasItems()) return;
+        ensureLightbox();
+    };
+    window.initSiteLightbox();
+})();
+</script>

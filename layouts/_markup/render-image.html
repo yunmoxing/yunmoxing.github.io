@@ -1,7 +1,49 @@
-{{if .Page.Site.Params.fancybox }}
-<div class="post-img-view">
-<a data-fancybox="gallery" href="{{ .Destination | safeURL }}">
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}"{{ end }} />
-</a>
-</div>
-{{ end }}
+{{- $page := .Page -}}
+{{- $dest := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $lightbox := .Page.Site.Params.fancybox -}}
+{{- $url := urls.Parse $dest -}}
+{{- $isRemote := or (eq $url.Scheme "http") (eq $url.Scheme "https") -}}
+{{- $resource := false -}}
+{{- if not $isRemote -}}
+    {{- with $page.Resources.Get (strings.TrimPrefix "./" $dest) -}}
+        {{- $resource = . -}}
+    {{- end -}}
+{{- end -}}
+{{- $ext := lower (path.Ext $url.Path) -}}
+{{- $processable := and $resource (reflect.IsImageResourceProcessable $resource) (in (slice ".jpg" ".jpeg" ".png" ".webp") $ext) -}}
+
+{{- if $processable -}}
+    {{- $widths := slice 800 1600 2400 -}}
+    {{- with $page.Site.Params.ImageProcessing.Content.Widths -}}
+        {{- $widths = . -}}
+    {{- end -}}
+    {{- $displayMax := 2400 -}}
+    {{- $displayW := cond (gt $resource.Width $displayMax) $displayMax $resource.Width -}}
+    {{- $srcset := slice -}}
+    {{- range $widths -}}
+        {{- $w := int . -}}
+        {{- if lt $w $displayW -}}
+            {{- $resized := $resource.Resize (printf "%dx webp q82" $w) -}}
+            {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $display := $resource.Resize (printf "%dx webp q82" $displayW) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $display.RelPermalink $displayW) -}}
+    {{- $fullMax := 2400 -}}
+    {{- $fullW := cond (gt $resource.Width $fullMax) $fullMax $resource.Width -}}
+    {{- $full := $resource.Resize (printf "%dx webp q88" $fullW) -}}
+    {{- $sizes := "(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" -}}
+    {{- if $lightbox -}}
+<a class="post-img-view" data-pswp-item href="{{ $full.RelPermalink }}" data-pswp-width="{{ $full.Width }}" data-pswp-height="{{ $full.Height }}"{{ with $title }} data-pswp-caption="{{ . }}"{{ end }}>
+    {{- end -}}
+<img src="{{ $display.RelPermalink }}"{{ if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}"{{ end }} width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>
+    {{- if $lightbox -}}</a>{{- end -}}
+{{- else -}}
+    {{- if $lightbox -}}
+<a class="post-img-view" data-pswp-item href="{{ $dest | safeURL }}"{{ with $title }} data-pswp-caption="{{ . }}"{{ end }}>
+    {{- end -}}
+<img src="{{ $dest | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $title }} title="{{ . }}"{{ end }}>
+    {{- if $lightbox -}}</a>{{- end -}}
+{{- end -}}

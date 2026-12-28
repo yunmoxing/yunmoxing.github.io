@@ -1,4 +1,3 @@
 {{- $href := .Get "href" -}}
 {{- $text := .Get "text" | default "点击查看" -}}
-{{- $group := .Get "group" | default "gallery" -}}
-<a data-fancybox="{{ $group }}" href="{{ $href }}">{{ $text }}</a>
+<a data-pswp-item href="{{ $href }}">{{ $text }}</a>

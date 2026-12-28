@@ -17,7 +17,6 @@
     var progressEl = document.getElementById('page-progress');
     var progressBar = progressEl ? progressEl.querySelector('.bar') : null;
     var progressTimer = null;
-    var fancyboxPromise = null;
 
     try {
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -332,7 +331,6 @@
 
         runPageScripts(scriptEntries).then(function () {
             runPostSwapInit();
-            ensureFancybox();
         });
     }
 
@@ -416,6 +414,9 @@
         initPaginationJump();
         try {
             if (typeof window.initBackTopBtn === 'function') window.initBackTopBtn();
+        } catch (_) {}
+        try {
+            if (typeof window.initSiteLightbox === 'function') window.initSiteLightbox();
         } catch (_) {}
         syncPageviewsCache();
     }
@@ -543,35 +544,5 @@
         });
     }
 
-    function loadExternalScript(src) {
-        return new Promise(function (resolve) {
-            var s = document.createElement('script');
-            s.src = src;
-            s.async = false;
-            s.onload = function () { resolve(); };
-            s.onerror = function () { resolve(); };
-            document.body.appendChild(s);
-        });
-    }
-
-    function ensureFancybox() {
-        if (!document.querySelector('main [data-fancybox]')) return;
-        if (window.jQuery && window.jQuery.fancybox) return;
-        if (fancyboxPromise) return;
-        if (!document.querySelector('link[data-pjax-fancybox]')) {
-            var link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = 'https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css';
-            link.setAttribute('data-pjax-fancybox', '');
-            document.head.appendChild(link);
-        }
-        fancyboxPromise = loadExternalScript('https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js')
-            .then(function () {
-                return loadExternalScript('https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js');
-            })
-            .then(function () {
-                fancyboxPromise = null;
-            });
-    }
 })();
 </script>

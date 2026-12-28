@@ -344,17 +344,6 @@
 })();
 </script>
 
-<!-- 模块：图片灯箱（Fancybox，仅含 fancybox 图片的页面加载） -->
-{{- $needsFancybox := false -}}
-{{- if and .IsPage .Content -}}
-    {{- if strings.Contains .Content "data-fancybox" -}}{{ $needsFancybox = true }}{{- end -}}
-{{- end -}}
-{{ if and .Page.Site.Params.fancybox $needsFancybox }}
-<script defer src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-<script defer src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-{{ end }}
-
 <!-- 模块：鼠标点击特效（Mouse）—— 已注释，关闭点击彩带效果
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
 <script>
