@@ -373,6 +373,26 @@
 <!-- 模块：底部固定音乐播放器（轻量原生实现），含播放状态本地持久化 -->
 {{ partial "footer/music-player.html" . }}
 
+<!-- 模块：明暗模式切换文字同步当前模式 -->
+<script>
+(function () {
+    var toggle = document.getElementById('dark-mode-toggle');
+    var label = toggle && toggle.querySelector('span');
+    if (!label) return;
+    var lightText = '亮色模式|Light Mode';
+    var darkText = '暗色模式|Dark Mode';
+    function syncThemeLabel() {
+        var dark = document.documentElement.dataset.scheme === 'dark';
+        label.textContent = dark ? darkText : lightText;
+        var tip = dark ? '切换到亮色模式' : '切换到暗色模式';
+        toggle.setAttribute('aria-label', tip);
+        toggle.setAttribute('title', tip);
+    }
+    syncThemeLabel();
+    window.addEventListener('onColorSchemeChange', syncThemeLabel);
+})();
+</script>
+
 
 <!-- 模块：标签页可见性标题提示（离开/返回切换标题文案） -->
 <script>

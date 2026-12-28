@@ -195,21 +195,4 @@ if __name__ == "__main__":
 
 ## 数学公式测试
 
-每次进入页面随机展示一个数学公式：
-
-<div id="random-math-formula" style="text-align: center;"></div>
-
-<script>
-(function () {
-    var formulas = [
-        '$$e^{i\\pi} + 1 = 0$$',
-        '$$\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$$',
-        '$$\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}$$',
-        '$$\\frac{d}{dx}\\sin x = \\cos x$$',
-        '$$\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n = e$$',
-        '$$\\mathbf{A}\\mathbf{x} = \\lambda\\mathbf{x}$$'
-    ];
-    var el = document.getElementById('random-math-formula');
-    if (el) el.textContent = formulas[Math.floor(Math.random() * formulas.length)];
-})();
-</script>
+$$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$$
