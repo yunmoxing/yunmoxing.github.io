@@ -9,7 +9,7 @@
   --mp-on-accent: #fff;
   position: fixed;
   left: 0;
-  bottom: 5px;
+  bottom: 0;
   z-index: 150;
   font-family: var(--base-font-family);
   color: var(--mp-fg);
@@ -33,7 +33,11 @@
 }
 
 .mp-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 86px;
+  height: 68px;
   padding: 4px;
   box-sizing: border-box;
   border: 1px solid var(--mp-border);
@@ -45,7 +49,9 @@
 }
 
 .mp.is-expanded .mp-card {
+  justify-content: flex-start;
   width: 338px;
+  height: auto;
   max-width: calc(100vw - 10px);
   padding: 12px;
   border-radius: 0 18px 18px 0;
@@ -510,7 +516,7 @@
 .mp-lyric-float {
   position: fixed;
   left: 50%;
-  bottom: 58px;
+  bottom: 24px;
   z-index: 149;
   max-width: min(680px, calc(100vw - 32px));
   padding: 0 4px;
@@ -544,7 +550,7 @@
 @media (max-width: 640px) {
   .mp {
     left: 0;
-    bottom: 5px;
+    bottom: 0;
   }
 
   .mp.is-expanded .mp-card {
