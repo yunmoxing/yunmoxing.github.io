@@ -1285,6 +1285,24 @@ article a:is(:hover, :focus-visible) .article-title,
   margin-inline-start: 0 !important;
 }
 
+/* 链接页主标题仿更新日志居中 */
+body.article-page.page-links .article-header .article-details {
+  text-align: center;
+}
+
+/* 更新日志页主标题：字号、粗细与链接页主标题保持一致 */
+.template-logs .article-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.35px currentColor;
+  paint-order: stroke fill;
+
+  @include respond(md) { font-size: 2.1rem; }
+  @include respond(xl) { font-size: 2.2rem; }
+}
+
 //---------------------------------------------------
 // 文章字数统计样式
 //---------------------------------------------------
