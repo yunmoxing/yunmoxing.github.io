@@ -142,7 +142,7 @@
             </header>
 
             <div class="wall-body">
-                {{ $tilts := slice "-1.8" "1.2" "-1.0" "1.6" "-1.4" "0.9" "1.9" "-1.1" }}
+                {{ $tilts := slice "-5.5" "3.6" "-3.0" "5.2" "-4.4" "3.2" "5.8" "-4.2" }}
                 {{ $offsets := slice "0" "7" "-4" "6" "-7" "4" "-3" "8" }}
                 {{ range $cat := $categories }}
                     {{ $items := where $photos "category" $cat }}
@@ -758,7 +758,7 @@ html.album-lock body {
 
 .polaroid-wall {
     column-count: 4;
-    column-gap: 42px;
+    column-gap: 48px;
     max-width: 1120px;
     margin: 0 auto;
     padding: 12px 10px 24px;
@@ -791,7 +791,7 @@ html.album-lock body {
     width: 100%;
     break-inside: avoid;
     -webkit-column-break-inside: avoid;
-    margin: 0 0 48px;
+    margin: 0 0 54px;
     padding: 10px 10px 12px;
     border: 0;
     border-radius: 2px;
@@ -1144,7 +1144,7 @@ html.album-lock body {
     .polaroid-wall.cols-3,
     .polaroid-wall.cols-4 {
         column-count: 2;
-        column-gap: 30px;
+        column-gap: 48px;
         max-width: 620px;
     }
 
@@ -1154,7 +1154,7 @@ html.album-lock body {
     }
 
     .polaroid {
-        margin-bottom: 40px;
+        margin-bottom: 56px;
         padding: 7px 7px 9px;
     }
 
