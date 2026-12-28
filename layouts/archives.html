@@ -69,11 +69,13 @@
         {{/* Tags row under categories, styled with existing tagCloud styles */}}
         {{- $tags := $.Site.Taxonomies.tags.ByCount -}}
         {{ if $tags }}
+        {{- $tagSwatches := slice "#6aa9e8" "#8fd17c" "#f0a24f" "#ef8b93" "#b6a4f4" "#83d9dc" -}}
         <section class="widget tagCloud" style="margin-top: 1.5rem;">
             <h2 class="widget-title section-title">标签</h2>
             <div class="tagCloud-tags">
-                {{ range first 12 $tags }}
-                    <a href="{{ .Page.RelPermalink }}">
+                {{ range $tagIndex, $tag := first 12 $tags }}
+                    {{ $tagColor := index $tagSwatches (mod $tagIndex (len $tagSwatches)) }}
+                    <a href="{{ .Page.RelPermalink }}" style="--tag-accent: {{ $tagColor }};">
                         <span class="tag-label">{{ .Page.Title }}</span>
                         <span class="tag-count">{{ .Count }}</span>
                     </a>
