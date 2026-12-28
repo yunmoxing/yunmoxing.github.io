@@ -1205,14 +1205,11 @@ body.article-page.page-links .article-list--compact.links.links--friends .articl
 /**
  * 【custom.scss】
  */
- @import "aplayer-light.scss";
- @import "aplayer-dark.scss";
- 
-
 @import "custom/goods.scss";
 @import "custom/apps.scss";
 @import "custom/shortcodes.scss";
 @import "custom/typography";
+@import "custom/player";
 
 // 键盘按键与鼠标按键统一用主题自带的扁平 kbd 样式（无阴影、无悬停动效），
 // 鼠标短代码不再加载 shubiao.png。组合快捷键整体不换行。

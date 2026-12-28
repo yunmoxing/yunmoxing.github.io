@@ -16,7 +16,7 @@ linkGroups:
         description: 本博客使用的中文字体来源
         website: https://tsanger.cn/
       - title: Aplayer
-        description: 本博客使用的音乐播放器组件
+        description: 简洁现代的 HTML5 音乐播放器组件
         website: https://aplayer.js.org/#/zh-Hans/
       - title: ILoveIMG
         description: 挺好用的图像编辑工具
