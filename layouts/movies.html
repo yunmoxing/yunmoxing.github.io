@@ -71,13 +71,25 @@
             /* main.main 是 flex 列布局，子项之间有 40px gap；
                用正的上边距 + 负的下边距实现“距上方远、距下方近”。 */
             margin: 1.6rem 0 -1.4rem 0;
-            font-size: 2.25rem;
+            font-size: 1.8rem;
             font-weight: 700;
             line-height: 1.15;
             letter-spacing: 0.015em;
             color: var(--card-text-color-main);
             -webkit-text-stroke: 0.4px currentColor;
             paint-order: stroke fill;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .section-title {
+                font-size: 2rem;
+            }
         }
 
         .year-buttons {

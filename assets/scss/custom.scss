@@ -1029,13 +1029,17 @@ body.template-archives .archive-category-swatch:hover .archive-category-swatch__
   /* main.main 是 flex 列布局，子项之间有 40px gap；
      用正的上边距 + 负的下边距实现“距上方远、距下方近”。 */
   margin: 1.6rem 0 -1.4rem;
-  font-size: 2.25rem;
+  font-size: 1.8rem;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: 0.015em;
   color: var(--card-text-color-main);
   -webkit-text-stroke: 0.4px currentColor;
   paint-order: stroke fill;
+
+  // 比页面大标题（2 / md 2.1 / xl 2.2rem）略小一档
+  @include respond(md) { font-size: 1.9rem; }
+  @include respond(xl) { font-size: 2rem; }
 }
 
 // 紧贴分组标题的链接网格，去掉可能的顶部外边距
