@@ -451,27 +451,15 @@
             background: #343c46;
         }
 
-        .movie-back-title {
-            display: block;
-            margin: 0;
+        .movie-review-link {
+            flex: 1 1 auto;
+            min-height: 0;
             width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-size: 1.24rem;
-            line-height: 1.35;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            color: var(--card-text-color-main);
-            -webkit-text-stroke: 0.3px currentColor;
-            paint-order: stroke fill;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: inherit;
             text-decoration: none;
-        }
-
-        .movie-back-link:hover,
-        .movie-back-link:focus-visible {
-            color: #2f7f9f;
         }
 
         .movie-review-text {
@@ -487,39 +475,6 @@
             color: var(--card-text-color-secondary);
             text-align: center;
             overflow: hidden;
-        }
-
-        .movie-review-meta {
-            display: flex;
-            flex-wrap: nowrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.4rem;
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .movie-review-meta span {
-            display: inline-flex;
-            align-items: center;
-            min-height: 1.95rem;
-            padding: 0 0.55rem;
-            border-radius: 999px;
-            background: rgba(135, 206, 235, 0.13);
-            border: 1px solid rgba(135, 206, 235, 0.22);
-            font-size: 1rem;
-            color: #2b6d8c;
-            white-space: nowrap;
-        }
-
-        .movie-review-meta span + span {
-            margin-left: auto;
-        }
-
-        [data-scheme="dark"] .movie-review-meta span {
-            background: rgba(135, 206, 235, 0.12);
-            border-color: rgba(135, 206, 235, 0.2);
-            color: #a8d9ee;
         }
 
         @media (max-width: 767px) {
@@ -558,23 +513,12 @@
             }
 
             .movie-card-back-inner {
-                gap: 0.45rem;
-                padding: 0.7rem 0.6rem 0.6rem;
+                padding: 0.8rem 0.7rem;
                 border-radius: 8px;
-            }
-
-            .movie-back-title {
-                font-size: 1.12rem;
             }
 
             .movie-review-text {
                 font-size: 1.15rem;
-            }
-
-            .movie-review-meta span {
-                min-height: 1.75rem;
-                padding: 0 0.45rem;
-                font-size: 0.92rem;
             }
         }
     </style>

@@ -70,20 +70,11 @@
         <div class="movie-card-face movie-card-back">
             <div class="movie-card-back-inner">
                 {{ if $link }}
-                    <a class="movie-back-title movie-back-link" href="{{ $link }}" target="_blank" rel="noopener noreferrer" title="打开 {{ $item.title }} 的链接">{{ $item.title }}</a>
+                    <a class="movie-review-link" href="{{ $link }}" target="_blank" rel="noopener noreferrer" title="打开 {{ $item.title }} 的链接">
+                        <p class="movie-review-text">{{ $review }}</p>
+                    </a>
                 {{ else }}
-                    <h4 class="movie-back-title" title="{{ $item.title }}">{{ $item.title }}</h4>
-                {{ end }}
-                <p class="movie-review-text">{{ $review }}</p>
-                {{ if or $mediaRating $personalRating }}
-                <div class="movie-review-meta">
-                    {{ if $mediaRating }}
-                        <span>{{ $mediaLabel }} {{ $mediaRating }}</span>
-                    {{ end }}
-                    {{ if $personalRating }}
-                        <span>个人 {{ $personalRating }}</span>
-                    {{ end }}
-                </div>
+                    <p class="movie-review-text">{{ $review }}</p>
                 {{ end }}
             </div>
         </div>
