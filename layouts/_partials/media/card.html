@@ -1,12 +1,14 @@
 {{- $item := .item -}}
 {{- $kind := .kind | default "movie" -}}
 {{- $reviewLabel := "个人影评" -}}
-{{- $ratingLabel := "媒体⭐" -}}
+{{- $mediaLabel := "媒体" -}}
+{{- $mediaTitle := "媒体评分" -}}
 {{- if eq $kind "tv" -}}
     {{- $reviewLabel = "个人剧评" -}}
 {{- else if eq $kind "book" -}}
     {{- $reviewLabel = "个人书评" -}}
-    {{- $ratingLabel = "⭐" -}}
+    {{- $mediaLabel = "评分" -}}
+    {{- $mediaTitle = "评分" -}}
 {{- end -}}
 {{- $review := "" -}}
 {{- with $item.personal_review -}}
@@ -37,6 +39,7 @@
                 {{ else }}
                     <div class="no-poster">{{ if eq $kind "book" }}No Cover Available{{ else }}No Poster Available{{ end }}</div>
                 {{ end }}
+                <span class="movie-review-badge">{{ $reviewLabel }}</span>
             </div>
             {{ if $link }}
                 </a>
@@ -44,29 +47,40 @@
             <div class="movie-info" tabindex="0" role="button" aria-label="查看 {{ $item.title }} 的{{ $reviewLabel }}">
                 <h3 class="movie-title">
                     <span class="movie-title-text" title="{{ $item.title }}">{{ $item.title }}</span>
-                    <span class="movie-year">{{ $item.year }}</span>
                 </h3>
+                {{ if or $mediaRating $personalRating }}
                 <div class="movie-meta">
-                    {{ if $mediaRating }}
-                        <span class="rating">{{ $ratingLabel }} {{ $mediaRating }}</span>
-                    {{ end }}
-                    {{ if $personalRating }}
-                        <span class="rating">个人⭐ {{ $personalRating }}</span>
-                    {{ end }}
+                    <div class="movie-ratings">
+                        {{ if $mediaRating }}
+                            <span class="rating rating--media" title="{{ $mediaTitle }} {{ $mediaRating }}" aria-label="{{ $mediaTitle }} {{ $mediaRating }}">
+                                <svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36 6.3 20.36l1.09-6.35L2.77 9.51l6.38-.93L12 2.8z"/></svg>
+                                <span class="rating-value">{{ $mediaRating }}</span>
+                            </span>
+                        {{ end }}
+                        {{ if $personalRating }}
+                            <span class="rating rating--personal" title="个人评分 {{ $personalRating }}" aria-label="个人评分 {{ $personalRating }}">
+                                <svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.35-1.23C5.4 14.69 2.5 12.06 2.5 8.75 2.5 6.1 4.58 4 7.2 4c1.48 0 2.9.69 3.8 1.79C11.9 4.69 13.32 4 14.8 4c2.62 0 4.7 2.1 4.7 4.75 0 3.31-2.9 5.94-8.15 10.62L12 20.6z"/></svg>
+                                <span class="rating-value">{{ $personalRating }}</span>
+                            </span>
+                        {{ end }}
+                    </div>
                 </div>
+                {{ end }}
             </div>
         </div>
         <div class="movie-card-face movie-card-back">
+            <h4 class="movie-back-title" title="{{ $item.title }}">{{ $item.title }}</h4>
             <p class="movie-review-text">{{ $review }}</p>
+            {{ if or $mediaRating $personalRating }}
             <div class="movie-review-meta">
-                <span>{{ $item.year }}</span>
                 {{ if $personalRating }}
-                    <span>个人⭐ {{ $personalRating }}</span>
+                    <span>个人 {{ $personalRating }}</span>
                 {{ end }}
                 {{ if $mediaRating }}
-                    <span>{{ $ratingLabel }} {{ $mediaRating }}</span>
+                    <span>{{ $mediaLabel }} {{ $mediaRating }}</span>
                 {{ end }}
             </div>
+            {{ end }}
         </div>
     </div>
 </div>
@@ -88,16 +102,25 @@
     <div class="movie-info">
         <h3 class="movie-title">
             <span class="movie-title-text" title="{{ $item.title }}">{{ $item.title }}</span>
-            <span class="movie-year">{{ $item.year }}</span>
         </h3>
+        {{ if or $mediaRating $personalRating }}
         <div class="movie-meta">
-            {{ if $mediaRating }}
-                <span class="rating">{{ $ratingLabel }} {{ $mediaRating }}</span>
-            {{ end }}
-            {{ if $personalRating }}
-                <span class="rating">个人⭐ {{ $personalRating }}</span>
-            {{ end }}
+            <div class="movie-ratings">
+                {{ if $mediaRating }}
+                    <span class="rating rating--media" title="{{ $mediaTitle }} {{ $mediaRating }}" aria-label="{{ $mediaTitle }} {{ $mediaRating }}">
+                        <svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36 6.3 20.36l1.09-6.35L2.77 9.51l6.38-.93L12 2.8z"/></svg>
+                        <span class="rating-value">{{ $mediaRating }}</span>
+                    </span>
+                {{ end }}
+                {{ if $personalRating }}
+                    <span class="rating rating--personal" title="个人评分 {{ $personalRating }}" aria-label="个人评分 {{ $personalRating }}">
+                        <svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.35-1.23C5.4 14.69 2.5 12.06 2.5 8.75 2.5 6.1 4.58 4 7.2 4c1.48 0 2.9.69 3.8 1.79C11.9 4.69 13.32 4 14.8 4c2.62 0 4.7 2.1 4.7 4.75 0 3.31-2.9 5.94-8.15 10.62L12 20.6z"/></svg>
+                        <span class="rating-value">{{ $personalRating }}</span>
+                    </span>
+                {{ end }}
+            </div>
         </div>
+        {{ end }}
     </div>
 </div>
 {{- end -}}
