@@ -8,135 +8,120 @@
   flex-direction: column;
 }
 
+// 每组年份只出现一次的分组标题
+.timeline__year-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.6rem 0 1.1rem;
+  color: var(--card-text-color-main);
+  font-family: var(--base-font-family);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 0.35px currentColor;
+  paint-order: stroke fill;
+}
+
+.timeline__year-heading::before {
+  content: "";
+  flex: none;
+  width: 0.38rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: #87CEEB;
+}
+
+.timeline__year-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(135, 206, 235, 0.45), rgba(135, 206, 235, 0));
+}
+
 .timeline__row {
   position: relative;
   display: flex;
-  align-items: stretch;
-  padding: 0 0 1.7rem;
+  align-items: flex-start;
+  padding: 0 0 1.55rem;
 }
 
 .timeline__time {
   position: relative;
-  flex: 0 0 132px;
+  flex: 0 0 96px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding: 0.1rem 1.8rem 0 0;
+  padding: 0.17rem 1.7rem 0 0;
   color: var(--card-text-color-secondary);
   font-variant-numeric: tabular-nums;
   text-align: right;
-  line-height: 1.3;
-}
-
-.timeline__year {
-  font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--card-text-color-tertiary);
+  line-height: 1.45;
 }
 
 .timeline__date {
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--card-text-color-main);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--card-text-color-secondary);
 }
 
 .timeline__range {
-  margin-top: 0.12rem;
-  font-size: 1.1rem;
-  color: var(--card-text-color-secondary);
+  margin-top: 0.05rem;
+  font-size: 1.08rem;
+  color: var(--card-text-color-tertiary);
+}
+
+// 节点圆点，中心与标题第一行中线对齐
+.timeline__time::after {
+  content: "";
+  position: absolute;
+  top: 0.71rem;
+  right: -0.45rem;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #87CEEB;
+  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline__row:hover .timeline__time::after {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 7px rgba(135, 206, 235, 0.24);
 }
 
 .timeline__split-line {
   position: absolute;
-  top: 0.4rem;
+  top: -1.55rem;
   right: -1px;
-  bottom: -1.7rem;
+  bottom: -1.55rem;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(to bottom, #87CEEB 0%, rgba(135, 206, 235, 0.35) 85%, rgba(135, 206, 235, 0.12) 100%);
+  background: linear-gradient(to bottom, rgba(135, 206, 235, 0.85), rgba(135, 206, 235, 0.25));
 }
 
-.timeline__split-line::before {
-  content: "";
-  position: absolute;
-  top: 0.32rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #87CEEB;
-  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.2);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.timeline__year-heading + .timeline__row .timeline__split-line {
+  top: 0.71rem;
 }
 
-.timeline__row:hover .timeline__split-line::before {
-  transform: translateX(-50%) scale(1.15);
-  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 7px rgba(135, 206, 235, 0.26);
+.timeline__row:not(:has(+ .timeline__row)) .timeline__split-line {
+  bottom: 1.55rem;
 }
 
 .timeline__content {
   flex: 1;
   min-width: 0;
-  margin-left: 2rem;
-  padding: 0.12rem 0 0;
-}
-
-.timeline__tags {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0 0.45rem 0 0;
-  vertical-align: middle;
-}
-
-.timeline__tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.08rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(135, 206, 235, 0.3);
-  background: rgba(135, 206, 235, 0.14);
-  color: #256b8a;
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 1.55;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.timeline__tag[data-tag="纪念日"] {
-  border-color: rgba(135, 206, 235, 0.36);
-  background: rgba(135, 206, 235, 0.18);
-  color: #1f6485;
-}
-
-.timeline__tag[data-tag="日常"] {
-  border-color: rgba(100, 116, 139, 0.22);
-  background: rgba(100, 116, 139, 0.11);
-  color: #475569;
-}
-
-.timeline__tag[data-tag="节日"] {
-  border-color: rgba(184, 167, 255, 0.34);
-  background: rgba(184, 167, 255, 0.18);
-  color: #584a94;
-}
-
-.timeline__tag[data-tag="旅游"] {
-  border-color: rgba(105, 229, 245, 0.34);
-  background: rgba(105, 229, 245, 0.14);
-  color: #17758a;
+  margin-left: 1.8rem;
+  padding: 0;
 }
 
 .timeline__title {
-  display: inline-block;
+  display: block;
   margin: 0;
-  vertical-align: middle;
   color: var(--card-text-color-main);
   font-family: var(--base-font-family);
   font-size: 1.6rem;
@@ -145,20 +130,33 @@
   letter-spacing: 0.01em;
   -webkit-text-stroke: 0.3px currentColor;
   paint-order: stroke fill;
+  width: fit-content;
+  max-width: 100%;
 }
 
+// 可点击的条目标题直接用链接蓝区分
 .timeline__content > a {
-  color: inherit;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: #2f7f9f;
   text-decoration: none;
+}
+
+.timeline__content > a .timeline__title {
+  color: #2f7f9f;
 }
 
 .timeline__content > a:hover .timeline__title,
 .timeline__content > a:focus-visible .timeline__title {
-  color: #2f7f9f;
+  color: #1c5f7c;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
 .timeline__description {
-  margin: 0.38rem 0 0;
+  margin: 0.32rem 0 0;
   font-size: 1.45rem;
   line-height: 1.65;
   color: var(--card-text-color-secondary);
@@ -167,76 +165,69 @@
 
 /* 暗色模式下的时间轴样式 */
 [data-scheme="dark"] {
-  .timeline__tag {
-    background: rgba(135, 206, 235, 0.14);
-    border-color: rgba(135, 206, 235, 0.26);
-    color: #9bd6ee;
+  .timeline__content > a,
+  .timeline__content > a .timeline__title {
+    color: #8fd2eb;
   }
 
-  .timeline__tag[data-tag="日常"] {
-    background: rgba(148, 163, 184, 0.15);
-    border-color: rgba(148, 163, 184, 0.25);
-    color: #cbd5e1;
+  .timeline__content > a:hover .timeline__title,
+  .timeline__content > a:focus-visible .timeline__title {
+    color: #b8e6f7;
   }
 
-  .timeline__tag[data-tag="节日"] {
-    background: rgba(184, 167, 255, 0.16);
-    border-color: rgba(184, 167, 255, 0.28);
-    color: #cfc4ff;
-  }
-
-  .timeline__tag[data-tag="旅游"] {
-    background: rgba(105, 229, 245, 0.13);
-    border-color: rgba(105, 229, 245, 0.26);
-    color: #8ceaf5;
-  }
-
-  .timeline__split-line::before {
-    box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.26);
+  .timeline__time::after {
+    box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.24);
   }
 }
 
 /* 响应式设计 - 移动端适配 */
 @media screen and (max-width: 768px) {
+  .timeline__year-heading {
+    margin: 1.2rem 0 0.85rem;
+    font-size: 1.8rem;
+    gap: 0.8rem;
+  }
+
+  .timeline__year-heading::before {
+    height: 1.6rem;
+  }
+
   .timeline__row {
-    padding-bottom: 1.35rem;
+    padding-bottom: 1.3rem;
   }
 
   .timeline__time {
-    flex-basis: 94px;
-    padding-right: 1.15rem;
-  }
-
-  .timeline__year {
-    font-size: 1rem;
+    flex-basis: 72px;
+    padding: 0.12rem 1.15rem 0 0;
   }
 
   .timeline__date {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 
   .timeline__range {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
+  }
+
+  .timeline__time::after {
+    top: 0.6rem;
   }
 
   .timeline__split-line {
-    top: 0.3rem;
-    bottom: -1.35rem;
+    top: -1.3rem;
+    bottom: -1.3rem;
   }
 
-  .timeline__split-line::before {
-    top: 0.22rem;
-    width: 9px;
-    height: 9px;
+  .timeline__year-heading + .timeline__row .timeline__split-line {
+    top: 0.6rem;
+  }
+
+  .timeline__row:not(:has(+ .timeline__row)) .timeline__split-line {
+    bottom: 1.3rem;
   }
 
   .timeline__content {
     margin-left: 1.15rem;
-  }
-
-  .timeline__tag {
-    padding: 0.05rem 0.45rem;
-    font-size: 1rem;
   }
 
   .timeline__title {

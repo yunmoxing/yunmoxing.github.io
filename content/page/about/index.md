@@ -41,13 +41,13 @@ image: /img/title-img/About-title.jpg
 {{< timeline date="2025-08-21" title="博客工程建设正式开始" description="经历了快一个暑假的摸索，终于找到了最中意的【hugo + stack】组合" tags="纪念日" >}}
 {{< timeline date="2025-07-05" title="放暑假" description="怕是没几个学校放这么晚了，打个暑假工结果人早招完了，简直了" tags="日常" >}}
 {{< timeline date="2025-05-01" title="劳动节" description="放假，如往常一般躺在床上，忽觉有些迷茫，好像该做些啥了" tags="节日" >}}
-{{< timeline date="2025-02-26" title="CET-4成绩查询" description="以超及格线7分险过，太险了，我的天" tags="纪念日" >}}<br/>
+{{< timeline date="2025-02-26" title="CET-4成绩查询" description="以超及格线7分险过，太险了，我的天" tags="纪念日" >}}
 
 
 {{< timeline date="2024-12-24" title="遇见网友姐姐" description="弥补了一直想要个姐姐却没有的缺憾" tags="纪念日" url="/videos/timeline/3月9日.mp4">}}
 {{< timeline date="2024-11-03 ~ 11-06" title="南京，苏州，上海三日游" description="第一次坐了12个小时以上的火车，见了世面，但也发生了一些难以言说的事情" tags="旅游" >}}
 {{< timeline date="2024-06-01" title="爬山" description="不累，真的" tags="旅游" >}}
-{{< timeline date="2024-01-22" title="落雪" description="堆了个雪人，下雪，真好" tags="日常" url="/img/xueren.png" >}}<br/>
+{{< timeline date="2024-01-22" title="落雪" description="堆了个雪人，下雪，真好" tags="日常" url="/img/xueren.png" >}}
   
 
 {{< timeline date="2023-11-20" title="分手" description="第一次分手" tags="纪念日" url="/img/luoxue.jpg" >}}
