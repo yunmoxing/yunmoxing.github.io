@@ -1,4 +1,17 @@
 {{- $date := .Get "date" -}} {{- $title := .Get "title" -}} {{- $description := .Get "description" -}} {{- $tags := .Get "tags" -}}{{- $url := .Get "url" -}}
+{{- $dateParts := split (printf "%v" $date) " ~ " -}}
+{{- $dateFirst := index $dateParts 0 -}}
+{{- $dateRange := "" -}}
+{{- if gt (len $dateParts) 1 -}}
+    {{- $dateRange = printf "~ %s" (index $dateParts 1) -}}
+{{- end -}}
+{{- $ymd := split $dateFirst "-" -}}
+{{- $year := "" -}}
+{{- $monthDay := $dateFirst -}}
+{{- if eq (len $ymd) 3 -}}
+    {{- $year = index $ymd 0 -}}
+    {{- $monthDay = printf "%s-%s" (index $ymd 1) (index $ymd 2) -}}
+{{- end -}}
 {{- $urlLower := lower $url -}}
 {{- $isImage := or (hasSuffix $urlLower ".png") (hasSuffix $urlLower ".jpg") (hasSuffix $urlLower ".jpeg") (hasSuffix $urlLower ".gif") (hasSuffix $urlLower ".webp") (hasSuffix $urlLower ".svg") -}}
 {{- $isVideo := or (hasSuffix $urlLower ".mp4") (hasSuffix $urlLower ".webm") (hasSuffix $urlLower ".ogg") -}}
@@ -6,17 +19,23 @@
 
 <div class="timeline__row">
     <div class="timeline__time">
-        <div class="timeline__time">{{ $date }}</div>
-        <div class="timeline__split-line"></div>
+        {{- if $year -}}
+            <span class="timeline__year">{{ $year }}</span>
+        {{- end -}}
+        <span class="timeline__date">{{ $monthDay }}</span>
+        {{- if $dateRange -}}
+            <span class="timeline__range">{{ $dateRange }}</span>
+        {{- end -}}
+        <span class="timeline__split-line" aria-hidden="true"></span>
     </div>
     <div class="timeline__content">
+        {{- with $tags -}}
         <div class="timeline__tags">
-            {{- with split $tags ", " -}} {{- range . }}{{- if eq . "样式" }}
-            <span class="timeline__tag timeline__tag-style">{{ . }}</span> {{- else if eq . "文章" }}
-            <span class="timeline__tag timeline__tag-article">{{ . }}</span> {{- else if eq . "页面" }}
-            <span class="timeline__tag timeline__tag-page">{{ . }}</span> {{- else }}
-            <span class="timeline__tag">{{ . }}</span> {{- end }} {{- end }} {{- end }}
+            {{- range split . ", " -}}
+                <span class="timeline__tag" data-tag="{{ . }}">{{ . }}</span>
+            {{- end -}}
         </div>
+        {{- end -}}
         <!-- 支持：无 url / 本地页面或站内路径 / 外部网页链接 / 图片链接 -->
         {{- /* 本地视频缺失时保留时间线条目，补齐文件后自动恢复链接。 */ -}}
         {{- $missingVideo := and $isVideo (hasPrefix $url "/videos/") (not (fileExists (path.Join "static" $url))) -}}

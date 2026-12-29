@@ -9,143 +9,241 @@
 }
 
 .timeline__row {
+  position: relative;
   display: flex;
-  padding-left: 4%;
-  height: 90px;
+  align-items: stretch;
+  padding: 0 0 1.7rem;
 }
 
 .timeline__time {
-  flex: 0 0 110px;
-  color: #333333; /* 深灰色 */
-  font-size: 17px;
-  text-transform: uppercase;
   position: relative;
+  flex: 0 0 132px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 0.5rem 0;
+  align-items: flex-end;
+  padding: 0.1rem 1.8rem 0 0;
+  color: var(--card-text-color-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  line-height: 1.3;
 }
 
-.timeline__time-text {
-  margin: 0;
+.timeline__year {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--card-text-color-tertiary);
+}
+
+.timeline__date {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--card-text-color-main);
+}
+
+.timeline__range {
+  margin-top: 0.12rem;
+  font-size: 1.1rem;
+  color: var(--card-text-color-secondary);
 }
 
 .timeline__split-line {
   position: absolute;
-  top: 0.5rem;
-  right: -20px;
-  height: 100%;
+  top: 0.4rem;
+  right: -1px;
+  bottom: -1.7rem;
   width: 2px;
-  background-color: #87CEEB; /* 浅蓝色 (SkyBlue) */
-  z-index: 0;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #87CEEB 0%, rgba(135, 206, 235, 0.35) 85%, rgba(135, 206, 235, 0.12) 100%);
 }
 
-.timeline__split-line:before {
+.timeline__split-line::before {
   content: "";
   position: absolute;
-  top: 24%;
-  right: -4px;
-  transform: translateY(-50%);
+  top: 0.32rem;
+  left: 50%;
+  transform: translateX(-50%);
   width: 10px;
   height: 10px;
-  background-color: #87CEEB; /* 浅蓝色 (SkyBlue) */
-  box-shadow: 0 0 0 4px var(--body-background);
   border-radius: 50%;
-  border: 0px solid #84c4e2;
-  z-index: -1;
+  background: #87CEEB;
+  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline__row:hover .timeline__split-line::before {
+  transform: translateX(-50%) scale(1.15);
+  box-shadow: 0 0 0 4px var(--card-background), 0 0 0 7px rgba(135, 206, 235, 0.26);
 }
 
 .timeline__content {
   flex: 1;
-  margin-left: 4.5rem;
-  padding: 0.5rem 0 1.2rem 0;
-}
-
-.timeline__title {
-  margin: 0;
-  margin-bottom: 2px;
-  padding-top: 3px;
-  margin-left: 0.5rem;
-  color: var(--content);
-  font-family: var(--base-font-family);
-  font-size: 1.6rem; /* 与正文同号，靠字重区分；手机端见下方媒体查询 */
-  font-weight: 600;
-  width: fit-content;
-  display: inline-block;
-  vertical-align: middle;
-  /* 垂直居中对齐 */
+  min-width: 0;
+  margin-left: 2rem;
+  padding: 0.12rem 0 0;
 }
 
 .timeline__tags {
-  display: inline-block;
-  padding: 0;
-  margin-left: 0.3rem;
+  display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.3rem;
+  margin: 0 0.45rem 0 0;
+  vertical-align: middle;
 }
 
 .timeline__tag {
-  display: inline-block;
-  color: #333333; /* 深灰色文字，在浅黄色背景上更清晰 */
-  background-color: #FFE082; /* 浅黄色背景 */
-  border: 1.5px solid #FFE082; /* 浅黄色边框 */
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.55rem;
   border-radius: 999px;
-  padding: 0.1rem 0.6rem; /* 稍微增加内边距 */
-  font-size: 13px; /* 从12px增加到13px */
+  border: 1px solid rgba(135, 206, 235, 0.3);
+  background: rgba(135, 206, 235, 0.14);
+  color: #256b8a;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.55;
   white-space: nowrap;
-  line-height: 1.5rem; /* 从1.4rem增加到1.5rem */
-  opacity: 0.9;
   vertical-align: middle;
-  /* 垂直居中对齐 */
+}
+
+.timeline__tag[data-tag="纪念日"] {
+  border-color: rgba(135, 206, 235, 0.36);
+  background: rgba(135, 206, 235, 0.18);
+  color: #1f6485;
+}
+
+.timeline__tag[data-tag="日常"] {
+  border-color: rgba(100, 116, 139, 0.22);
+  background: rgba(100, 116, 139, 0.11);
+  color: #475569;
+}
+
+.timeline__tag[data-tag="节日"] {
+  border-color: rgba(184, 167, 255, 0.34);
+  background: rgba(184, 167, 255, 0.18);
+  color: #584a94;
+}
+
+.timeline__tag[data-tag="旅游"] {
+  border-color: rgba(105, 229, 245, 0.34);
+  background: rgba(105, 229, 245, 0.14);
+  color: #17758a;
+}
+
+.timeline__title {
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+  color: var(--card-text-color-main);
+  font-family: var(--base-font-family);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.3px currentColor;
+  paint-order: stroke fill;
+}
+
+.timeline__content > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline__content > a:hover .timeline__title,
+.timeline__content > a:focus-visible .timeline__title {
+  color: #2f7f9f;
 }
 
 .timeline__description {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #333333; /* 深灰色 */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin: 0.5rem 0 0.4rem 1.5rem;
-  /* 添加 1.5rem 的左侧内边距 */
+  margin: 0.38rem 0 0;
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: var(--card-text-color-secondary);
+  overflow-wrap: anywhere;
 }
 
 /* 暗色模式下的时间轴样式 */
 [data-scheme="dark"] {
-  .timeline__time, .timeline__description {
-    color: var(--body-text-color);
-  }
-  
-  .timeline__title {
-    color: var(--card-text-color-main);
-  }
-  
   .timeline__tag {
-    color: #333333; /* 深灰色文字，在浅黄色背景上更清晰 */
-    background-color: #FFE082; /* 浅黄色背景 */
-    border-color: #FFE082; /* 浅黄色边框 */
+    background: rgba(135, 206, 235, 0.14);
+    border-color: rgba(135, 206, 235, 0.26);
+    color: #9bd6ee;
   }
-  
-  .timeline__split-line {
-    background-color: #87CEEB; /* 保持浅蓝色线条 */
+
+  .timeline__tag[data-tag="日常"] {
+    background: rgba(148, 163, 184, 0.15);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
   }
-  
-  .timeline__split-line:before {
-    background-color: #87CEEB; /* 保持浅蓝色圆点 */
+
+  .timeline__tag[data-tag="节日"] {
+    background: rgba(184, 167, 255, 0.16);
+    border-color: rgba(184, 167, 255, 0.28);
+    color: #cfc4ff;
+  }
+
+  .timeline__tag[data-tag="旅游"] {
+    background: rgba(105, 229, 245, 0.13);
+    border-color: rgba(105, 229, 245, 0.26);
+    color: #8ceaf5;
+  }
+
+  .timeline__split-line::before {
+    box-shadow: 0 0 0 4px var(--card-background), 0 0 0 6px rgba(135, 206, 235, 0.26);
   }
 }
 
 /* 响应式设计 - 移动端适配 */
 @media screen and (max-width: 768px) {
+  .timeline__row {
+    padding-bottom: 1.35rem;
+  }
+
   .timeline__time {
-    font-size: 14px;
-    /* 在小屏幕上使用较小的字体大小 */
+    flex-basis: 94px;
+    padding-right: 1.15rem;
   }
+
+  .timeline__year {
+    font-size: 1rem;
+  }
+
+  .timeline__date {
+    font-size: 1.25rem;
+  }
+
+  .timeline__range {
+    font-size: 0.98rem;
+  }
+
+  .timeline__split-line {
+    top: 0.3rem;
+    bottom: -1.35rem;
+  }
+
+  .timeline__split-line::before {
+    top: 0.22rem;
+    width: 9px;
+    height: 9px;
+  }
+
+  .timeline__content {
+    margin-left: 1.15rem;
+  }
+
+  .timeline__tag {
+    padding: 0.05rem 0.45rem;
+    font-size: 1rem;
+  }
+
   .timeline__title {
-    font-size: 16px;
-    /* 在小屏幕上使用较小的字体大小 */
+    font-size: 1.45rem;
   }
+
   .timeline__description {
-    font-size: 14px;
-    /* 在小屏幕上使用较小的字体大小 */
+    font-size: 1.35rem;
   }
 }
