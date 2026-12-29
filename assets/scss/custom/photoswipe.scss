@@ -8,7 +8,7 @@
   text-decoration: none !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
-  cursor: zoom-in !important;
+  cursor: zoom-in;
 
   img {
     display: block;
@@ -19,7 +19,7 @@
 }
 
 .article-content a[data-pswp-item] {
-  cursor: zoom-in !important;
+  cursor: zoom-in;
 }
 
 .pswp {
