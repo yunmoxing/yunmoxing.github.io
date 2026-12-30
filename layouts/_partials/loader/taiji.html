@@ -1,4 +1,4 @@
-<!-- 太极图入场动画（还原 Hexo Reimu 主题 preloader） -->
+<!-- 太极图入场动画（Uiverse: fthisilak/swift-rattlesnake-18） -->
 <style>
     html.taiji-loading,
     html.taiji-loading body {
@@ -11,7 +11,7 @@
         z-index: 10000;
         width: 50%;
         height: 100%;
-        background-color: rgba(255, 255, 255, 0.9);
+        background-color: rgba(232, 232, 232, 0.95);
         transition: transform 0.8s cubic-bezier(0.65, 0.05, 0.36, 1);
     }
 
@@ -37,27 +37,61 @@
         transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
-    #taiji-loader .loading-taichi {
-        display: flex;
-        opacity: 0.8;
+    #taiji-loader .yin-yang {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #ffffff 50%, #000000 50%);
+        animation: taiji-rotate 4s linear infinite;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+        transition: box-shadow 0.3s ease;
     }
 
-    #taiji-loader .loading-taichi.rotate {
-        animation: taiji-rotate 2s linear infinite;
+    #taiji-loader .yin-yang:hover {
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
     }
 
-    #taiji-loader .loading-word {
+    #taiji-loader .yin-yang::before,
+    #taiji-loader .yin-yang::after {
+        content: "";
         position: absolute;
-        top: calc(50% + 105px);
         left: 50%;
-        color: #ff5252;
-        font-family: var(--base-font-family);
-        font-size: 1.35rem;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: 0.06em;
-        white-space: nowrap;
-        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+    }
+
+    #taiji-loader .yin-yang::before {
+        top: 0;
+        background: #000000;
+    }
+
+    #taiji-loader .yin-yang::after {
+        bottom: 0;
+        background: #ffffff;
+    }
+
+    #taiji-loader .dot {
+        position: absolute;
+        left: 50%;
+        z-index: 1;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        animation: taiji-dot-pulse 4s ease-in-out infinite;
+    }
+
+    #taiji-loader .dot.white {
+        top: 30px;
+        background: #ffffff;
+    }
+
+    #taiji-loader .dot.black {
+        bottom: 30px;
+        background: #000000;
     }
 
     #taiji-loader.is-loading {
@@ -78,16 +112,29 @@
     }
 
     [data-scheme="dark"] #taiji-loader .loading-bg {
-        background-color: rgba(37, 37, 37, 0.92);
+        background-color: rgba(37, 37, 37, 0.95);
     }
 
-    [data-scheme="dark"] #taiji-loader .loading-word {
-        color: #ff6b6b;
+    [data-scheme="dark"] #taiji-loader .yin-yang {
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
     }
 
     @keyframes taiji-rotate {
+        from {
+            transform: rotate(0deg);
+        }
         to {
             transform: rotate(360deg);
+        }
+    }
+
+    @keyframes taiji-dot-pulse {
+        0%,
+        100% {
+            transform: translateX(-50%) scale(1);
+        }
+        50% {
+            transform: translateX(-50%) scale(1.1);
         }
     }
 
@@ -96,7 +143,8 @@
             transition-duration: 0.01ms;
         }
 
-        #taiji-loader .loading-taichi.rotate {
+        #taiji-loader .yin-yang,
+        #taiji-loader .dot {
             animation: none;
         }
     }
@@ -105,13 +153,10 @@
     <div class="loading-left-bg loading-bg"></div>
     <div class="loading-right-bg loading-bg"></div>
     <div class="spinner-box">
-        <div class="loading-taichi rotate">
-            <svg width="150" height="150" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-                <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="#ff5252" />
-                <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="#ff5252" />
-            </svg>
+        <div class="yin-yang">
+            <div class="dot white"></div>
+            <div class="dot black"></div>
         </div>
-        <div class="loading-word">少女祈祷中...</div>
     </div>
 </div>
 <script>
