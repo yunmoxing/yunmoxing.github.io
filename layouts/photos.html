@@ -1,4 +1,21 @@
 {{ define "body-class" }}template-photos{{ end }}
+{{ define "head" }}
+{{- $albumData := partialCached "photos/data.html" . "photos-data" -}}
+{{- $photos := $albumData.photos -}}
+{{- $categories := $albumData.categories -}}
+{{- $preloads := slice -}}
+{{- range $cat := $categories -}}
+    {{- $items := where $photos "category" $cat -}}
+    {{- range first 3 $items -}}
+        {{- if lt (len $preloads) 12 -}}
+            {{- $preloads = $preloads | append .mini.RelPermalink -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- range $preloads }}
+<link rel="preload" as="image" href="{{ . }}" fetchpriority="high">
+{{- end }}
+{{ end }}
 {{ define "main" }}
 {{/* 文件夹配色：奶白纸面统一，分类只用于标签 / 花纹点缀色 */}}
 {{ $styles := dict
@@ -10,58 +27,9 @@
 }}
 {{ $fallbackStyle := dict "accent" "#6f95b1" "ink" "#3d6079" "label" "#eaf2f7" }}
 
-{{/* 读取 assets/photos 下的图片，按「YYYYMMDD 分类-标题」解析元数据并生成三档尺寸 */}}
-{{ $photos := slice }}
-{{ range resources.Match "photos/*" }}
-    {{ if eq .MediaType.MainType "image" }}
-        {{ $name := path.Base .Name }}
-        {{ $base := replaceRE `\.[^.]+$` "" $name }}
-        {{ $date := "2025-01-01" }}
-        {{ $category := "其他" }}
-        {{ $title := $base }}
-        {{ if findRE `^[0-9]{8} .+-.+$` $base }}
-            {{ $parts := split (replaceRE `^([0-9]{4})([0-9]{2})([0-9]{2})[ _-]+([^-]+)-(.+)$` "$1-$2-$3|$4|$5" $base) "|" }}
-            {{ if eq (len $parts) 3 }}
-                {{ $date = index $parts 0 }}
-                {{ $category = index $parts 1 }}
-                {{ $title = index $parts 2 }}
-            {{ end }}
-        {{ end }}
-        {{ $img := . }}
-        {{ $mini := $img.Resize "320x q78" }}
-        {{ $thumb := $img.Resize "720x q82" }}
-        {{ $fullW := 1400 }}
-        {{ if lt $img.Width 1400 }}
-            {{ $fullW = $img.Width }}
-        {{ end }}
-        {{ $full := $img.Resize (printf "%dx q85" $fullW) }}
-        {{ $photos = $photos | append (dict
-            "name" $name
-            "date" $date
-            "dateText" ((time.AsTime $date).Format "2006年1月2日")
-            "category" $category
-            "title" $title
-            "mini" $mini
-            "thumb" $thumb
-            "full" $full
-        ) }}
-    {{ end }}
-{{ end }}
-{{ $photos = sort $photos "name" "asc" }}
-
-{{/* 分类顺序：优先固定顺序，再追加数据里出现的新分类 */}}
-{{ $order := slice "风景" "头像" "壁纸" "火车" "姐姐" }}
-{{ $categories := slice }}
-{{ range $order }}
-    {{ if where $photos "category" . }}
-        {{ $categories = $categories | append . }}
-    {{ end }}
-{{ end }}
-{{ range $photos }}
-    {{ if not (in $categories .category) }}
-        {{ $categories = $categories | append .category }}
-    {{ end }}
-{{ end }}
+{{- $albumData := partialCached "photos/data.html" . "photos-data" -}}
+{{- $photos := $albumData.photos -}}
+{{- $categories := $albumData.categories -}}
 
 <div class="album-page">
     <header class="album-head">
@@ -91,7 +59,7 @@
                     <span class="folder-photos" data-count="{{ $count }}" aria-hidden="true">
                         {{ range $i, $p := first 3 $items }}
                             <span class="folder-photo">
-                                <img src="{{ $p.mini.RelPermalink }}" alt="" loading="lazy" decoding="async" width="{{ $p.mini.Width }}" height="{{ $p.mini.Height }}">
+                                <img src="{{ $p.mini.RelPermalink }}" alt="" loading="eager" fetchpriority="high" decoding="async" width="{{ $p.mini.Width }}" height="{{ $p.mini.Height }}">
                             </span>
                         {{ end }}
                     </span>
@@ -1505,10 +1473,42 @@ html.album-lock body {
         activeWall = null;
     }
 
+    var prefetchedWalls = Object.create(null);
+    function prefetchWall(category) {
+        if (!category || prefetchedWalls[category]) return;
+        var panel = null;
+        for (var i = 0; i < walls.length; i++) {
+            if (walls[i].dataset.wall === category) {
+                panel = walls[i];
+                break;
+            }
+        }
+        if (!panel) return;
+        prefetchedWalls[category] = true;
+        var cards = panel.querySelectorAll(".polaroid");
+        for (var j = 0; j < cards.length && j < 4; j++) {
+            var url = cards[j].dataset.thumb;
+            if (!url) continue;
+            var pre = new Image();
+            pre.decoding = "async";
+            if ("fetchPriority" in pre) pre.fetchPriority = "high";
+            pre.src = url;
+        }
+    }
+
     folders.forEach(function (card) {
         card.addEventListener("click", function () {
             openWall(card.dataset.category, card, card.dataset.color);
         });
+        card.addEventListener("pointerenter", function () {
+            prefetchWall(card.dataset.category);
+        });
+        card.addEventListener("focus", function () {
+            prefetchWall(card.dataset.category);
+        });
+        card.addEventListener("touchstart", function () {
+            prefetchWall(card.dataset.category);
+        }, { passive: true });
     });
 
     wallBack.addEventListener("click", closeWall);
