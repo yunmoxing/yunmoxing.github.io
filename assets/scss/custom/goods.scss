@@ -173,7 +173,66 @@
 
 @media (min-width: 1280px) {
   .goods-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --goods-grid-gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .goods-card {
+    gap: 0.8rem;
+    padding: 1.1rem 1rem 1.15rem;
+    border-radius: 1.7rem;
+  }
+
+  .goods-head {
+    gap: 0.75rem;
+  }
+
+  .goods-image {
+    width: 7.6rem;
+    height: 7.6rem;
+    padding: 0.8rem;
+  }
+
+  .goods-image::before {
+    border-radius: 1.25rem;
+  }
+
+  .goods-card:hover .goods-image::before {
+    inset: -0.15rem;
+    border-radius: 1.35rem;
+  }
+
+  .goods-index {
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .goods-index::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    box-shadow: 0 0 0 0.3rem var(--goods-accent-soft);
+  }
+
+  .goods-title {
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+
+  .goods-purchased {
+    gap: 0.35rem;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.95rem;
+  }
+
+  .goods-purchased svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .goods-description {
+    padding-top: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.65;
   }
 }
 
