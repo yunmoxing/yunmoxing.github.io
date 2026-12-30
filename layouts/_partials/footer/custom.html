@@ -768,7 +768,7 @@
 </style>
 <script>
     (function() {
-        // 引擎脚本/样式走 widget 仓库 CDN，模型贴图保留在博客本地
+        // 引擎脚本/样式走 widget 仓库 CDN，模型贴图和气泡提示配置保留在博客本地
         const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.6";
         const live2dBase = '{{ "live2d/" | relURL }}';
 
@@ -777,7 +777,7 @@
                 homePath: "/",
                 modelPath: live2dBase + "Resources/",
                 cssPath: engineCdn + "/waifu.css",
-                tipsJsonPath: engineCdn + "/waifu-tips.json",
+                tipsJsonPath: live2dBase + "waifu-tips.json",
                 tipsJsPath: engineCdn + "/waifu-tips.js",
                 live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
                 live2dSdkPath: engineCdn + "/live2d-sdk.js"
