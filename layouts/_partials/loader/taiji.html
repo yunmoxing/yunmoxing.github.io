@@ -5,6 +5,12 @@
         overflow: hidden;
     }
 
+    #taiji-loader,
+    #taiji-loader .loading-bg,
+    #taiji-loader .spinner-box {
+        pointer-events: none;
+    }
+
     #taiji-loader .loading-bg {
         position: fixed;
         top: 0;
@@ -39,13 +45,15 @@
 
     #taiji-loader .yin-yang {
         position: relative;
-        width: 120px;
-        height: 120px;
+        width: 200px;
+        height: 200px;
         border-radius: 50%;
         background: linear-gradient(90deg, #ffffff 50%, #000000 50%);
         animation: taiji-rotate 4s linear infinite;
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
         transition: box-shadow 0.3s ease;
+        pointer-events: auto;
+        cursor: pointer;
     }
 
     #taiji-loader .yin-yang:hover {
@@ -57,8 +65,8 @@
         content: "";
         position: absolute;
         left: 50%;
-        width: 60px;
-        height: 60px;
+        width: 100px;
+        height: 100px;
         border-radius: 50%;
         transform: translateX(-50%);
     }
@@ -77,20 +85,20 @@
         position: absolute;
         left: 50%;
         z-index: 1;
-        width: 18px;
-        height: 18px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
         transform: translateX(-50%);
         animation: taiji-dot-pulse 4s ease-in-out infinite;
     }
 
     #taiji-loader .dot.white {
-        top: 30px;
+        top: 50px;
         background: #ffffff;
     }
 
     #taiji-loader .dot.black {
-        bottom: 30px;
+        bottom: 50px;
         background: #000000;
     }
 
@@ -168,12 +176,17 @@
         var startedAt = Date.now();
         var minDuration = 500;
         var finished = false;
+        var fallbackTimer = null;
 
         docEl.classList.add("taiji-loading");
 
         function hideLoader() {
             if (finished) return;
             finished = true;
+            if (fallbackTimer) {
+                window.clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+            }
             docEl.classList.remove("taiji-loading");
             loader.classList.add("is-loading");
             window.setTimeout(function () {
@@ -192,10 +205,11 @@
         }
 
         loader.addEventListener("click", hideLoader);
-        document.addEventListener("DOMContentLoaded", endLoading);
-        if (document.readyState !== "loading") {
+        window.addEventListener("load", endLoading, { once: true });
+        if (document.readyState === "complete") {
             endLoading();
         }
+        fallbackTimer = window.setTimeout(endLoading, 15000);
         window.addEventListener("pageshow", function (event) {
             if (event.persisted) hideLoader();
         });
