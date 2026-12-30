@@ -55,7 +55,6 @@
         --clock-date-color: rgba(70, 76, 86, 0.78);
         --clock-number-depth: rgba(255, 255, 255, 0.92);
         --clock-border: rgba(255, 255, 255, 0.55);
-        --clock-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
         position: relative;
         width: 20.4em;
@@ -118,7 +117,7 @@
 
     .clock-numbers text,
     .clock-numbers-depth text {
-        font-family: var(--clock-font);
+        font-family: var(--base-font-family);
         font-size: 16px;
         font-weight: 500;
         text-anchor: middle;
@@ -159,7 +158,7 @@
         z-index: 3;
         transform: translate(-50%, -50%);
         color: var(--clock-date-color);
-        font-family: var(--clock-font);
+        font-family: var(--base-font-family);
         font-size: 1.12em;
         font-weight: 400;
         line-height: 1.2;
