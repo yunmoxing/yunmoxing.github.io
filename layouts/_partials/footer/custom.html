@@ -339,8 +339,13 @@
     }
   });
 
-  if (document.readyState === 'complete') finish();
-  else window.addEventListener('load', finish, { once: true });
+  window.addEventListener('site:pageloaded', finish);
+  if (window.__sitePageReady || document.readyState === 'complete') {
+    finish();
+  } else {
+    window.addEventListener('load', finish, { once: true });
+    setTimeout(finish, 8000);
+  }
 })();
 </script>
 

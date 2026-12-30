@@ -215,6 +215,8 @@
             }
             docEl.classList.remove("taiji-loading");
             loader.classList.add("is-loading");
+            window.__sitePageReady = true;
+            window.dispatchEvent(new CustomEvent("site:pageloaded"));
             window.setTimeout(function () {
                 loader.style.display = "none";
             }, 850);
@@ -232,10 +234,16 @@
 
         loader.addEventListener("click", hideLoader);
         window.addEventListener("load", endLoading, { once: true });
+        document.addEventListener("DOMContentLoaded", function () {
+            // 不被慢速懒加载图片拖住：DOM 就绪后再停留 500ms 即收尾
+            window.setTimeout(endLoading, 500);
+        });
         if (document.readyState === "complete") {
             endLoading();
+        } else if (document.readyState === "interactive") {
+            window.setTimeout(endLoading, 500);
         }
-        fallbackTimer = window.setTimeout(endLoading, 15000);
+        fallbackTimer = window.setTimeout(endLoading, 10000);
         window.addEventListener("pageshow", function (event) {
             if (event.persisted) hideLoader();
         });
