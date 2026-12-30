@@ -2,7 +2,6 @@
   --goods-grid-gap: 1.5rem;
   display: grid;
   grid-template-columns: 1fr;
-  justify-content: center;
   gap: var(--goods-grid-gap);
   margin: var(--section-separation) 0;
   padding: 0;
@@ -63,9 +62,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 10rem;
-  height: 10rem;
-  padding: 1.25rem;
+  width: 9rem;
+  height: 9rem;
+  padding: 1rem;
   overflow: visible;
   background: transparent;
 }
@@ -75,16 +74,16 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  border-radius: 1.55rem;
+  border-radius: 1.4rem;
   background: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(16, 42, 74, 0.07), 0 1rem 2rem -1.5rem rgba(16, 42, 74, 0.32);
-  transition: inset 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s ease, box-shadow 0.3s ease;
+  transition: inset 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.25s ease, box-shadow 0.25s ease;
 }
 
 .goods-card:hover .goods-image::before {
-  inset: -0.45rem;
-  border-radius: 1.8rem;
-  box-shadow: inset 0 0 0 1px rgba(16, 42, 74, 0.09), 0 1.4rem 2.4rem -1.4rem rgba(16, 42, 74, 0.4);
+  inset: -0.2rem;
+  border-radius: 1.5rem;
+  box-shadow: inset 0 0 0 1px rgba(16, 42, 74, 0.09), 0 1.2rem 2.2rem -1.5rem rgba(16, 42, 74, 0.36);
 }
 
 .goods-image img {
@@ -168,13 +167,13 @@
 
 @media (min-width: 768px) {
   .goods-grid {
-    grid-template-columns: repeat(2, minmax(0, 28rem));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1280px) {
   .goods-grid {
-    grid-template-columns: repeat(3, minmax(0, 28rem));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
