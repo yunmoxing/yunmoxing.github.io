@@ -45,19 +45,19 @@
 
     #taiji-loader .yin-yang {
         position: relative;
-        width: 200px;
-        height: 200px;
+        width: 300px;
+        height: 300px;
         border-radius: 50%;
         background: linear-gradient(90deg, #ffffff 50%, #000000 50%);
         animation: taiji-rotate 4s linear infinite;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 0 28px rgba(0, 0, 0, 0.15);
         transition: box-shadow 0.3s ease;
         pointer-events: auto;
         cursor: pointer;
     }
 
     #taiji-loader .yin-yang:hover {
-        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 0 42px rgba(0, 0, 0, 0.2);
     }
 
     #taiji-loader .yin-yang::before,
@@ -65,8 +65,8 @@
         content: "";
         position: absolute;
         left: 50%;
-        width: 100px;
-        height: 100px;
+        width: 150px;
+        height: 150px;
         border-radius: 50%;
         transform: translateX(-50%);
     }
@@ -85,21 +85,47 @@
         position: absolute;
         left: 50%;
         z-index: 1;
-        width: 30px;
-        height: 30px;
+        width: 45px;
+        height: 45px;
         border-radius: 50%;
         transform: translateX(-50%);
         animation: taiji-dot-pulse 4s ease-in-out infinite;
     }
 
     #taiji-loader .dot.white {
-        top: 50px;
+        top: 75px;
         background: #ffffff;
     }
 
     #taiji-loader .dot.black {
-        bottom: 50px;
+        bottom: 75px;
         background: #000000;
+    }
+
+    @media (max-width: 520px) {
+        #taiji-loader .yin-yang {
+            width: 220px;
+            height: 220px;
+        }
+
+        #taiji-loader .yin-yang::before,
+        #taiji-loader .yin-yang::after {
+            width: 110px;
+            height: 110px;
+        }
+
+        #taiji-loader .dot {
+            width: 33px;
+            height: 33px;
+        }
+
+        #taiji-loader .dot.white {
+            top: 55px;
+        }
+
+        #taiji-loader .dot.black {
+            bottom: 55px;
+        }
     }
 
     #taiji-loader.is-loading {
