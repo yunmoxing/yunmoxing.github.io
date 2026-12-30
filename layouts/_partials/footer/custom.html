@@ -860,7 +860,30 @@
             });
         }
 
+        function supportsWebGL() {
+            try {
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+                if (!context) {
+                    return false;
+                }
+                const loseContext = context.getExtension && context.getExtension("WEBGL_lose_context");
+                if (loseContext) {
+                    loseContext.loseContext();
+                }
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+
         if (screen.width >= 768) {
+            // 不支持 WebGL 的浏览器直接跳过看板娘，避免引擎弹窗报错
+            if (!supportsWebGL()) {
+                console.warn("Live2D skipped: WebGL is not supported in this browser.");
+                return;
+            }
+
             preloadModelAssets();
 
             Promise.all([
