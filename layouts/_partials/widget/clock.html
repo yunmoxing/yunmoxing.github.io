@@ -78,13 +78,11 @@
         box-sizing: border-box;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--clock-border);
-        /* 内凹表盘 + 环绕一圈的柔和阴影 */
+        /* 环绕一圈的均匀阴影，不做单侧凹凸 */
         box-shadow:
-            inset 0 0 0.9em rgba(15, 23, 42, 0.12),
-            inset 0.28em 0.32em 0.7em rgba(15, 23, 42, 0.16),
-            inset -0.14em -0.18em 0.45em rgba(255, 255, 255, 0.24),
-            0 0 0.55em rgba(15, 23, 42, 0.13),
-            0 0 1.35em rgba(15, 23, 42, 0.08);
+            inset 0 0 0.85em rgba(15, 23, 42, 0.10),
+            0 0 0.55em 0.05em rgba(15, 23, 42, 0.16),
+            0 0 1.25em 0.15em rgba(15, 23, 42, 0.10);
         overflow: hidden;
         isolation: isolate;
         user-select: none;
@@ -271,11 +269,9 @@
         --clock-border: rgba(255, 255, 255, 0.16);
         background: rgba(255, 255, 255, 0.035);
         box-shadow:
-            inset 0 0 0.9em rgba(0, 0, 0, 0.26),
-            inset 0.28em 0.32em 0.7em rgba(0, 0, 0, 0.32),
-            inset -0.14em -0.18em 0.45em rgba(255, 255, 255, 0.09),
-            0 0 0.6em rgba(0, 0, 0, 0.4),
-            0 0 1.4em rgba(0, 0, 0, 0.25);
+            inset 0 0 0.85em rgba(0, 0, 0, 0.3),
+            0 0 0.55em 0.05em rgba(0, 0, 0, 0.45),
+            0 0 1.25em 0.15em rgba(0, 0, 0, 0.28);
     }
 
     @media (max-width: 480px) {
