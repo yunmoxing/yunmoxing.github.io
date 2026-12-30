@@ -1,0 +1,158 @@
+<!-- 太极图入场动画（还原 Hexo Reimu 主题 preloader） -->
+<style>
+    html.taiji-loading,
+    html.taiji-loading body {
+        overflow: hidden;
+    }
+
+    #taiji-loader .loading-bg {
+        position: fixed;
+        top: 0;
+        z-index: 10000;
+        width: 50%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.9);
+        transition: transform 0.8s cubic-bezier(0.65, 0.05, 0.36, 1);
+    }
+
+    #taiji-loader .loading-left-bg {
+        left: 0;
+    }
+
+    #taiji-loader .loading-right-bg {
+        right: 0;
+    }
+
+    #taiji-loader .spinner-box {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100vh;
+        opacity: 1;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #taiji-loader .loading-taichi {
+        display: flex;
+        opacity: 0.8;
+    }
+
+    #taiji-loader .loading-taichi.rotate {
+        animation: taiji-rotate 2s linear infinite;
+    }
+
+    #taiji-loader .loading-word {
+        position: absolute;
+        top: calc(50% + 105px);
+        left: 50%;
+        color: #ff5252;
+        font-family: var(--base-font-family);
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
+    }
+
+    #taiji-loader.is-loading {
+        pointer-events: none;
+    }
+
+    #taiji-loader.is-loading .loading-left-bg {
+        transform: translate(-100%, 0);
+    }
+
+    #taiji-loader.is-loading .loading-right-bg {
+        transform: translate(100%, 0);
+    }
+
+    #taiji-loader.is-loading .spinner-box {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    [data-scheme="dark"] #taiji-loader .loading-bg {
+        background-color: rgba(37, 37, 37, 0.92);
+    }
+
+    [data-scheme="dark"] #taiji-loader .loading-word {
+        color: #ff6b6b;
+    }
+
+    @keyframes taiji-rotate {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #taiji-loader .loading-bg {
+            transition-duration: 0.01ms;
+        }
+
+        #taiji-loader .loading-taichi.rotate {
+            animation: none;
+        }
+    }
+</style>
+<div id="taiji-loader" aria-hidden="true">
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+        <div class="loading-taichi rotate">
+            <svg width="150" height="150" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="#ff5252" />
+                <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="#ff5252" />
+            </svg>
+        </div>
+        <div class="loading-word">少女祈祷中...</div>
+    </div>
+</div>
+<script>
+    (function () {
+        var loader = document.getElementById("taiji-loader");
+        if (!loader) return;
+
+        var docEl = document.documentElement;
+        var startedAt = Date.now();
+        var minDuration = 500;
+        var finished = false;
+
+        docEl.classList.add("taiji-loading");
+
+        function hideLoader() {
+            if (finished) return;
+            finished = true;
+            docEl.classList.remove("taiji-loading");
+            loader.classList.add("is-loading");
+            window.setTimeout(function () {
+                loader.style.display = "none";
+            }, 850);
+        }
+
+        function endLoading() {
+            if (finished) return;
+            var elapsed = Date.now() - startedAt;
+            if (elapsed >= minDuration) {
+                hideLoader();
+            } else {
+                window.setTimeout(endLoading, minDuration - elapsed);
+            }
+        }
+
+        loader.addEventListener("click", hideLoader);
+        document.addEventListener("DOMContentLoaded", endLoading);
+        if (document.readyState !== "loading") {
+            endLoading();
+        }
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) hideLoader();
+        });
+    })();
+</script>
