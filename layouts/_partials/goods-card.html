@@ -1,9 +1,13 @@
 {{- $goods := .goods -}}
 {{- $index := printf "%02d" (add .index 1) -}}
 <article class="goods-card">
-    <div class="goods-media">
-        <div class="goods-meta">
+    <div class="goods-head">
+        <div class="goods-image">
+            <img src="{{ $goods.image }}" alt="{{ $goods.title }}" loading="lazy" decoding="async">
+        </div>
+        <div class="goods-info">
             <span class="goods-index">{{ $index }}</span>
+            <h3 class="goods-title">{{ $goods.title }}</h3>
             {{- with $goods.purchased }}
             <span class="goods-purchased">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -15,12 +19,6 @@
             </span>
             {{- end }}
         </div>
-        <div class="goods-image">
-            <img src="{{ $goods.image }}" alt="{{ $goods.title }}" loading="lazy" decoding="async">
-        </div>
     </div>
-    <div class="goods-content">
-        <h3 class="goods-title">{{ $goods.title }}</h3>
-        <p class="goods-description">{{ $goods.description }}</p>
-    </div>
+    <p class="goods-description">{{ $goods.description }}</p>
 </article>
