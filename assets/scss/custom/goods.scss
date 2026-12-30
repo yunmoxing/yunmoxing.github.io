@@ -58,6 +58,7 @@
 }
 
 .goods-image {
+  position: relative;
   flex: none;
   display: flex;
   align-items: center;
@@ -65,13 +66,30 @@
   width: 10rem;
   height: 10rem;
   padding: 1.25rem;
-  overflow: hidden;
+  overflow: visible;
+  background: transparent;
+}
+
+.goods-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   border-radius: 1.55rem;
   background: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(16, 42, 74, 0.07), 0 1rem 2rem -1.5rem rgba(16, 42, 74, 0.32);
+  transition: inset 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goods-card:hover .goods-image::before {
+  inset: -0.45rem;
+  border-radius: 1.8rem;
+  box-shadow: inset 0 0 0 1px rgba(16, 42, 74, 0.09), 0 1.4rem 2.4rem -1.4rem rgba(16, 42, 74, 0.4);
 }
 
 .goods-image img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -191,9 +209,13 @@
   box-shadow: 0 2rem 3.8rem -2.2rem rgba(0, 0, 0, 0.7), var(--shadow-l1);
 }
 
-[data-scheme="dark"] .goods-image {
+[data-scheme="dark"] .goods-image::before {
   background: #f5f6f9;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1rem 2rem -1.4rem rgba(0, 0, 0, 0.65);
+}
+
+[data-scheme="dark"] .goods-card:hover .goods-image::before {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 1.4rem 2.4rem -1.2rem rgba(0, 0, 0, 0.8);
 }
 
 [data-scheme="dark"] .goods-description {
