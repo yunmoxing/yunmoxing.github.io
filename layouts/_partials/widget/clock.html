@@ -3,6 +3,20 @@
         <svg class="clock-dial" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <path class="clock-ticks-minor" d="M109.46 10.00L109.95 5.32 M118.82 11.48L119.79 6.88 M127.97 13.93L129.42 9.46 M136.81 17.32L138.72 13.03 M153.19 26.78L155.96 22.98 M160.56 32.75L163.70 29.25 M167.25 39.44L170.75 36.30 M173.22 46.81L177.02 44.04 M182.68 63.19L186.97 61.28 M186.07 72.03L190.54 70.58 M188.52 81.18L193.12 80.21 M190.00 90.54L194.68 90.05 M190.00 109.46L194.68 109.95 M188.52 118.82L193.12 119.79 M186.07 127.97L190.54 129.42 M182.68 136.81L186.97 138.72 M173.22 153.19L177.02 155.96 M167.25 160.56L170.75 163.70 M160.56 167.25L163.70 170.75 M153.19 173.22L155.96 177.02 M136.81 182.68L138.72 186.97 M127.97 186.07L129.42 190.54 M118.82 188.52L119.79 193.12 M109.46 190.00L109.95 194.68 M90.54 190.00L90.05 194.68 M81.18 188.52L80.21 193.12 M72.03 186.07L70.58 190.54 M63.19 182.68L61.28 186.97 M46.81 173.22L44.04 177.02 M39.44 167.25L36.30 170.75 M32.75 160.56L29.25 163.70 M26.78 153.19L22.98 155.96 M17.32 136.81L13.03 138.72 M13.93 127.97L9.46 129.42 M11.48 118.82L6.88 119.79 M10.00 109.46L5.32 109.95 M10.00 90.54L5.32 90.05 M11.48 81.18L6.88 80.21 M13.93 72.03L9.46 70.58 M17.32 63.19L13.03 61.28 M26.78 46.81L22.98 44.04 M32.75 39.44L29.25 36.30 M39.44 32.75L36.30 29.25 M46.81 26.78L44.04 22.98 M63.19 17.32L61.28 13.03 M72.03 13.93L70.58 9.46 M81.18 11.48L80.21 6.88 M90.54 10.00L90.05 5.32"/>
             <path class="clock-ticks-major" d="M100.00 12.50L100.00 4.80 M143.75 24.22L147.60 17.55 M175.78 56.25L182.45 52.40 M187.50 100.00L195.20 100.00 M175.78 143.75L182.45 147.60 M143.75 175.78L147.60 182.45 M100.00 187.50L100.00 195.20 M56.25 175.78L52.40 182.45 M24.22 143.75L17.55 147.60 M12.50 100.00L4.80 100.00 M24.22 56.25L17.55 52.40 M56.25 24.22L52.40 17.55"/>
+            <g class="clock-numbers-depth" aria-hidden="true">
+                <text x="137.00" y="35.91">1</text>
+                <text x="164.09" y="63.00">2</text>
+                <text x="174.00" y="100.00">3</text>
+                <text x="164.09" y="137.00">4</text>
+                <text x="137.00" y="164.09">5</text>
+                <text x="100.00" y="174.00">6</text>
+                <text x="63.00" y="164.09">7</text>
+                <text x="35.91" y="137.00">8</text>
+                <text x="26.00" y="100.00">9</text>
+                <text x="35.91" y="63.00">10</text>
+                <text x="63.00" y="35.91">11</text>
+                <text x="100.00" y="26.00">12</text>
+            </g>
             <g class="clock-numbers">
                 <text x="137.00" y="35.91">1</text>
                 <text x="164.09" y="63.00">2</text>
@@ -19,7 +33,13 @@
             </g>
         </svg>
 
-        <div class="clock-brand" aria-hidden="true">YAN</div>
+        <svg class="clock-brand" viewBox="0 0 128 42" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 7 L31 22 L47 7 M31 22 V35"/>
+                <path d="M55 35 L69 7 L83 35 M60.5 26 H77.5"/>
+                <path d="M94 35 V7 L112 35 V7"/>
+            </g>
+        </svg>
         <div class="clock-date" aria-hidden="true">
             <span class="clock-date-text"></span>
         </div>
@@ -46,6 +66,7 @@
         --clock-accent: #2f96c4;
         --clock-brand: rgba(40, 45, 52, 0.9);
         --clock-date-color: rgba(70, 76, 86, 0.78);
+        --clock-number-depth: rgba(255, 255, 255, 0.82);
         --clock-border: rgba(255, 255, 255, 0.55);
         --clock-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
@@ -57,13 +78,13 @@
         box-sizing: border-box;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--clock-border);
-        /* 内凹表盘：左上内阴影 + 右下内高光，整体只保留很轻的悬浮阴影 */
+        /* 内凹表盘 + 环绕一圈的柔和阴影 */
         box-shadow:
-            inset 0.32em 0.38em 0.8em rgba(15, 23, 42, 0.22),
-            inset -0.18em -0.24em 0.55em rgba(255, 255, 255, 0.28),
-            inset 0.1em 0.1em 0.2em rgba(15, 23, 42, 0.08),
-            0 0.2em 0.5em rgba(15, 23, 42, 0.07),
-            0 0.04em 0.1em rgba(15, 23, 42, 0.04);
+            inset 0 0 0.9em rgba(15, 23, 42, 0.12),
+            inset 0.28em 0.32em 0.7em rgba(15, 23, 42, 0.16),
+            inset -0.14em -0.18em 0.45em rgba(255, 255, 255, 0.24),
+            0 0 0.55em rgba(15, 23, 42, 0.13),
+            0 0 1.35em rgba(15, 23, 42, 0.08);
         overflow: hidden;
         isolation: isolate;
         user-select: none;
@@ -94,13 +115,26 @@
         stroke-linecap: round;
     }
 
-    .clock-numbers text {
-        fill: var(--clock-ink);
+    .clock-numbers text,
+    .clock-numbers-depth text {
         font-family: var(--clock-font);
         font-size: 11px;
         font-weight: 500;
         text-anchor: middle;
         dominant-baseline: central;
+    }
+
+    /* 数字内嵌：底层错位的浅色高光 + 上层深色字 */
+    .clock-numbers-depth {
+        transform: translate(0, 0.7px);
+    }
+
+    .clock-numbers-depth text {
+        fill: var(--clock-number-depth);
+    }
+
+    .clock-numbers text {
+        fill: var(--clock-ink);
     }
 
     .clock-brand {
@@ -109,20 +143,17 @@
         left: 50%;
         z-index: 2;
         transform: translate(-50%, -50%);
+        width: 9.6em;
+        height: auto;
         color: var(--clock-brand);
-        font-family: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
-        font-size: 2.15em;
-        font-weight: 900;
-        line-height: 1;
-        letter-spacing: 0.01em;
-        white-space: nowrap;
-        opacity: 0.28;
+        opacity: 0.25;
         pointer-events: none;
+        overflow: visible;
     }
 
     .clock-date {
         position: absolute;
-        top: 63%;
+        top: 65%;
         left: 50%;
         z-index: 3;
         transform: translate(-50%, -50%);
@@ -225,6 +256,10 @@
         }
     }
 
+    [data-scheme="dark"] .clock-brand {
+        opacity: 0.28;
+    }
+
     [data-scheme="dark"] .braun-clock {
         --clock-ink: rgba(240, 245, 250, 0.9);
         --clock-tick: rgba(225, 235, 248, 0.32);
@@ -232,14 +267,15 @@
         --clock-accent: #7fd0ef;
         --clock-brand: rgba(235, 242, 250, 0.9);
         --clock-date-color: rgba(225, 235, 245, 0.72);
+        --clock-number-depth: rgba(0, 0, 0, 0.45);
         --clock-border: rgba(255, 255, 255, 0.16);
         background: rgba(255, 255, 255, 0.035);
         box-shadow:
-            inset 0.32em 0.38em 0.8em rgba(0, 0, 0, 0.4),
-            inset -0.18em -0.24em 0.55em rgba(255, 255, 255, 0.1),
-            inset 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.2),
-            0 0.2em 0.5em rgba(0, 0, 0, 0.26),
-            0 0.04em 0.1em rgba(0, 0, 0, 0.18);
+            inset 0 0 0.9em rgba(0, 0, 0, 0.26),
+            inset 0.28em 0.32em 0.7em rgba(0, 0, 0, 0.32),
+            inset -0.14em -0.18em 0.45em rgba(255, 255, 255, 0.09),
+            0 0 0.6em rgba(0, 0, 0, 0.4),
+            0 0 1.4em rgba(0, 0, 0, 0.25);
     }
 
     @media (max-width: 480px) {
