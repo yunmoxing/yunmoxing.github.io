@@ -44,7 +44,7 @@
                     {{ $indexText := printf "%02d" (add $index 1) }}
                     {{ $sealText := replace (replace $term.LinkTitle "&" "") " " "" }}
                     <article class="archive-category-swatch" style="--category-swatch: {{ $palette }};">
-                        <a href="{{ $term.RelPermalink }}" aria-label="{{ $term.Title }}，{{ len $term.Pages }} 篇">
+                        <a href="{{ $term.RelPermalink }}" aria-label="{{ $term.Title }}，{{ len $term.Pages }} 篇" data-waifu-text="{{ $sealText }}">
                             <span class="archive-category-swatch__paper" aria-hidden="true">
                                 <span class="archive-category-swatch__hole"></span>
                                 <span class="archive-category-swatch__index">
@@ -73,7 +73,7 @@
             <h2 class="widget-title section-title">标签</h2>
             <div class="tagCloud-tags">
                 {{ range first 12 $tags }}
-                    <a href="{{ .Page.RelPermalink }}">
+                    <a href="{{ .Page.RelPermalink }}" data-waifu-text="{{ .Page.Title }}">
                         <span class="tag-label">{{ .Page.Title }}</span>
                         <span class="tag-count">{{ .Count }}</span>
                     </a>

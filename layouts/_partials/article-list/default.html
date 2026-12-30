@@ -40,7 +40,7 @@
             {{- end -}}
         </div>
         {{- range first 1 $categories -}}
-            <a class="home-post__stamp" href="{{ .RelPermalink }}" aria-label="分类：{{ .LinkTitle }}"{{ with .Params.style }} style="--category-color: {{ .background }};"{{ end }}>
+            <a class="home-post__stamp" href="{{ .RelPermalink }}" aria-label="分类：{{ .LinkTitle }}" data-waifu-text="{{ .LinkTitle }}"{{ with .Params.style }} style="--category-color: {{ .background }};"{{ end }}>
                 <span class="home-post__stamp-ink">
                     <span class="home-post__stamp-head">YUNMOXING</span>
                     <span class="home-post__stamp-tag">{{ .LinkTitle }}</span>
