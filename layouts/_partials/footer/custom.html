@@ -921,29 +921,35 @@
         }
 
         function whenPageIdle() {
-            // 等页面自身图片、字体加载完后再利用空闲时间加载看板娘，避免 7MB+ 模型抢占首屏带宽
+            if (live2dStarted) return;
             if (typeof window.requestIdleCallback === "function") {
-                window.requestIdleCallback(startLive2D, { timeout: 1800 });
+                window.requestIdleCallback(startLive2D, { timeout: 900 });
             } else {
-                window.setTimeout(startLive2D, 300);
+                window.setTimeout(startLive2D, 250);
             }
         }
 
+        // 不把加载绑在 window.load 上：从搜索页/外站首次进入时，访问统计等第三方脚本可能把 load 拖到数秒后。
+        // DOM 就绪后只留很短的缓冲时间，再在浏览器空闲时启动看板娘。
         if (document.readyState === "complete") {
             whenPageIdle();
         } else {
             window.addEventListener("load", whenPageIdle, { once: true });
+            var afterDomReady = function () {
+                window.setTimeout(function () {
+                    if (!live2dStarted) whenPageIdle();
+                }, 700);
+            };
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", afterDomReady, { once: true });
+            } else {
+                afterDomReady();
+            }
         }
 
-        // 兜底：个别图片加载很慢时不无限等待，最多 5 秒后开始加载
+        // 最终兜底：3 秒后无论如何直接启动
         window.setTimeout(function () {
-            if (!live2dStarted) {
-                if (typeof window.requestIdleCallback === "function") {
-                    window.requestIdleCallback(startLive2D, { timeout: 1200 });
-                } else {
-                    startLive2D();
-                }
-            }
-        }, 5000);
+            if (!live2dStarted) startLive2D();
+        }, 3000);
     })();
 </script>
