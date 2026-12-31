@@ -17,7 +17,7 @@
 {{- end }}
 {{ end }}
 {{ define "main" }}
-{{/* 文件夹配色：冷灰蓝纸面贴合站点，分类只用于标签点缀 */}}
+{{/* 文件夹配色：白色纸面为主，分类只用于标签点缀 */}}
 {{ $styles := dict
     "风景" (dict "accent" "#5f8f9a" "ink" "#3d6470" "label" "#e7f1f3")
     "头像" (dict "accent" "#7d8eae" "ink" "#4d5d78" "label" "#eef1f7")
@@ -203,12 +203,12 @@ html.album-lock body {
 }
 
 .folder-card {
-    --folder-back: #b7c8db;
-    --folder-front: #c9d7e7;
-    --folder-front-hi: #e3ebf4;
-    --folder-sheet: #f3f6fa;
-    --folder-sheet-mid: #e4ebf3;
-    --folder-line: rgba(52, 73, 94, 0.14);
+    --folder-back: #e7ebf0;
+    --folder-front: #ffffff;
+    --folder-front-hi: #ffffff;
+    --folder-sheet: #ffffff;
+    --folder-sheet-mid: #f4f6f8;
+    --folder-line: rgba(52, 73, 94, 0.12);
     appearance: none;
     -webkit-appearance: none;
     border: 0;
@@ -282,7 +282,7 @@ html.album-lock body {
     z-index: 1;
     border-radius: 0 16px 16px 16px;
     background: var(--folder-back);
-    box-shadow: inset 0 0 0 1px var(--folder-line), 0 10px 22px rgba(36, 52, 74, 0.12);
+    box-shadow: inset 0 0 0 1px var(--folder-line), 0 10px 22px rgba(36, 52, 74, 0.08);
 }
 
 .folder-back::after,
@@ -408,7 +408,7 @@ html.album-lock body {
     z-index: 5;
     border-radius: 16px 0 16px 16px;
     background: linear-gradient(180deg, var(--folder-front-hi) 0%, var(--folder-front) 100%);
-    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 16px rgba(36, 52, 74, 0.1);
+    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 16px rgba(36, 52, 74, 0.08);
     transform-origin: 50% 100%;
     transition: transform 0.38s ease, box-shadow 0.3s ease;
 }
@@ -491,7 +491,7 @@ html.album-lock body {
 
     .folder-card:hover .folder-front {
         transform: rotateX(-34deg);
-        box-shadow: inset 0 18px 28px rgba(255, 255, 255, 0.28), inset 0 -12px 18px rgba(52, 73, 94, 0.08), 0 14px 24px rgba(36, 52, 74, 0.14);
+        box-shadow: inset 0 18px 28px rgba(255, 255, 255, 0.55), inset 0 -12px 18px rgba(52, 73, 94, 0.05), 0 14px 24px rgba(36, 52, 74, 0.1);
     }
 
     [data-scheme="dark"] .folder-card:hover .folder-front {
