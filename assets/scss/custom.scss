@@ -1,3 +1,18 @@
+// Hide the page scrollbar on the right while keeping wheel, touch, and keyboard scrolling.
+html {
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 // Stack 4: reserve the navigation width, then give remaining space to the article.
 .main-container {
   padding-inline: 20px;
