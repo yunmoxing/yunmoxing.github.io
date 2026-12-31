@@ -18,7 +18,7 @@
         width: 50%;
         height: 100%;
         background-color: rgba(232, 232, 232, 0.95);
-        transition: transform 0.8s cubic-bezier(0.65, 0.05, 0.36, 1);
+        transition: opacity 0.55s ease 0.05s;
     }
 
     #taiji-loader .loading-left-bg {
@@ -39,8 +39,16 @@
         justify-content: center;
         width: 100%;
         height: 100vh;
+        opacity: 0;
+        transform: scale(0.82);
+        transform-origin: center;
+        transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+    }
+
+    #taiji-loader.is-visible .spinner-box {
         opacity: 1;
-        transition: opacity 0.5s ease, visibility 0.5s ease;
+        transform: scale(1);
     }
 
     #taiji-loader .yin-yang {
@@ -132,17 +140,18 @@
         pointer-events: none;
     }
 
-    #taiji-loader.is-loading .loading-left-bg {
-        transform: translate(-100%, 0);
-    }
-
-    #taiji-loader.is-loading .loading-right-bg {
-        transform: translate(100%, 0);
+    #taiji-loader.is-loading .loading-bg {
+        opacity: 0;
     }
 
     #taiji-loader.is-loading .spinner-box {
         opacity: 0;
-        visibility: hidden;
+        transform: scale(1.48);
+        transition: opacity 0.65s ease 0.16s, transform 0.82s cubic-bezier(0.22, 0.8, 0.32, 1);
+    }
+
+    #taiji-loader.is-loading .yin-yang {
+        pointer-events: none;
     }
 
     [data-scheme="dark"] #taiji-loader .loading-bg {
@@ -173,8 +182,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        #taiji-loader .loading-bg {
-            transition-duration: 0.01ms;
+        #taiji-loader .loading-bg,
+        #taiji-loader .spinner-box {
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important;
         }
 
         #taiji-loader .yin-yang,
@@ -206,6 +217,13 @@
 
         docEl.classList.add("taiji-loading");
 
+        // 双 rAF 确保初始状态先落地，触发淡入 + 放大入场过渡
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+                loader.classList.add("is-visible");
+            });
+        });
+
         function hideLoader() {
             if (finished) return;
             finished = true;
@@ -219,7 +237,7 @@
             window.dispatchEvent(new CustomEvent("site:pageloaded"));
             window.setTimeout(function () {
                 loader.style.display = "none";
-            }, 850);
+            }, 950);
         }
 
         function endLoading() {
