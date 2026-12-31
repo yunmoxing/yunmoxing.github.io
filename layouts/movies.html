@@ -23,8 +23,8 @@
 
     {{ range $year, $movies := $moviesData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="movies">
-            {{ range $movies }}
-                {{ partial "media/card.html" (dict "item" . "kind" "movie") }}
+            {{ range $index, $item := $movies }}
+                {{ partial "media/card.html" (dict "item" $item "kind" "movie" "eager" (and (eq $year $latestYear) (lt $index 4))) }}
             {{ end }}
         </div>
     {{ end }}
@@ -42,8 +42,8 @@
 
     {{ range $year, $shows := $tvData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="tv">
-            {{ range $shows }}
-                {{ partial "media/card.html" (dict "item" . "kind" "tv") }}
+            {{ range $index, $item := $shows }}
+                {{ partial "media/card.html" (dict "item" $item "kind" "tv" "eager" (and (eq $year $latestYear) (lt $index 4))) }}
             {{ end }}
         </div>
     {{ end }}
@@ -60,8 +60,8 @@
 
     {{ range $year, $books := $booksData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="books">
-            {{ range $books }}
-                {{ partial "media/card.html" (dict "item" . "kind" "book") }}
+            {{ range $index, $item := $books }}
+                {{ partial "media/card.html" (dict "item" $item "kind" "book" "eager" (and (eq $year $latestYear) (lt $index 4))) }}
             {{ end }}
         </div>
     {{ end }}

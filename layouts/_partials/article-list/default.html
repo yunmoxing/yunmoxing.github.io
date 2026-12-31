@@ -1,6 +1,8 @@
-{{ $image := partialCached "helper/cover" (dict "Context" . "Type" "articleList") .RelPermalink "articleList" }}
-{{ $categories := .GetTerms "categories" }}
-{{ $date := .Date.Format "2006-01-02" }}
+{{- $page := .page -}}
+{{- $eager := .eager -}}
+{{ $image := partialCached "helper/cover" (dict "Context" $page "Type" "articleList") $page.RelPermalink "articleList" }}
+{{ $categories := $page.GetTerms "categories" }}
+{{ $date := $page.Date.Format "2006-01-02" }}
 <article class="home-post{{ if $image.exists }} has-image{{ end }}">
     <div class="home-post__media">
         {{- if $image.exists -}}
@@ -10,32 +12,38 @@
                 {{- $Height := $image.resource.Height -}}
                 {{- $Srcset := "" -}}
 
-                {{- if (default true .Site.Params.imageProcessing.cover.enabled) -}}
-                    {{- $thumbnail := $image.resource.Resize "800x q72" -}}
-                    {{- $thumbnailRetina := $image.resource.Resize "1600x q62" -}}
-                    {{- $Srcset = printf "%s 800w, %s 1600w" $thumbnail.RelPermalink $thumbnailRetina.RelPermalink -}}
+                {{- if (default true $page.Site.Params.imageProcessing.cover.enabled) -}}
+                    {{- $sourceW := $image.resource.Width -}}
+                    {{- $thumbW := cond (gt $sourceW 800) 800 $sourceW -}}
+                    {{- $largeW := cond (gt $sourceW 1280) 1280 $sourceW -}}
+                    {{- $thumbnail := $image.resource.Resize (printf "%dx webp q72" $thumbW) -}}
+                    {{- $thumbnailRetina := $image.resource.Resize (printf "%dx webp q68" $largeW) -}}
+                    {{- if gt $thumbnailRetina.Width $thumbnail.Width -}}
+                        {{- $Srcset = printf "%s %dw, %s %dw" $thumbnail.RelPermalink $thumbnail.Width $thumbnailRetina.RelPermalink $thumbnailRetina.Width -}}
+                    {{- end -}}
                     {{- $Permalink = $thumbnail.RelPermalink -}}
                     {{- $Width = $thumbnail.Width -}}
                     {{- $Height = $thumbnail.Height -}}
                 {{- end -}}
 
                 <img src="{{ $Permalink }}"
-                    {{ with $Srcset }}srcset="{{ . }}" sizes="(max-width: 767px) 100vw, (max-width: 1279px) 800px, 1000px"{{ end }}
+                    {{ with $Srcset }}srcset="{{ . }}" sizes="(max-width: 767px) 90vw, 640px"{{ end }}
                     width="{{ $Width }}"
                     height="{{ $Height }}"
-                    loading="lazy"
+                    loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"
                     decoding="async"
+                    {{ if $eager }}fetchpriority="high"{{ end }}
                     alt="" />
             {{- else -}}
-                <img src="{{ $image.permalink }}" loading="lazy" decoding="async" alt="" />
+                <img src="{{ $image.permalink }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if $eager }} fetchpriority="high"{{ end }} alt="" />
             {{- end -}}
         {{- end -}}
     </div>
 
     <div class="home-post__content">
         <div class="home-post__text">
-            <h2 class="home-post__title">{{ .Title }}</h2>
-            {{- with .Description -}}
+            <h2 class="home-post__title">{{ $page.Title }}</h2>
+            {{- with $page.Description -}}
                 <p class="home-post__desc">{{ . }}</p>
             {{- end -}}
         </div>
@@ -48,6 +56,6 @@
                 </span>
             </a>
         {{- end -}}
-        <a class="home-post__more" href="{{ .RelPermalink }}" aria-label="阅读全文：{{ .Title }}">阅读全文</a>
+        <a class="home-post__more" href="{{ $page.RelPermalink }}" aria-label="阅读全文：{{ $page.Title }}">阅读全文</a>
     </div>
 </article>

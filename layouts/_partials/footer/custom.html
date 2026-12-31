@@ -882,12 +882,17 @@
             }
         }
 
-        if (screen.width >= 768) {
-            // 不支持 WebGL 的浏览器直接跳过看板娘，避免引擎弹窗报错
-            if (!supportsWebGL()) {
-                console.warn("Live2D skipped: WebGL is not supported in this browser.");
-                return;
-            }
+        if (screen.width < 768) return;
+        // 不支持 WebGL 的浏览器直接跳过看板娘，避免引擎弹窗报错
+        if (!supportsWebGL()) {
+            console.warn("Live2D skipped: WebGL is not supported in this browser.");
+            return;
+        }
+
+        let live2dStarted = false;
+        function startLive2D() {
+            if (live2dStarted) return;
+            live2dStarted = true;
 
             preloadModelAssets();
 
@@ -914,5 +919,31 @@
                 console.error("Live2D load failed:", error);
             });
         }
+
+        function whenPageIdle() {
+            // 等页面自身图片、字体加载完后再利用空闲时间加载看板娘，避免 7MB+ 模型抢占首屏带宽
+            if (typeof window.requestIdleCallback === "function") {
+                window.requestIdleCallback(startLive2D, { timeout: 1800 });
+            } else {
+                window.setTimeout(startLive2D, 300);
+            }
+        }
+
+        if (document.readyState === "complete") {
+            whenPageIdle();
+        } else {
+            window.addEventListener("load", whenPageIdle, { once: true });
+        }
+
+        // 兜底：个别图片加载很慢时不无限等待，最多 5 秒后开始加载
+        window.setTimeout(function () {
+            if (!live2dStarted) {
+                if (typeof window.requestIdleCallback === "function") {
+                    window.requestIdleCallback(startLive2D, { timeout: 1200 });
+                } else {
+                    startLive2D();
+                }
+            }
+        }, 5000);
     })();
 </script>

@@ -15,13 +15,14 @@
             {{ end }}
         {{ end }}
         {{ $img := . }}
-        {{ $mini := $img.Resize "320x webp q78" }}
-        {{ $thumb := $img.Resize "720x webp q82" }}
-        {{ $fullW := 1400 }}
-        {{ if lt $img.Width 1400 }}
+        {{ $mini := $img.Resize "320x webp q72" }}
+        {{ $thumbSmall := $img.Resize "480x webp q74" }}
+        {{ $thumb := $img.Resize "720x webp q80" }}
+        {{ $fullW := 1200 }}
+        {{ if lt $img.Width 1200 }}
             {{ $fullW = $img.Width }}
         {{ end }}
-        {{ $full := $img.Resize (printf "%dx webp q85" $fullW) }}
+        {{ $full := $img.Resize (printf "%dx webp q80" $fullW) }}
         {{ $photos = $photos | append (dict
             "name" $name
             "date" $date
@@ -29,6 +30,7 @@
             "category" $category
             "title" $title
             "mini" $mini
+            "thumbSmall" $thumbSmall
             "thumb" $thumb
             "full" $full
         ) }}

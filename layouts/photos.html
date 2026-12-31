@@ -125,7 +125,7 @@
                             <button type="button" class="polaroid"
                                 style="--tilt: {{ index $tilts (mod $i (len $tilts)) }}deg; --offset: {{ index $offsets (mod $i (len $offsets)) }}px; --delay: {{ mul $i 45 }}ms;"
                                 data-full="{{ $p.full.RelPermalink }}"
-                                data-thumb="{{ $p.thumb.RelPermalink }}"
+                                data-thumb="{{ $p.thumbSmall.RelPermalink }}"
                                 data-title="{{ $p.title }}"
                                 data-date="{{ $p.dateText }}"
                                 data-category="{{ $p.category }}"
@@ -133,7 +133,7 @@
                                 data-h="{{ $p.full.Height }}"
                                 aria-label="查看照片：{{ $p.title }}">
                                 <span class="polaroid-photo">
-                                    <img src="{{ $p.thumb.RelPermalink }}" alt="{{ $p.title }}" width="{{ $p.thumb.Width }}" height="{{ $p.thumb.Height }}" loading="lazy" decoding="async">
+                                    <img src="{{ $p.thumbSmall.RelPermalink }}" srcset="{{ $p.thumbSmall.RelPermalink }} {{ $p.thumbSmall.Width }}w, {{ $p.thumb.RelPermalink }} {{ $p.thumb.Width }}w" sizes="(max-width: 760px) 45vw, (max-width: 900px) 30vw, 240px" alt="{{ $p.title }}" width="{{ $p.thumbSmall.Width }}" height="{{ $p.thumbSmall.Height }}" loading="lazy" decoding="async">
                                 </span>
                                 <span class="polaroid-caption">{{ $p.title }}</span>
                             </button>

@@ -26,6 +26,37 @@
 {{- end -}}
 {{- $mediaRating := partial "media/rating.html" (dict "display" $item.rating_display "value" $item.rating) -}}
 {{- $personalRating := partial "media/rating.html" (dict "display" $item.personal_rating_display "value" $item.personal_rating) -}}
+{{- $eager := .eager | default false -}}
+{{- $coverSrc := "" -}}
+{{- $coverSrcset := "" -}}
+{{- $coverW := 0 -}}
+{{- $coverH := 0 -}}
+{{- with $item.cover -}}
+    {{- $rawCover := . -}}
+    {{- $res := resources.Get (strings.TrimPrefix "/" $rawCover) -}}
+    {{- if and $res (reflect.IsImageResourceProcessable $res) -}}
+        {{- $srcW := $res.Width -}}
+        {{- $widths := slice -}}
+        {{- range (slice 360 480 600) -}}
+            {{- if lt . $srcW -}}{{- $widths = $widths | append . -}}{{- end -}}
+        {{- end -}}
+        {{- $lastW := cond (lt $srcW 600) $srcW 600 -}}
+        {{- $widths = $widths | append $lastW -}}
+        {{- $candidates := slice -}}
+        {{- range $widths -}}
+            {{- $variant := $res.Resize (printf "%dx webp q72" .) -}}
+            {{- $candidates = $candidates | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+            {{- $coverSrc = $variant.RelPermalink -}}
+            {{- $coverW = $variant.Width -}}
+            {{- $coverH = $variant.Height -}}
+        {{- end -}}
+        {{- if gt (len $candidates) 1 -}}
+            {{- $coverSrcset = delimit $candidates ", " -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $coverSrc = $rawCover -}}
+    {{- end -}}
+{{- end -}}
 {{- if $canFlip -}}
 <div class="movie-card movie-flip-card{{ if $link }} clickable{{ end }}" data-waifu-text="{{ $item.title }}">
     <div class="movie-card-inner">
@@ -34,8 +65,8 @@
                 <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="movie-poster-link" aria-label="打开 {{ $item.title }} 的链接">
             {{ end }}
             <div class="movie-poster">
-                {{ if $item.cover }}
-                    <img src="{{ $item.cover }}" alt="{{ $item.title }}" loading="lazy">
+                {{ if $coverSrc }}
+                    <img src="{{ $coverSrc }}"{{ with $coverSrcset }} srcset="{{ . }}" sizes="(max-width: 767px) 45vw, 220px"{{ end }}{{ if $coverW }} width="{{ $coverW }}" height="{{ $coverH }}"{{ end }} alt="{{ $item.title }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if $eager }} fetchpriority="high"{{ end }}>
                 {{ else }}
                     <div class="no-poster">{{ if eq $kind "book" }}No Cover Available{{ else }}No Poster Available{{ end }}</div>
                 {{ end }}
@@ -86,8 +117,8 @@
         <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="movie-poster-link" aria-label="打开 {{ $item.title }} 的链接">
     {{ end }}
     <div class="movie-poster">
-        {{ if $item.cover }}
-            <img src="{{ $item.cover }}" alt="{{ $item.title }}" loading="lazy">
+        {{ if $coverSrc }}
+            <img src="{{ $coverSrc }}"{{ with $coverSrcset }} srcset="{{ . }}" sizes="(max-width: 767px) 45vw, 220px"{{ end }}{{ if $coverW }} width="{{ $coverW }}" height="{{ $coverH }}"{{ end }} alt="{{ $item.title }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if $eager }} fetchpriority="high"{{ end }}>
         {{ else }}
             <div class="no-poster">{{ if eq $kind "book" }}No Cover Available{{ else }}No Poster Available{{ end }}</div>
         {{ end }}

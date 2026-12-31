@@ -41,7 +41,7 @@
     rating: 7.9
     link: https://www.themoviedb.org/tv/244621-chun-se-ji-qing-ren
   - title: 在暴雪时分
-    cover: /img/shows/2024/baoxue.jpg
+    cover: /img/shows/2024/baoxue.webp
     year: 2024
     rating: 6.5
     link: https://www.themoviedb.org/tv/221112
@@ -51,13 +51,13 @@
     rating: 8.6
     link: https://www.themoviedb.org/tv/278010
   - title: 斩神之凡尘神域
-    cover: /img/shows/2024/zhanshen.jpg 
+    cover: /img/shows/2024/zhanshen.webp 
     year: 2024
     rating: 8.5
     link: https://www.themoviedb.org/tv/259231
 2023:
   - title: 完美世界
-    cover: /img/shows/2023/wanmei.jpg
+    cover: /img/shows/2023/wanmei.webp
     year: 2023
     rating: 7.8
     link: https://www.themoviedb.org/tv/124003
