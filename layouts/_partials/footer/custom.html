@@ -764,6 +764,11 @@
         z-index: 999 !important;
     }
 
+    /* 缩短看板娘从底部升起的默认 3 秒过渡，进页后更快看到 */
+    #waifu {
+        transition: transform 0.3s ease-in-out, bottom 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
     #waifu-tool {
         left: auto !important;
         right: 15px !important;
@@ -923,14 +928,14 @@
         function whenPageIdle() {
             if (live2dStarted) return;
             if (typeof window.requestIdleCallback === "function") {
-                window.requestIdleCallback(startLive2D, { timeout: 900 });
+                window.requestIdleCallback(startLive2D, { timeout: 600 });
             } else {
-                window.setTimeout(startLive2D, 250);
+                window.setTimeout(startLive2D, 150);
             }
         }
 
         // 不把加载绑在 window.load 上：从搜索页/外站首次进入时，访问统计等第三方脚本可能把 load 拖到数秒后。
-        // DOM 就绪后只留很短的缓冲时间，再在浏览器空闲时启动看板娘。
+        // DOM 就绪后只留很短缓冲，再在浏览器空闲时尽快启动看板娘。
         if (document.readyState === "complete") {
             whenPageIdle();
         } else {
@@ -938,7 +943,7 @@
             var afterDomReady = function () {
                 window.setTimeout(function () {
                     if (!live2dStarted) whenPageIdle();
-                }, 700);
+                }, 200);
             };
             if (document.readyState === "loading") {
                 document.addEventListener("DOMContentLoaded", afterDomReady, { once: true });
@@ -947,9 +952,9 @@
             }
         }
 
-        // 最终兜底：3 秒后无论如何直接启动
+        // 最终兜底：2 秒后无论如何直接启动
         window.setTimeout(function () {
             if (!live2dStarted) startLive2D();
-        }, 3000);
+        }, 2000);
     })();
 </script>
