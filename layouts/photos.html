@@ -17,15 +17,15 @@
 {{- end }}
 {{ end }}
 {{ define "main" }}
-{{/* 文件夹配色：白色纸面为主，分类只用于标签点缀 */}}
+{{/* 文件夹配色：近白纸面，分类用超浅色区分 */}}
 {{ $styles := dict
-    "风景" (dict "accent" "#5f8f9a" "ink" "#3d6470" "label" "#e7f1f3")
-    "头像" (dict "accent" "#7d8eae" "ink" "#4d5d78" "label" "#eef1f7")
-    "壁纸" (dict "accent" "#6f86b5" "ink" "#45587a" "label" "#eaf0f8")
-    "火车" (dict "accent" "#6d8aa0" "ink" "#456074" "label" "#eaf1f5")
-    "姐姐" (dict "accent" "#7a8b9c" "ink" "#4e5d6b" "label" "#eef2f5")
+    "风景" (dict "accent" "#6aa39a" "ink" "#3f746c" "label" "#e7f4f1" "back" "#e4f2ef" "front" "#f5fbf9" "sheet" "#eef7f5")
+    "头像" (dict "accent" "#c48b98" "ink" "#8a5562" "label" "#f8ecef" "back" "#f6e9ed" "front" "#fdf6f8" "sheet" "#faf1f3")
+    "壁纸" (dict "accent" "#8b8dcc" "ink" "#55578f" "label" "#ececf8" "back" "#e9eaf8" "front" "#f6f6fd" "sheet" "#f1f1fb")
+    "火车" (dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#e6f1f6" "back" "#e3f0f6" "front" "#f4f9fc" "sheet" "#edf5f9")
+    "姐姐" (dict "accent" "#b7a48c" "ink" "#7a6b58" "label" "#f5f0e8" "back" "#f3eee6" "front" "#fbf8f4" "sheet" "#f7f3ed")
 }}
-{{ $fallbackStyle := dict "accent" "#6f95b1" "ink" "#3d6079" "label" "#eaf2f7" }}
+{{ $fallbackStyle := dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#e6f1f6" "back" "#e3f0f6" "front" "#f4f9fc" "sheet" "#edf5f9" }}
 
 {{- $albumData := partialCached "photos/data.html" . "photos-data" -}}
 {{- $photos := $albumData.photos -}}
@@ -48,7 +48,7 @@
             <button type="button" class="folder-card"
                 data-category="{{ $cat }}"
                 data-color="{{ $style.accent }}"
-                style="--folder-accent: {{ $style.accent }}; --folder-ink: {{ $style.ink }}; --folder-label-bg: {{ $style.label }}; --enter-delay: {{ mul $catIdx 70 }}ms;"
+                style="--folder-accent: {{ $style.accent }}; --folder-ink: {{ $style.ink }}; --folder-label-bg: {{ $style.label }}; --tint-back: {{ $style.back }}; --tint-front: {{ $style.front }}; --tint-sheet: {{ $style.sheet }}; --enter-delay: {{ mul $catIdx 70 }}ms;"
                 aria-label="打开「{{ $cat }}」文件夹，共 {{ $count }} 张照片">
                 <span class="folder-stage">
                     <span class="folder-shadow" aria-hidden="true"></span>
@@ -221,12 +221,12 @@ html.album-lock body {
 }
 
 .folder-card {
-    --folder-back: #f3f1ed;
-    --folder-front: #f8f7f4;
-    --folder-front-hi: #fcfcfa;
-    --folder-sheet: #fdfdfc;
-    --folder-sheet-mid: #f6f4f1;
-    --folder-line: rgba(92, 78, 64, 0.1);
+    --folder-back: var(--tint-back, #f4f7f8);
+    --folder-front: var(--tint-front, #fcfdfd);
+    --folder-front-hi: var(--tint-front, #fcfdfd);
+    --folder-sheet: var(--tint-sheet, #f7fafb);
+    --folder-sheet-mid: color-mix(in srgb, var(--tint-back, #f4f7f8) 55%, #fff);
+    --folder-line: rgba(70, 86, 104, 0.08);
     --folder-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.46 0 0 0 0 0.4 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
     appearance: none;
     -webkit-appearance: none;
@@ -276,11 +276,11 @@ html.album-lock body {
 }
 
 [data-scheme="dark"] .folder-card {
-    --folder-back: #3c3936;
-    --folder-front: #47433f;
-    --folder-front-hi: #524e49;
-    --folder-sheet: #32302d;
-    --folder-sheet-mid: #3b3835;
+    --folder-back: color-mix(in srgb, var(--folder-accent) 16%, #34383c);
+    --folder-front: color-mix(in srgb, var(--folder-accent) 14%, #3e4348);
+    --folder-front-hi: color-mix(in srgb, var(--folder-accent) 14%, #3e4348);
+    --folder-sheet: color-mix(in srgb, var(--folder-accent) 10%, #2c3034);
+    --folder-sheet-mid: color-mix(in srgb, var(--folder-accent) 12%, #353a3e);
     --folder-line: rgba(255, 255, 255, 0.08);
     --folder-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.86 0 0 0 0 0.8 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
@@ -301,7 +301,7 @@ html.album-lock body {
     z-index: 1;
     border-radius: 0 16px 16px 16px;
     background-color: var(--folder-back);
-    background-image: var(--folder-grain), linear-gradient(180deg, color-mix(in srgb, var(--folder-back) 82%, #fff) 0%, var(--folder-back) 100%);
+    background-image: var(--folder-grain), linear-gradient(180deg, color-mix(in srgb, var(--folder-back) 70%, #fff) 0%, var(--folder-back) 100%);
     background-size: 180px 180px, auto;
     background-blend-mode: multiply, normal;
     box-shadow: inset 0 0 0 1px var(--folder-line), 0 10px 22px rgba(70, 58, 46, 0.1);
@@ -311,8 +311,8 @@ html.album-lock body {
 .folder-front::after {
     content: "";
     position: absolute;
-    bottom: calc(100% - 1px);
-    height: 16px;
+    bottom: calc(100% - 2px);
+    height: 17px;
     background: inherit;
 }
 
@@ -327,7 +327,7 @@ html.album-lock body {
 .folder-front::before {
     content: "";
     position: absolute;
-    bottom: calc(100% - 1px);
+    bottom: calc(100% - 2px);
     width: 16px;
     height: 16px;
     background: inherit;
@@ -431,10 +431,10 @@ html.album-lock body {
     z-index: 5;
     border-radius: 16px 0 16px 16px;
     background-color: var(--folder-front);
-    background-image: var(--folder-grain), linear-gradient(180deg, var(--folder-front-hi) 0%, var(--folder-front) 100%);
-    background-size: 180px 180px, auto;
-    background-blend-mode: multiply, normal;
-    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 16px rgba(70, 58, 46, 0.1);
+    background-image: var(--folder-grain);
+    background-size: 180px 180px;
+    background-blend-mode: multiply;
+    box-shadow: inset 0 0 0 1px var(--folder-line), 0 8px 16px rgba(70, 86, 104, 0.08);
     transform-origin: 50% 100%;
     transition: transform 0.38s ease, box-shadow 0.3s ease;
 }
@@ -443,20 +443,13 @@ html.album-lock body {
     right: 0;
     width: 58%;
     border-radius: 12px 12px 0 0;
-    background-color: var(--folder-front-hi);
-    background-image: var(--folder-grain);
-    background-size: 180px 180px;
-    background-blend-mode: multiply;
-    box-shadow: inset 0 0 0 1px var(--folder-line);
+    background: inherit;
 }
 
 .folder-front::before {
     right: 58%;
     clip-path: polygon(100% 32%, 0 100%, 100% 100%);
-    background-color: var(--folder-front-hi);
-    background-image: var(--folder-grain);
-    background-size: 180px 180px;
-    background-blend-mode: multiply;
+    background: inherit;
 }
 
 .folder-pattern {
@@ -469,11 +462,14 @@ html.album-lock body {
     pointer-events: none;
 }
 
-[data-scheme="dark"] .folder-back,
+[data-scheme="dark"] .folder-back {
+    background-blend-mode: overlay, normal;
+}
+
 [data-scheme="dark"] .folder-front,
 [data-scheme="dark"] .folder-front::before,
 [data-scheme="dark"] .folder-front::after {
-    background-blend-mode: overlay, normal;
+    background-blend-mode: overlay;
 }
 
 [data-scheme="dark"] .folder-front {
@@ -490,7 +486,7 @@ html.album-lock body {
     max-width: 84%;
     padding: 0.28em 0.62em 0.3em;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--card-background, #fff) 82%, transparent);
+    background: color-mix(in srgb, var(--folder-label-bg, #fff) 88%, transparent);
     color: var(--card-text-color-main, #2c3e50);
     box-shadow: inset 0 0 0 1px var(--folder-line);
     font-family: var(--base-font-family);
