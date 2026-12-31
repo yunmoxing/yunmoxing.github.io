@@ -17,15 +17,15 @@
 {{- end }}
 {{ end }}
 {{ define "main" }}
-{{/* 文件夹配色：近白纸面，分类用超浅色区分 */}}
+{{/* 文件夹纸面保持近白，分类色只用于标签和星点 */}}
 {{ $styles := dict
-    "风景" (dict "accent" "#6aa39a" "ink" "#3f746c" "label" "#e7f4f1" "back" "#e4f2ef" "front" "#f5fbf9" "sheet" "#eef7f5")
-    "头像" (dict "accent" "#c48b98" "ink" "#8a5562" "label" "#f8ecef" "back" "#f6e9ed" "front" "#fdf6f8" "sheet" "#faf1f3")
-    "壁纸" (dict "accent" "#8b8dcc" "ink" "#55578f" "label" "#ececf8" "back" "#e9eaf8" "front" "#f6f6fd" "sheet" "#f1f1fb")
-    "火车" (dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#e6f1f6" "back" "#e3f0f6" "front" "#f4f9fc" "sheet" "#edf5f9")
-    "姐姐" (dict "accent" "#b7a48c" "ink" "#7a6b58" "label" "#f5f0e8" "back" "#f3eee6" "front" "#fbf8f4" "sheet" "#f7f3ed")
+    "风景" (dict "accent" "#6aa39a" "ink" "#3f746c" "label" "#f4f7f6")
+    "头像" (dict "accent" "#c48b98" "ink" "#8a5562" "label" "#f7f5f6")
+    "壁纸" (dict "accent" "#8b8dcc" "ink" "#55578f" "label" "#f5f5f8")
+    "火车" (dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#f4f7f8")
+    "姐姐" (dict "accent" "#b7a48c" "ink" "#7a6b58" "label" "#f7f6f4")
 }}
-{{ $fallbackStyle := dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#e6f1f6" "back" "#e3f0f6" "front" "#f4f9fc" "sheet" "#edf5f9" }}
+{{ $fallbackStyle := dict "accent" "#7aa0b8" "ink" "#4d7086" "label" "#f4f7f8" }}
 
 {{- $albumData := partialCached "photos/data.html" . "photos-data" -}}
 {{- $photos := $albumData.photos -}}
@@ -48,7 +48,7 @@
             <button type="button" class="folder-card"
                 data-category="{{ $cat }}"
                 data-color="{{ $style.accent }}"
-                style="--folder-accent: {{ $style.accent }}; --folder-ink: {{ $style.ink }}; --folder-label-bg: {{ $style.label }}; --tint-back: {{ $style.back }}; --tint-front: {{ $style.front }}; --tint-sheet: {{ $style.sheet }}; --enter-delay: {{ mul $catIdx 70 }}ms;"
+                style="--folder-accent: {{ $style.accent }}; --folder-ink: {{ $style.ink }}; --folder-label-bg: {{ $style.label }}; --enter-delay: {{ mul $catIdx 70 }}ms;"
                 aria-label="打开「{{ $cat }}」文件夹，共 {{ $count }} 张照片">
                 <span class="folder-stage">
                     <span class="folder-shadow" aria-hidden="true"></span>
@@ -221,19 +221,19 @@ html.album-lock body {
 }
 
 .folder-card {
-    --folder-back: var(--tint-back, #f4f7f8);
-    --folder-front: var(--tint-front, #fcfdfd);
-    --folder-front-hi: var(--tint-front, #fcfdfd);
-    --folder-sheet: var(--tint-sheet, #f7fafb);
-    --folder-sheet-mid: color-mix(in srgb, var(--tint-back, #f4f7f8) 55%, #fff);
-    --folder-line: rgba(70, 86, 104, 0.08);
+    --folder-back: #f4f5f6;
+    --folder-front: #fcfcfb;
+    --folder-front-hi: #fcfcfb;
+    --folder-sheet: #f8f8f7;
+    --folder-sheet-mid: #f1f2f3;
+    --folder-line: rgba(70, 86, 104, 0.07);
     --folder-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.46 0 0 0 0 0.4 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
     appearance: none;
     -webkit-appearance: none;
     border: 0;
     background: transparent;
     margin: 0;
-    padding: 18px 0 6px;
+    padding: 28px 0 6px;
     width: 100%;
     cursor: pointer;
     color: inherit;
@@ -276,11 +276,11 @@ html.album-lock body {
 }
 
 [data-scheme="dark"] .folder-card {
-    --folder-back: color-mix(in srgb, var(--folder-accent) 16%, #34383c);
-    --folder-front: color-mix(in srgb, var(--folder-accent) 14%, #3e4348);
-    --folder-front-hi: color-mix(in srgb, var(--folder-accent) 14%, #3e4348);
-    --folder-sheet: color-mix(in srgb, var(--folder-accent) 10%, #2c3034);
-    --folder-sheet-mid: color-mix(in srgb, var(--folder-accent) 12%, #353a3e);
+    --folder-back: #3a3d40;
+    --folder-front: #45484c;
+    --folder-front-hi: #45484c;
+    --folder-sheet: #323538;
+    --folder-sheet-mid: #3c3f43;
     --folder-line: rgba(255, 255, 255, 0.08);
     --folder-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.86 0 0 0 0 0.8 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
@@ -339,8 +339,8 @@ html.album-lock body {
 }
 
 .folder-sheet {
-    inset: 22px 10px 10px;
-    border-radius: 12px;
+    inset: 42px 12px 12px;
+    border-radius: 10px;
     transform-origin: 50% 100%;
     transition: transform 0.35s ease;
 }
@@ -366,11 +366,11 @@ html.album-lock body {
 .folder-photo {
     position: absolute;
     left: 50%;
-    bottom: 18%;
-    width: 42%;
-    margin-left: -21%;
+    bottom: 34%;
+    width: 54%;
+    margin-left: -27%;
     aspect-ratio: 4 / 5;
-    padding: 4px 4px 12px;
+    padding: 3px;
     box-sizing: border-box;
     background: #fff;
     border-radius: 4px;
@@ -394,32 +394,32 @@ html.album-lock body {
 }
 
 .folder-photo:nth-child(1) {
-    transform: translateX(-16%) rotate(-5deg) translateY(-18%);
+    transform: translateX(-18%) rotate(-3deg) translateY(-8%);
     z-index: 2;
 }
 
 .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(1deg) translateY(-24%);
+    transform: translateX(0) rotate(1deg) translateY(-14%);
     z-index: 4;
 }
 
 .folder-photo:nth-child(3) {
-    transform: translateX(16%) rotate(5deg) translateY(-18%);
+    transform: translateX(18%) rotate(3deg) translateY(-8%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-12%) rotate(-6deg) translateY(-20%);
+    transform: translateX(-14%) rotate(-3deg) translateY(-10%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(12%) rotate(5deg) translateY(-22%);
+    transform: translateX(14%) rotate(3deg) translateY(-12%);
     z-index: 4;
 }
 
 .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-2deg) translateY(-22%);
+    transform: translateX(0) rotate(-2deg) translateY(-12%);
     z-index: 4;
 }
 
@@ -427,14 +427,14 @@ html.album-lock body {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 78%;
+    height: 82%;
     z-index: 5;
-    border-radius: 16px 0 16px 16px;
+    border-radius: 0 0 16px 16px;
     background-color: var(--folder-front);
     background-image: var(--folder-grain);
     background-size: 180px 180px;
     background-blend-mode: multiply;
-    box-shadow: inset 0 0 0 1px var(--folder-line), 0 8px 16px rgba(70, 86, 104, 0.08);
+    box-shadow: 0 8px 16px rgba(70, 86, 104, 0.08);
     transform-origin: 50% 100%;
     transition: transform 0.38s ease, box-shadow 0.3s ease;
 }
@@ -473,7 +473,7 @@ html.album-lock body {
 }
 
 [data-scheme="dark"] .folder-front {
-    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 16px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
 }
 
 .folder-label {
@@ -544,27 +544,27 @@ html.album-lock body {
     }
 
     .folder-card:hover .folder-photo:nth-child(1) {
-        transform: translateX(-20%) rotate(-7deg) translateY(-28%);
+        transform: translateX(-20%) rotate(-7deg) translateY(-18%);
     }
 
     .folder-card:hover .folder-photo:nth-child(2) {
-        transform: translateX(0) rotate(0deg) translateY(-34%);
+        transform: translateX(0) rotate(0deg) translateY(-24%);
     }
 
     .folder-card:hover .folder-photo:nth-child(3) {
-        transform: translateX(20%) rotate(7deg) translateY(-28%);
+        transform: translateX(20%) rotate(7deg) translateY(-18%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-        transform: translateX(-16%) rotate(-7deg) translateY(-30%);
+        transform: translateX(-16%) rotate(-7deg) translateY(-20%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-        transform: translateX(16%) rotate(6deg) translateY(-32%);
+        transform: translateX(16%) rotate(6deg) translateY(-22%);
     }
 
     .folder-card:hover .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-        transform: translateX(0) rotate(-3deg) translateY(-32%);
+        transform: translateX(0) rotate(-3deg) translateY(-22%);
     }
 }
 
@@ -581,27 +581,27 @@ html.album-lock body {
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(1) {
-    transform: translateX(-20%) rotate(-7deg) translateY(-28%);
+    transform: translateX(-20%) rotate(-7deg) translateY(-18%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(0deg) translateY(-34%);
+    transform: translateX(0) rotate(0deg) translateY(-24%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(3) {
-    transform: translateX(20%) rotate(7deg) translateY(-28%);
+    transform: translateX(20%) rotate(7deg) translateY(-18%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-16%) rotate(-7deg) translateY(-30%);
+    transform: translateX(-16%) rotate(-7deg) translateY(-20%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(16%) rotate(6deg) translateY(-32%);
+    transform: translateX(16%) rotate(6deg) translateY(-22%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-3deg) translateY(-32%);
+    transform: translateX(0) rotate(-3deg) translateY(-22%);
 }
 
 /* ============ 照片墙 ============ */
@@ -1127,7 +1127,7 @@ html.album-lock body {
     .folder-card {
         width: 92%;
         justify-self: center;
-        padding-top: 16px;
+        padding-top: 26px;
     }
 
     .polaroid-wall {
@@ -1216,11 +1216,11 @@ html.album-lock body {
     }
 
     .folder-card {
-        padding-top: 16px;
+        padding-top: 24px;
     }
 
     .folder-photo {
-        padding: 3px 3px 9px;
+        padding: 2px;
     }
 
     .album-tip {
