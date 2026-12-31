@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>看板娘</title>
+    <link rel="stylesheet" href="/css/giscus/wenkai-faces.css">
     <style>
         html,
         body {
@@ -12,6 +13,13 @@
             height: 100%;
             overflow: hidden;
             background: transparent !important;
+            font-family: "LXGW WenKai", sans-serif;
+        }
+
+        #waifu,
+        #waifu-toggle,
+        #waifu-tips {
+            font-family: "LXGW WenKai", sans-serif;
         }
 
         #waifu,
@@ -39,6 +47,8 @@
     var homePath = params.get("home") || "/";
     var live2dBase = "./";
     var recovering = false;
+    var tipTimer = null;
+    var tipsData = null;
 
     var config = {
         path: {
@@ -53,6 +63,33 @@
         tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
         switchType: "order"
     };
+
+    function parentWindow() {
+        try {
+            if (window.parent && window.parent !== window) return window.parent;
+        } catch (error) {}
+        return null;
+    }
+
+    function syncHostTitle() {
+        var parentWin = parentWindow();
+        if (!parentWin) return;
+        try {
+            var title = (parentWin.document.title || "").split(" - ")[0].trim();
+            if (title) document.title = title;
+        } catch (error) {}
+    }
+
+    function isParentHome() {
+        var parentWin = parentWindow();
+        if (!parentWin) return homePath === "/";
+        try {
+            var path = parentWin.location.pathname || "/";
+            return path === "/" || path === homePath;
+        } catch (error) {
+            return homePath === "/";
+        }
+    }
 
     function loadExternalResource(url, type) {
         return new Promise(function (resolve, reject) {
@@ -138,16 +175,146 @@
         }, 800);
     }
 
+    function pickRandom(value) {
+        return Array.isArray(value) ? value[Math.floor(Math.random() * value.length)] : value;
+    }
+
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+    }
+
+    function normalizeText(value) {
+        return String(value || "").replace(/\s+/g, " ").trim();
+    }
+
+    function isElement(target) {
+        return !!(target && target.nodeType === 1 && typeof target.closest === "function");
+    }
+
+    function readTargetText(target, selector) {
+        if (!isElement(target)) return "";
+        var matched = target.closest(selector);
+        if (!matched) return "";
+        var labeled = target.closest("[data-waifu-text]");
+        if (labeled && matched.contains(labeled)) {
+            var custom = normalizeText(labeled.dataset.waifuText);
+            if (custom) return custom;
+        }
+        var candidates = [matched.innerText, matched.textContent, matched.getAttribute("aria-label"), matched.getAttribute("title")];
+        var text = "";
+        for (var i = 0; i < candidates.length; i++) {
+            var current = normalizeText(candidates[i]);
+            if (current) {
+                text = current;
+                break;
+            }
+        }
+        if (!text) return "";
+        var chars = Array.from(text);
+        return chars.length > 30 ? chars.slice(0, 30).join("") + "…" : text;
+    }
+
+    function resolveTipText(template, target, selector) {
+        var text = pickRandom(template);
+        if (!text || text.indexOf("{text}") === -1) return text;
+        var extracted = readTargetText(target, selector);
+        return extracted ? text.replace("{text}", escapeHtml(extracted)) : null;
+    }
+
+    function showTip(text, timeout, priority) {
+        var current = Number(sessionStorage.getItem("waifu-text"));
+        if (!text || (Number.isFinite(current) && current > priority)) return;
+        if (tipTimer) {
+            clearTimeout(tipTimer);
+            tipTimer = null;
+        }
+        var tips = document.getElementById("waifu-tips");
+        if (!tips) return;
+        sessionStorage.setItem("waifu-text", String(priority));
+        tips.innerHTML = text;
+        tips.classList.add("waifu-tips-active");
+        tipTimer = setTimeout(function () {
+            sessionStorage.removeItem("waifu-text");
+            tips.classList.remove("waifu-tips-active");
+        }, timeout);
+    }
+
+    function matchTips(event, rules, timeout, priority) {
+        if (!tipsData || !isElement(event.target) || !rules) return;
+        for (var i = 0; i < rules.length; i++) {
+            var rule = rules[i];
+            if (!event.target.closest(rule.selector)) continue;
+            var text = resolveTipText(rule.text, event.target, rule.selector);
+            if (text) showTip(text, timeout, priority);
+            return;
+        }
+    }
+
+    function bindParentBridge() {
+        var parentWin = parentWindow();
+        if (!parentWin) return;
+
+        var parentDoc;
+        try {
+            parentDoc = parentWin.document;
+        } catch (error) {
+            return;
+        }
+
+        if (parentWin.__live2dBridge) {
+            parentDoc.removeEventListener("mouseover", parentWin.__live2dBridge.mouseover);
+            parentDoc.removeEventListener("click", parentWin.__live2dBridge.click);
+            parentDoc.removeEventListener("copy", parentWin.__live2dBridge.copy);
+            parentWin.removeEventListener("mousemove", parentWin.__live2dBridge.mousemove);
+        }
+
+        var bridge = {
+            mouseover: function (event) {
+                matchTips(event, tipsData && tipsData.mouseover, 4000, 8);
+            },
+            click: function (event) {
+                matchTips(event, tipsData && tipsData.click, 4000, 8);
+            },
+            copy: function () {
+                if (tipsData && tipsData.message && tipsData.message.copy) {
+                    showTip(pickRandom(tipsData.message.copy), 6000, 9);
+                }
+            },
+            mousemove: function (event) {
+                var frame = window.frameElement;
+                if (!frame) return;
+                var rect = frame.getBoundingClientRect();
+                window.dispatchEvent(new MouseEvent("mousemove", {
+                    clientX: event.clientX - rect.left,
+                    clientY: event.clientY - rect.top,
+                    bubbles: true
+                }));
+            }
+        };
+
+        parentWin.__live2dBridge = bridge;
+        parentDoc.addEventListener("mouseover", bridge.mouseover);
+        parentDoc.addEventListener("click", bridge.click);
+        parentDoc.addEventListener("copy", bridge.copy);
+        parentWin.addEventListener("mousemove", bridge.mousemove, { passive: true });
+    }
+
     function startLive2D() {
+        syncHostTitle();
         Promise.all([
             loadExternalResource(config.path.cssPath, "css"),
             loadExternalResource(config.path.live2dCorePath, "js"),
             loadExternalResource(config.path.live2dSdkPath, "js"),
-            loadExternalResource(config.path.tipsJsPath, "js")
+            loadExternalResource(config.path.tipsJsPath, "js"),
+            fetch(config.path.tipsJsonPath).then(function (response) { return response.json(); }).then(function (data) {
+                tipsData = data;
+            })
         ]).then(function () {
             if (typeof initWidget !== "function") return;
             initWidget({
-                homePath: config.path.homePath,
+                homePath: isParentHome() ? location.pathname : "/__not_home__",
                 waifuPath: config.path.tipsJsonPath,
                 cdnPath: config.path.modelPath,
                 tools: config.tools,
@@ -156,6 +323,7 @@
             });
             bindCanvasRecovery();
             watchCanvasHealth();
+            bindParentBridge();
         }).catch(function (error) {
             console.error("Live2D load failed:", error);
         });
