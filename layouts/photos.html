@@ -17,13 +17,13 @@
 {{- end }}
 {{ end }}
 {{ define "main" }}
-{{/* 文件夹配色：奶白纸面统一，分类只用于标签 / 花纹点缀色 */}}
+{{/* 文件夹配色：冷灰蓝纸面贴合站点，分类只用于标签点缀 */}}
 {{ $styles := dict
-    "风景" (dict "accent" "#6f9d8b" "ink" "#3d6b5c" "label" "#e8f1ec")
-    "头像" (dict "accent" "#c98794" "ink" "#8a505c" "label" "#f9ebee")
-    "壁纸" (dict "accent" "#8f84cf" "ink" "#5a519c" "label" "#efecfa")
-    "火车" (dict "accent" "#c2925b" "ink" "#865c30" "label" "#f9eee0")
-    "姐姐" (dict "accent" "#b0a78f" "ink" "#7a715a" "label" "#f4f1e8")
+    "风景" (dict "accent" "#5f8f9a" "ink" "#3d6470" "label" "#e7f1f3")
+    "头像" (dict "accent" "#7d8eae" "ink" "#4d5d78" "label" "#eef1f7")
+    "壁纸" (dict "accent" "#6f86b5" "ink" "#45587a" "label" "#eaf0f8")
+    "火车" (dict "accent" "#6d8aa0" "ink" "#456074" "label" "#eaf1f5")
+    "姐姐" (dict "accent" "#7a8b9c" "ink" "#4e5d6b" "label" "#eef2f5")
 }}
 {{ $fallbackStyle := dict "accent" "#6f95b1" "ink" "#3d6079" "label" "#eaf2f7" }}
 
@@ -52,10 +52,9 @@
                 aria-label="打开「{{ $cat }}」文件夹，共 {{ $count }} 张照片">
                 <span class="folder-stage">
                     <span class="folder-shadow" aria-hidden="true"></span>
-                    <svg class="folder-back" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path d="M18 2h78c8 0 15 4 20 10l18 20c5 6 12 10 21 10h45c10 0 18 8 18 18v82c0 10-8 18-18 18H18C8 158 2 152 2 142V18C2 8 8 2 18 2z" fill="var(--folder-back)" stroke="var(--folder-line)" stroke-width="2" stroke-linejoin="round"></path>
-                        <path d="M15 30c0-8.3 6.7-15 15-15h60c7 0 13.2 3.4 17.2 9l16.3 19.5c4.6 5.5 11.3 8.5 18.5 8.5H198" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"></path>
-                    </svg>
+                    <span class="folder-back" aria-hidden="true"></span>
+                    <span class="folder-sheet folder-sheet-back" aria-hidden="true"></span>
+                    <span class="folder-sheet folder-sheet-mid" aria-hidden="true"></span>
                     <span class="folder-photos" data-count="{{ $count }}" aria-hidden="true">
                         {{ range $i, $p := first 3 $items }}
                             <span class="folder-photo">
@@ -64,28 +63,10 @@
                         {{ end }}
                     </span>
                     <span class="folder-front" aria-hidden="true">
-                        <svg class="folder-pattern" viewBox="0 0 220 112" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-                            <g opacity=".62">
-                                <g transform="translate(181 74)" stroke="var(--folder-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M0-7.5c2.6 2.1 2.6 5.4 0 7.5-2.6-2.1-2.6-5.4 0-7.5z"></path>
-                                    <path d="M0 7.5c2.6-2.1 2.6-5.4 0-7.5-2.6 2.1-2.6 5.4 0 7.5z"></path>
-                                    <path d="M-7.5 0c2.1-2.6 5.4-2.6 7.5 0-2.1 2.6-5.4 2.6-7.5 0z"></path>
-                                    <path d="M7.5 0c-2.1-2.6-5.4-2.6-7.5 0 2.1 2.6 5.4 2.6 7.5 0z"></path>
-                                    <circle cx="0" cy="0" r="1.6" fill="var(--folder-accent)" stroke="none"></circle>
-                                </g>
-                                <path d="M199 43c.7 3.7 1.6 4.7 5.2 5.4-3.6.7-4.5 1.7-5.2 5.4-.7-3.7-1.6-4.7-5.2-5.4 3.6-.7 4.5-1.7 5.2-5.4z" fill="var(--folder-accent)" opacity=".55"></path>
-                                <circle cx="158" cy="94" r="1.5" fill="var(--folder-accent)" opacity=".45"></circle>
-                                <circle cx="204" cy="94" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
-                                <circle cx="165" cy="58" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
-                                <circle cx="195" cy="99" r="1" fill="var(--folder-accent)" opacity=".32"></circle>
-                                <circle cx="34" cy="94" r="1.4" fill="var(--folder-accent)" opacity=".34"></circle>
-                                <circle cx="44" cy="88" r="1" fill="var(--folder-accent)" opacity=".3"></circle>
-                            </g>
-                        </svg>
-                    </span>
-                    <span class="folder-label" aria-hidden="true">
-                        <span class="folder-name">{{ $cat }}</span>
-                        <span class="folder-count">{{ $count }} 张</span>
+                        <span class="folder-label">
+                            <span class="folder-name">{{ $cat }}</span>
+                            <span class="folder-count">{{ $count }} 张</span>
+                        </span>
                     </span>
                 </span>
             </button>
@@ -217,22 +198,23 @@ html.album-lock body {
 .folder-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px 26px;
-    padding-top: 12px;
+    gap: 28px 26px;
+    padding-top: 18px;
 }
 
 .folder-card {
-    --folder-back: #f6f5f3;
-    --folder-front: #fefdfc;
-    --folder-hi: #ffffff;
-    --folder-lo: #f8f7f5;
-    --folder-line: #d3cdc5;
+    --folder-back: #b7c8db;
+    --folder-front: #c9d7e7;
+    --folder-front-hi: #e3ebf4;
+    --folder-sheet: #f3f6fa;
+    --folder-sheet-mid: #e4ebf3;
+    --folder-line: rgba(52, 73, 94, 0.14);
     appearance: none;
     -webkit-appearance: none;
     border: 0;
     background: transparent;
     margin: 0;
-    padding: 62px 0 0;
+    padding: 22px 0 8px;
     width: 100%;
     cursor: pointer;
     color: inherit;
@@ -240,25 +222,25 @@ html.album-lock body {
     text-align: left;
     position: relative;
     -webkit-tap-highlight-color: transparent;
-    animation: folderIn 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+    animation: folderIn 0.45s ease backwards;
     animation-delay: var(--enter-delay, 0ms);
 }
 
 .folder-card:focus-visible {
     outline: 2px solid var(--accent-color);
-    outline-offset: 6px;
-    border-radius: 18px;
+    outline-offset: 8px;
+    border-radius: 16px;
 }
 
 .folder-stage {
     display: block;
     position: relative;
     width: 100%;
-    aspect-ratio: 220 / 160;
-    transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.3, 1);
+    aspect-ratio: 3 / 2;
+    perspective: 1200px;
+    transform-style: preserve-3d;
 }
 
-/* 装饰元素不参与命中测试，避免翻盖/相纸移动时抖动 */
 .folder-stage,
 .folder-stage * {
     pointer-events: none;
@@ -266,63 +248,117 @@ html.album-lock body {
 
 .folder-shadow {
     position: absolute;
-    left: 7%;
-    right: 7%;
-    bottom: -7%;
-    height: 18%;
+    left: 8%;
+    right: 8%;
+    bottom: -6%;
+    height: 16%;
     z-index: 0;
     border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(70, 60, 50, 0.13) 0%, rgba(70, 60, 50, 0.055) 46%, rgba(70, 60, 50, 0) 74%);
-    transform-origin: center;
-    transition: transform 0.38s ease, opacity 0.38s ease;
+    background: radial-gradient(ellipse at center, rgba(52, 73, 94, 0.16) 0%, rgba(52, 73, 94, 0.05) 48%, rgba(52, 73, 94, 0) 74%);
 }
 
 [data-scheme="dark"] .folder-card {
-    --folder-back: #302f2e;
-    --folder-front: #383736;
-    --folder-hi: #434140;
-    --folder-lo: #32312f;
-    --folder-line: #70675e;
+    --folder-back: #3a4452;
+    --folder-front: #465161;
+    --folder-front-hi: #556274;
+    --folder-sheet: #2f3640;
+    --folder-sheet-mid: #39424e;
+    --folder-line: rgba(255, 255, 255, 0.08);
 }
 
 [data-scheme="dark"] .folder-shadow {
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.18) 46%, rgba(0, 0, 0, 0) 74%);
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 48%, rgba(0, 0, 0, 0) 74%);
+}
+
+.folder-back,
+.folder-front,
+.folder-sheet {
+    position: absolute;
+    display: block;
 }
 
 .folder-back {
-    position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
     z-index: 1;
+    border-radius: 0 16px 16px 16px;
+    background: var(--folder-back);
+    box-shadow: inset 0 0 0 1px var(--folder-line), 0 10px 22px rgba(36, 52, 74, 0.12);
+}
+
+.folder-back::after,
+.folder-front::after {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 1px);
+    height: 16px;
+    background: inherit;
+}
+
+.folder-back::after {
+    left: 0;
+    width: 36%;
+    border-radius: 12px 12px 0 0;
+    box-shadow: inset 0 0 0 1px var(--folder-line);
+}
+
+.folder-back::before,
+.folder-front::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 1px);
+    width: 16px;
+    height: 16px;
+    background: inherit;
+}
+
+.folder-back::before {
+    left: 36%;
+    clip-path: polygon(0 32%, 0 100%, 100% 100%);
+}
+
+.folder-sheet {
+    inset: 7px 8px 8px;
+    border-radius: 12px;
+    transform-origin: 50% 100%;
+    transition: transform 0.35s ease;
+}
+
+.folder-sheet-back {
+    z-index: 2;
+    background: var(--folder-sheet-mid);
+}
+
+.folder-sheet-mid {
+    z-index: 3;
+    background: var(--folder-sheet);
 }
 
 .folder-photos {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
 }
 
 .folder-photo {
     position: absolute;
     left: 50%;
-    bottom: 8%;
-    width: 46%;
-    margin-left: -23%;
+    bottom: 18%;
+    width: 42%;
+    margin-left: -21%;
     aspect-ratio: 4 / 5;
-    padding: 4px 4px 13px;
+    padding: 4px 4px 12px;
     box-sizing: border-box;
-    background: #fffdfa;
-    border-radius: 3px;
-    box-shadow: 0 3px 8px rgba(70, 60, 50, 0.13), 0 0 0 1px rgba(160, 150, 140, 0.12);
-    transition: transform 0.48s cubic-bezier(0.22, 0.9, 0.3, 1), box-shadow 0.35s ease;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(36, 52, 74, 0.12), 0 0 0 1px rgba(52, 73, 94, 0.08);
+    transform-origin: 50% 100%;
+    transition: transform 0.38s ease, box-shadow 0.3s ease;
 }
 
 [data-scheme="dark"] .folder-photo {
-    background: #f0ece5;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    background: #f3f5f8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .folder-photo img {
@@ -330,120 +366,87 @@ html.album-lock body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 1px;
-    background: #efede8;
+    border-radius: 2px;
+    background: #e8eef5;
 }
 
 .folder-photo:nth-child(1) {
-    transform: translateX(-17%) rotate(-6deg);
+    transform: translateX(-16%) rotate(-5deg) translateY(-18%);
     z-index: 2;
 }
 
 .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(1deg) translateY(-2%);
+    transform: translateX(0) rotate(1deg) translateY(-24%);
     z-index: 4;
 }
 
 .folder-photo:nth-child(3) {
-    transform: translateX(17%) rotate(6deg);
+    transform: translateX(16%) rotate(5deg) translateY(-18%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-14%) rotate(-7deg);
+    transform: translateX(-12%) rotate(-6deg) translateY(-20%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(14%) rotate(6deg) translateY(-2%);
+    transform: translateX(12%) rotate(5deg) translateY(-22%);
     z-index: 4;
 }
 
 .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-2.5deg);
+    transform: translateX(0) rotate(-2deg) translateY(-22%);
     z-index: 4;
 }
 
 .folder-front {
-    position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 68%;
+    height: 78%;
     z-index: 5;
-    display: block;
-    border-radius: 12px 12px 17px 17px;
-    background: linear-gradient(165deg, var(--folder-hi) 0%, var(--folder-front) 48%, var(--folder-lo) 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(190, 182, 173, 0.44), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 5px rgba(110, 100, 90, 0.035), 0 8px 16px rgba(70, 60, 50, 0.09);
+    border-radius: 16px 0 16px 16px;
+    background: linear-gradient(180deg, var(--folder-front-hi) 0%, var(--folder-front) 100%);
+    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 16px rgba(36, 52, 74, 0.1);
     transform-origin: 50% 100%;
-    transition: transform 0.46s cubic-bezier(0.22, 0.9, 0.3, 1), box-shadow 0.38s ease;
-    overflow: hidden;
-}
-
-.folder-front::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border-radius: 7px 7px 11px 11px;
-    border: 1px solid rgba(170, 162, 153, 0.17);
-    pointer-events: none;
-}
-
-[data-scheme="dark"] .folder-front {
-    box-shadow: inset 0 0 0 1.5px rgba(200, 188, 174, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -3px 5px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.34);
-}
-
-[data-scheme="dark"] .folder-front::before {
-    border-color: rgba(255, 255, 255, 0.08);
-}
-
-[data-scheme="dark"] .folder-front::after {
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-}
-
-[data-scheme="dark"] .folder-back path:last-child {
-    stroke: rgba(255, 255, 255, 0.12);
+    transition: transform 0.38s ease, box-shadow 0.3s ease;
 }
 
 .folder-front::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -70%;
-    width: 42%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-    transform: skewX(-18deg);
-    transition: left 0.6s ease;
-    pointer-events: none;
+    right: 0;
+    width: 58%;
+    border-radius: 12px 12px 0 0;
+    background: var(--folder-front-hi);
+    box-shadow: inset 0 0 0 1px var(--folder-line);
 }
 
-.folder-pattern {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    pointer-events: none;
+.folder-front::before {
+    right: 58%;
+    clip-path: polygon(100% 32%, 0 100%, 100% 100%);
+    background: var(--folder-front-hi);
+}
+
+[data-scheme="dark"] .folder-front {
+    box-shadow: inset 0 0 0 1px var(--folder-line), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 16px rgba(0, 0, 0, 0.28);
 }
 
 .folder-label {
     position: absolute;
-    z-index: 6;
-    top: 5%;
-    left: 4.5%;
+    left: 8%;
+    bottom: 14%;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0.3em 0.6em 0.32em;
-    border-radius: 6px;
-    background: var(--folder-label-bg, #fbf7ee);
-    color: var(--folder-ink, #35566e);
-    box-shadow: 0 2px 5px rgba(80, 65, 50, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 1.5px rgba(150, 140, 130, 0.12);
+    max-width: 84%;
+    padding: 0.28em 0.62em 0.3em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-background, #fff) 82%, transparent);
+    color: var(--card-text-color-main, #2c3e50);
+    box-shadow: inset 0 0 0 1px var(--folder-line);
     font-family: var(--base-font-family);
-    line-height: 1.22;
+    line-height: 1.2;
     white-space: nowrap;
-    transition: transform 0.32s ease, box-shadow 0.32s ease;
 }
 
 .folder-label::before {
@@ -453,130 +456,107 @@ html.album-lock body {
     flex: none;
     border-radius: 50%;
     background: var(--folder-accent, #6f95b1);
-    opacity: 0.9;
 }
 
 [data-scheme="dark"] .folder-label {
-    background: color-mix(in srgb, var(--folder-accent) 24%, #2b2a29);
-    color: color-mix(in srgb, var(--folder-accent) 38%, #f2ede5);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-[data-scheme="dark"] .folder-label::before {
-    background: color-mix(in srgb, var(--folder-accent) 62%, #ffffff);
+    background: color-mix(in srgb, #1f242c 55%, transparent);
+    color: #eef2f6;
 }
 
 .folder-name {
-    font-size: clamp(1.15rem, 0.48vw + 0.95rem, 1.52rem);
+    font-size: clamp(1.15rem, 0.42vw + 0.98rem, 1.46rem);
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
 }
 
 .folder-count {
-    font-size: clamp(0.98rem, 0.32vw + 0.88rem, 1.14rem);
+    font-size: clamp(0.98rem, 0.28vw + 0.9rem, 1.12rem);
     font-weight: 600;
-    opacity: 0.64;
+    color: var(--card-text-color-tertiary, #7a8794);
     letter-spacing: 0.02em;
 }
 
+[data-scheme="dark"] .folder-count {
+    color: rgba(238, 242, 246, 0.62);
+}
+
 @media (hover: hover) and (pointer: fine) {
-    .folder-card:hover .folder-stage {
-        transform: translateY(-5px);
+    .folder-card:hover .folder-sheet-back {
+        transform: rotateX(-16deg);
     }
 
-    .folder-card:hover .folder-shadow {
-        transform: scale(1.03);
+    .folder-card:hover .folder-sheet-mid {
+        transform: rotateX(-24deg);
     }
 
     .folder-card:hover .folder-front {
-        transform: translateY(10px) scaleY(0.86);
-        box-shadow: inset 0 0 0 1.5px rgba(190, 182, 173, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -3px 5px rgba(110, 100, 90, 0.03), 0 13px 22px rgba(70, 60, 50, 0.12);
+        transform: rotateX(-34deg);
+        box-shadow: inset 0 18px 28px rgba(255, 255, 255, 0.28), inset 0 -12px 18px rgba(52, 73, 94, 0.08), 0 14px 24px rgba(36, 52, 74, 0.14);
     }
 
     [data-scheme="dark"] .folder-card:hover .folder-front {
-        box-shadow: inset 0 0 0 1.5px rgba(200, 188, 174, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 5px rgba(0, 0, 0, 0.18), 0 13px 22px rgba(0, 0, 0, 0.42);
-    }
-
-    .folder-card:hover .folder-front::after {
-        left: 135%;
-    }
-
-    .folder-card:hover .folder-label {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 9px rgba(80, 65, 50, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 1.5px rgba(150, 140, 130, 0.12);
-    }
-
-    [data-scheme="dark"] .folder-card:hover .folder-label {
-        box-shadow: 0 4px 9px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
-
-    .folder-card:hover .folder-photo {
-        box-shadow: 0 8px 16px rgba(70, 60, 50, 0.2), 0 0 0 1px rgba(160, 150, 140, 0.12);
-    }
-
-    [data-scheme="dark"] .folder-card:hover .folder-photo {
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 16px 24px rgba(255, 255, 255, 0.06), inset 0 -12px 18px rgba(0, 0, 0, 0.22), 0 14px 24px rgba(0, 0, 0, 0.34);
     }
 
     .folder-card:hover .folder-photo:nth-child(1) {
-        transform: translateX(-37%) rotate(-13deg) translateY(-28%);
-        transition-delay: 0.02s;
+        transform: translateX(-20%) rotate(-7deg) translateY(-28%);
     }
 
     .folder-card:hover .folder-photo:nth-child(2) {
-        transform: translateX(0) rotate(-1deg) translateY(-46%);
-        transition-delay: 0.06s;
+        transform: translateX(0) rotate(0deg) translateY(-34%);
     }
 
     .folder-card:hover .folder-photo:nth-child(3) {
-        transform: translateX(37%) rotate(12deg) translateY(-32%);
-        transition-delay: 0.04s;
+        transform: translateX(20%) rotate(7deg) translateY(-28%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-        transform: translateX(-30%) rotate(-12deg) translateY(-32%);
+        transform: translateX(-16%) rotate(-7deg) translateY(-30%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-        transform: translateX(30%) rotate(11deg) translateY(-36%);
-        transition-delay: 0.05s;
+        transform: translateX(16%) rotate(6deg) translateY(-32%);
     }
 
     .folder-card:hover .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-        transform: translateX(0) rotate(-4deg) translateY(-38%);
+        transform: translateX(0) rotate(-3deg) translateY(-32%);
     }
 }
 
-.folder-card:focus-visible .folder-stage {
-    transform: translateY(-5px);
+.folder-card:focus-visible .folder-sheet-back {
+    transform: rotateX(-16deg);
+}
+
+.folder-card:focus-visible .folder-sheet-mid {
+    transform: rotateX(-24deg);
 }
 
 .folder-card:focus-visible .folder-front {
-    transform: translateY(10px) scaleY(0.86);
+    transform: rotateX(-34deg);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(1) {
-    transform: translateX(-37%) rotate(-13deg) translateY(-28%);
+    transform: translateX(-20%) rotate(-7deg) translateY(-28%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(-1deg) translateY(-46%);
+    transform: translateX(0) rotate(0deg) translateY(-34%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(3) {
-    transform: translateX(37%) rotate(12deg) translateY(-32%);
+    transform: translateX(20%) rotate(7deg) translateY(-28%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-30%) rotate(-12deg) translateY(-32%);
+    transform: translateX(-16%) rotate(-7deg) translateY(-30%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(30%) rotate(11deg) translateY(-36%);
+    transform: translateX(16%) rotate(6deg) translateY(-32%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-4deg) translateY(-38%);
+    transform: translateX(0) rotate(-3deg) translateY(-32%);
 }
 
 /* ============ 照片墙 ============ */
@@ -1056,11 +1036,9 @@ html.album-lock body {
 @keyframes folderIn {
     from {
         opacity: 0;
-        transform: translateY(18px) scale(0.97);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
     }
 }
 
@@ -1094,7 +1072,7 @@ html.album-lock body {
     }
 
     .folder-card {
-        padding-top: 52px;
+        padding-top: 18px;
     }
 
     .polaroid-wall {
@@ -1183,7 +1161,7 @@ html.album-lock body {
     }
 
     .folder-card {
-        padding-top: 44px;
+        padding-top: 16px;
     }
 
     .folder-photo {
@@ -1215,6 +1193,7 @@ html.album-lock body {
     .folder-stage,
     .folder-back,
     .folder-front,
+    .folder-sheet,
     .folder-label,
     .folder-photo,
     .album-wall,
