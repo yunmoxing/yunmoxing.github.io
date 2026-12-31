@@ -233,7 +233,7 @@ html.album-lock body {
     border: 0;
     background: transparent;
     margin: 0;
-    padding: 28px 0 6px;
+    padding: 18px 0 6px;
     width: 100%;
     cursor: pointer;
     color: inherit;
@@ -366,11 +366,11 @@ html.album-lock body {
 .folder-photo {
     position: absolute;
     left: 50%;
-    bottom: 34%;
-    width: 54%;
-    margin-left: -27%;
+    bottom: 18%;
+    width: 42%;
+    margin-left: -21%;
     aspect-ratio: 4 / 5;
-    padding: 3px;
+    padding: 4px 4px 12px;
     box-sizing: border-box;
     background: #fff;
     border-radius: 4px;
@@ -394,32 +394,32 @@ html.album-lock body {
 }
 
 .folder-photo:nth-child(1) {
-    transform: translateX(-18%) rotate(-3deg) translateY(-8%);
+    transform: translateX(-16%) rotate(-5deg) translateY(-18%);
     z-index: 2;
 }
 
 .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(1deg) translateY(-14%);
+    transform: translateX(0) rotate(1deg) translateY(-24%);
     z-index: 4;
 }
 
 .folder-photo:nth-child(3) {
-    transform: translateX(18%) rotate(3deg) translateY(-8%);
+    transform: translateX(16%) rotate(5deg) translateY(-18%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-14%) rotate(-3deg) translateY(-10%);
+    transform: translateX(-12%) rotate(-6deg) translateY(-20%);
     z-index: 3;
 }
 
 .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(14%) rotate(3deg) translateY(-12%);
+    transform: translateX(12%) rotate(5deg) translateY(-22%);
     z-index: 4;
 }
 
 .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-2deg) translateY(-12%);
+    transform: translateX(0) rotate(-2deg) translateY(-22%);
     z-index: 4;
 }
 
@@ -427,7 +427,7 @@ html.album-lock body {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 82%;
+    height: 78%;
     z-index: 5;
     border-radius: 0 0 16px 16px;
     background-color: var(--folder-front);
@@ -544,27 +544,27 @@ html.album-lock body {
     }
 
     .folder-card:hover .folder-photo:nth-child(1) {
-        transform: translateX(-20%) rotate(-7deg) translateY(-18%);
+        transform: translateX(-20%) rotate(-7deg) translateY(-28%);
     }
 
     .folder-card:hover .folder-photo:nth-child(2) {
-        transform: translateX(0) rotate(0deg) translateY(-24%);
+        transform: translateX(0) rotate(0deg) translateY(-34%);
     }
 
     .folder-card:hover .folder-photo:nth-child(3) {
-        transform: translateX(20%) rotate(7deg) translateY(-18%);
+        transform: translateX(20%) rotate(7deg) translateY(-28%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-        transform: translateX(-16%) rotate(-7deg) translateY(-20%);
+        transform: translateX(-16%) rotate(-7deg) translateY(-30%);
     }
 
     .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-        transform: translateX(16%) rotate(6deg) translateY(-22%);
+        transform: translateX(16%) rotate(6deg) translateY(-32%);
     }
 
     .folder-card:hover .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-        transform: translateX(0) rotate(-3deg) translateY(-22%);
+        transform: translateX(0) rotate(-3deg) translateY(-32%);
     }
 }
 
@@ -581,27 +581,27 @@ html.album-lock body {
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(1) {
-    transform: translateX(-20%) rotate(-7deg) translateY(-18%);
+    transform: translateX(-20%) rotate(-7deg) translateY(-28%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(2) {
-    transform: translateX(0) rotate(0deg) translateY(-24%);
+    transform: translateX(0) rotate(0deg) translateY(-34%);
 }
 
 .folder-card:focus-visible .folder-photo:nth-child(3) {
-    transform: translateX(20%) rotate(7deg) translateY(-18%);
+    transform: translateX(20%) rotate(7deg) translateY(-28%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
-    transform: translateX(-16%) rotate(-7deg) translateY(-20%);
+    transform: translateX(-16%) rotate(-7deg) translateY(-30%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
-    transform: translateX(16%) rotate(6deg) translateY(-22%);
+    transform: translateX(16%) rotate(6deg) translateY(-32%);
 }
 
 .folder-card:focus-visible .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
-    transform: translateX(0) rotate(-3deg) translateY(-22%);
+    transform: translateX(0) rotate(-3deg) translateY(-32%);
 }
 
 /* ============ 照片墙 ============ */
@@ -1127,7 +1127,7 @@ html.album-lock body {
     .folder-card {
         width: 92%;
         justify-self: center;
-        padding-top: 26px;
+        padding-top: 16px;
     }
 
     .polaroid-wall {
@@ -1216,11 +1216,11 @@ html.album-lock body {
     }
 
     .folder-card {
-        padding-top: 24px;
+        padding-top: 16px;
     }
 
     .folder-photo {
-        padding: 2px;
+        padding: 3px 3px 9px;
     }
 
     .album-tip {
