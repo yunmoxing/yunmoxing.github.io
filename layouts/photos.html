@@ -109,9 +109,9 @@
             </header>
 
             <div class="wall-body">
-                {{/* 倾角与错位按 24 个一组排布，相邻/同行/同列尽量混合左右倾斜，避免整排同向偏 */}}
-                {{ $tilts := slice "4.2" "5.2" "-5.5" "-3.4" "3.6" "5.8" "-4.8" "-4.4" "-3.0" "4.6" "-5.2" "3.2" "-3.8" "5.0" "4.0" "-5.8" "4.2" "-5.5" "5.2" "-3.4" "3.6" "5.8" "-4.8" "-4.4" }}
-                {{ $offsets := slice "0" "7" "-4" "6" "-7" "4" "-3" "8" "2" "-6" "5" "-2" "7" "-5" "3" "-8" "6" "-1" "4" "-7" "1" "8" "-3" "5" }}
+                {{/* 无脚本时按桌面列数做棋盘倾角；打开照片墙后再按实际列布局校正 */}}
+                {{ $mags := slice "4.8" "3.6" "5.4" "4.1" "5.7" "3.9" "4.5" "5.2" }}
+                {{ $offsets := slice "0" "7" "-5" "4" "-7" "6" "-3" "8" }}
                 {{ range $cat := $categories }}
                     {{ $items := where $photos "category" $cat }}
                     {{ $count := len $items }}
@@ -119,10 +119,15 @@
                     {{ if lt $count 8 }}{{ $cols = 3 }}{{ end }}
                     {{ if lt $count 5 }}{{ $cols = 2 }}{{ end }}
                     {{ if lt $count 2 }}{{ $cols = 1 }}{{ end }}
+                    {{ $perCol := div (add $count (sub $cols 1)) $cols }}
                     <div class="polaroid-wall cols-{{ $cols }}" data-wall="{{ $cat }}" data-count="{{ $count }}" hidden>
                         {{ range $i, $p := $items }}
+                            {{ $col := div $i $perCol }}
+                            {{ $row := mod $i $perCol }}
+                            {{ $signed := index $mags (mod $i (len $mags)) }}
+                            {{ if eq (mod (add $col $row) 2) 0 }}{{ $signed = printf "-%s" $signed }}{{ end }}
                             <button type="button" class="polaroid"
-                                style="--tilt: {{ index $tilts (mod $i (len $tilts)) }}deg; --offset: {{ index $offsets (mod $i (len $offsets)) }}px; --delay: {{ mul $i 45 }}ms;"
+                                style="--tilt: {{ $signed }}deg; --offset: {{ index $offsets (mod (add $i $row) (len $offsets)) }}px; --delay: {{ mul $i 45 }}ms;"
                                 data-full="{{ $p.full.RelPermalink }}"
                                 data-thumb="{{ $p.thumbSmall.RelPermalink }}"
                                 data-title="{{ $p.title }}"
@@ -1297,6 +1302,7 @@ html.album-lock body {
     var wallOpen = false;
     var viewerOpen = false;
     var activeWall = null;
+    var layoutTimer = 0;
     var wallTrigger = null;
     var viewerItems = [];
     var viewerIndex = 0;
@@ -1471,6 +1477,80 @@ html.album-lock body {
         viewerTrigger = null;
     }
 
+    var tiltMags = [4.8, 3.6, 5.4, 4.1, 5.7, 3.9, 4.5, 5.2];
+    var tiltOffsets = [0, 7, -5, 4, -7, 6, -3, 8];
+
+    function clusterPolaroidColumns(cards) {
+        var items = cards.map(function (el, index) {
+            return {
+                el: el,
+                index: index,
+                left: el.offsetLeft,
+                top: el.offsetTop
+            };
+        });
+        var sampleWidth = cards[0] ? cards[0].offsetWidth : 0;
+        var threshold = Math.max(28, sampleWidth * 0.35);
+        var columns = [];
+
+        items.sort(function (a, b) {
+            return a.left - b.left || a.top - b.top;
+        });
+
+        items.forEach(function (item) {
+            var column = null;
+            for (var i = 0; i < columns.length; i++) {
+                if (Math.abs(columns[i].left - item.left) <= threshold) {
+                    column = columns[i];
+                    break;
+                }
+            }
+            if (!column) {
+                column = { left: item.left, items: [] };
+                columns.push(column);
+            }
+            column.items.push(item);
+            column.left = (column.left * (column.items.length - 1) + item.left) / column.items.length;
+        });
+
+        columns.forEach(function (column) {
+            column.items.sort(function (a, b) {
+                return a.top - b.top || a.index - b.index;
+            });
+        });
+        columns.sort(function (a, b) {
+            return a.left - b.left;
+        });
+        return columns;
+    }
+
+    function applyPolaroidLayout(panel) {
+        if (!panel) return;
+        var cards = Array.prototype.slice.call(panel.querySelectorAll(".polaroid"));
+        if (!cards.length) return;
+
+        var columns = clusterPolaroidColumns(cards);
+        if (!columns.length) return;
+
+        columns.forEach(function (column, colIndex) {
+            column.items.forEach(function (item, rowIndex) {
+                var sign = ((colIndex + rowIndex) % 2 === 0) ? -1 : 1;
+                var mag = tiltMags[(item.index + colIndex + rowIndex) % tiltMags.length];
+                var offset = tiltOffsets[(item.index + rowIndex * 3 + colIndex) % tiltOffsets.length];
+                item.el.style.setProperty("--tilt", (sign * mag) + "deg");
+                item.el.style.setProperty("--offset", offset + "px");
+            });
+        });
+    }
+
+    function schedulePolaroidLayout(panel) {
+        if (layoutTimer) window.clearTimeout(layoutTimer);
+        layoutTimer = window.setTimeout(function () {
+            layoutTimer = 0;
+            applyPolaroidLayout(panel || activeWall);
+        }, 80);
+    }
+
     function openWall(category, trigger, color) {
         var panel = walls.find(function (w) {
             return w.dataset.wall === category;
@@ -1480,6 +1560,7 @@ html.album-lock body {
         walls.forEach(function (w) {
             w.hidden = w !== panel;
         });
+        applyPolaroidLayout(panel);
 
         wallTitle.textContent = category;
         wallTitle.style.setProperty("--cat-color", color || "#69f5ff");
@@ -1606,6 +1687,10 @@ html.album-lock body {
         touchStartX = null;
         if (Math.abs(dx) > 48) changeViewer(dx > 0 ? -1 : 1);
     }, { passive: true });
+
+    window.addEventListener("resize", function () {
+        if (wallOpen) schedulePolaroidLayout(activeWall);
+    });
 })();
 </script>
 {{ end }}
