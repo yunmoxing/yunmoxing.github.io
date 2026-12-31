@@ -218,6 +218,14 @@
 			]
 		},
 		{
+			"selector": ".movie-card",
+			"text": [
+				"要看看《<span>{text}</span>》吗？",
+				"对《<span>{text}</span>》感兴趣吗？",
+				"《<span>{text}</span>》看起来不错吧？"
+			]
+		},
+		{
 			"selector": ".container a[href^='http']",
 			"text": [
 				"要去看看 <span>{text}</span> 么？",

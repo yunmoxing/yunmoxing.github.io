@@ -27,7 +27,7 @@
 {{- $mediaRating := partial "media/rating.html" (dict "display" $item.rating_display "value" $item.rating) -}}
 {{- $personalRating := partial "media/rating.html" (dict "display" $item.personal_rating_display "value" $item.personal_rating) -}}
 {{- if $canFlip -}}
-<div class="movie-card movie-flip-card{{ if $link }} clickable{{ end }}">
+<div class="movie-card movie-flip-card{{ if $link }} clickable{{ end }}" data-waifu-text="{{ $item.title }}">
     <div class="movie-card-inner">
         <div class="movie-card-face movie-card-front">
             {{ if $link }}
@@ -81,7 +81,7 @@
     </div>
 </div>
 {{- else -}}
-<div class="movie-card{{ if $link }} clickable{{ end }}">
+<div class="movie-card{{ if $link }} clickable{{ end }}" data-waifu-text="{{ $item.title }}">
     {{ if $link }}
         <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="movie-poster-link" aria-label="打开 {{ $item.title }} 的链接">
     {{ end }}
