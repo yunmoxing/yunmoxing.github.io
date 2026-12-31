@@ -759,170 +759,128 @@
 
 <!-- 模块：Live2D 看板娘 -->
 <style>
-    #waifu,
-    #waifu-toggle {
-        z-index: 999 !important;
-    }
-
-    /* 缩短看板娘从底部升起的默认 3 秒过渡，进页后更快看到 */
-    #waifu {
-        transition: transform 0.3s ease-in-out, bottom 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-
-    #waifu-tool {
-        left: auto !important;
-        right: 15px !important;
-        top: 55px !important;
-        z-index: 1000 !important;
+    #live2d-frame {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        width: 340px;
+        height: 460px;
+        border: 0;
+        background: transparent;
+        color-scheme: normal;
+        z-index: 999;
+        overflow: hidden;
     }
 </style>
 <script>
     (function() {
-        // 引擎脚本/样式走 widget 仓库 CDN，模型贴图和气泡提示配置保留在博客本地
-        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.7";
-        const live2dBase = '{{ "live2d/" | relURL }}';
-
-        const config = {
-            path: {
-                homePath: "/",
-                modelPath: live2dBase + "Resources/",
-                cssPath: engineCdn + "/waifu.css",
-                tipsJsonPath: live2dBase + "waifu-tips.json",
-                tipsJsPath: engineCdn + "/waifu-tips.js",
-                live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
-                live2dSdkPath: engineCdn + "/live2d-sdk.js"
-            },
-            tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
-            drag: {
-                enable: true,
-                direction: ["x", "y"]
-            },
-            switchType: "order"
-        };
-
-        function loadExternalResource(url, type) {
-            return new Promise((resolve, reject) => {
-                let tag;
-
-                if (type === "css") {
-                    tag = document.createElement("link");
-                    tag.rel = "stylesheet";
-                    tag.href = url;
-                } else if (type === "js") {
-                    tag = document.createElement("script");
-                    tag.src = url;
-                }
-
-                if (!tag) {
-                    reject(new Error("Unsupported resource type"));
-                    return;
-                }
-
-                tag.onload = () => resolve(url);
-                tag.onerror = () => reject(new Error("Failed to load: " + url));
-                document.head.appendChild(tag);
-            });
-        }
-
-        // 魔女.moc3 约 10.8MB：现代浏览器用 gzip 版本（约 7MB）+ 流式解压，减小传输体积
-        const supportsGzipStream = typeof DecompressionStream === "function";
-        if (supportsGzipStream) {
-            const originalFetch = window.fetch.bind(window);
-            window.fetch = function(input, init) {
-                const url = typeof input === "string" ? input : (input && input.url) || "";
-                if (url.endsWith(".moc3")) {
-                    return originalFetch(url + ".gz", init).then(function(response) {
-                        if (!response.ok || !response.body) {
-                            return originalFetch(input, init);
-                        }
-                        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-                        return new Response(stream, {
-                            status: 200,
-                            headers: { "Content-Type": "application/octet-stream" }
-                        });
-                    }).catch(function() {
-                        return originalFetch(input, init);
-                    });
-                }
-                return originalFetch(input, init);
-            };
-        }
-
-        // 提前并行预加载模型关键文件，缩短 model_list -> model3 -> moc3 -> 贴图 的串行等待
-        function preloadModelAssets() {
-            const modelHome = config.path.modelPath + "model/魔女/";
-            const mocUrl = modelHome + "魔女.moc3" + (supportsGzipStream ? ".gz" : "");
-            [
-                { href: config.path.modelPath + "model_list.json", as: "fetch" },
-                { href: modelHome + "魔女.model3.json", as: "fetch" },
-                { href: mocUrl, as: "fetch" },
-                { href: modelHome + "魔女.8192/texture_00.webp", as: "image" },
-                { href: modelHome + "魔女.8192/texture_01.webp", as: "image" }
-            ].forEach(function(item) {
-                const link = document.createElement("link");
-                link.rel = "preload";
-                link.as = item.as;
-                link.href = item.href;
-                if (item.as === "fetch" || item.as === "image") {
-                    link.crossOrigin = "anonymous";
-                }
-                document.head.appendChild(link);
-            });
-        }
+        // 看板娘放到独立页面里：WebGL 上下文丢失后只重载这一层，主页面和音乐播放不受影响
+        const live2dHost = '{{ "live2d/host.html" | relURL }}';
 
         function supportsWebGL() {
             try {
                 const canvas = document.createElement("canvas");
-                const context = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-                if (!context) {
-                    return false;
-                }
-                const loseContext = context.getExtension && context.getExtension("WEBGL_lose_context");
-                if (loseContext) {
-                    loseContext.loseContext();
-                }
-                return true;
+                return !!(canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
             } catch (error) {
                 return false;
             }
         }
 
         if (screen.width < 768) return;
-        // 不支持 WebGL 的浏览器直接跳过看板娘，避免引擎弹窗报错
         if (!supportsWebGL()) {
             console.warn("Live2D skipped: WebGL is not supported in this browser.");
             return;
         }
 
         let live2dStarted = false;
+        let frame = null;
+        let dragBound = false;
+
+        function clamp(value, min, max) {
+            return Math.min(max, Math.max(min, value));
+        }
+
+        function bindFrameDrag() {
+            if (!frame || dragBound) return;
+            var doc;
+            try {
+                doc = frame.contentDocument;
+            } catch (error) {
+                return;
+            }
+            if (!doc) return;
+
+            var canvas = doc.getElementById("live2d");
+            if (!canvas) {
+                window.setTimeout(bindFrameDrag, 250);
+                return;
+            }
+
+            dragBound = true;
+            var dragging = false;
+            var startX = 0;
+            var startY = 0;
+            var startLeft = 0;
+            var startTop = 0;
+
+            function point(event) {
+                return {
+                    x: event.screenX,
+                    y: event.screenY
+                };
+            }
+
+            function onMove(event) {
+                if (!dragging) return;
+                var now = point(event);
+                var left = clamp(startLeft + (now.x - startX), 0, window.innerWidth - frame.offsetWidth);
+                var top = clamp(startTop + (now.y - startY), 0, window.innerHeight - 80);
+                frame.style.left = left + "px";
+                frame.style.top = top + "px";
+                frame.style.right = "auto";
+                frame.style.bottom = "auto";
+            }
+
+            function onUp() {
+                dragging = false;
+            }
+
+            canvas.addEventListener("mousedown", function (event) {
+                if (event.button !== 0) return;
+                var rect = frame.getBoundingClientRect();
+                var now = point(event);
+                dragging = true;
+                startX = now.x;
+                startY = now.y;
+                startLeft = rect.left;
+                startTop = rect.top;
+                event.preventDefault();
+            });
+
+            doc.addEventListener("mousemove", onMove);
+            doc.addEventListener("mouseup", onUp);
+            window.addEventListener("mousemove", onMove);
+            window.addEventListener("mouseup", onUp);
+        }
+
+        function mountLive2D() {
+            if (frame) return;
+            frame = document.createElement("iframe");
+            frame.id = "live2d-frame";
+            frame.title = "看板娘";
+            frame.setAttribute("allowtransparency", "true");
+            frame.src = live2dHost + "?home=" + encodeURIComponent(location.pathname || "/");
+            frame.addEventListener("load", function () {
+                dragBound = false;
+                bindFrameDrag();
+            });
+            document.body.appendChild(frame);
+        }
+
         function startLive2D() {
             if (live2dStarted) return;
             live2dStarted = true;
-
-            preloadModelAssets();
-
-            Promise.all([
-                loadExternalResource(config.path.cssPath, "css"),
-                loadExternalResource(config.path.live2dCorePath, "js"),
-                loadExternalResource(config.path.live2dSdkPath, "js"),
-                loadExternalResource(config.path.tipsJsPath, "js")
-            ]).then(() => {
-                if (typeof initWidget !== "function") {
-                    return;
-                }
-
-                initWidget({
-                    homePath: config.path.homePath,
-                    waifuPath: config.path.tipsJsonPath,
-                    cdnPath: config.path.modelPath,
-                    tools: config.tools,
-                    dragEnable: config.drag.enable,
-                    dragDirection: config.drag.direction,
-                    switchType: config.switchType
-                });
-            }).catch(error => {
-                console.error("Live2D load failed:", error);
-            });
+            mountLive2D();
         }
 
         function whenPageIdle() {
@@ -934,8 +892,6 @@
             }
         }
 
-        // 不把加载绑在 window.load 上：从搜索页/外站首次进入时，访问统计等第三方脚本可能把 load 拖到数秒后。
-        // DOM 就绪后只留很短缓冲，再在浏览器空闲时尽快启动看板娘。
         if (document.readyState === "complete") {
             whenPageIdle();
         } else {
@@ -952,7 +908,6 @@
             }
         }
 
-        // 最终兜底：2 秒后无论如何直接启动
         window.setTimeout(function () {
             if (!live2dStarted) startLive2D();
         }, 2000);
